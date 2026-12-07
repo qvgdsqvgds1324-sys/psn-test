@@ -3,90 +3,110 @@
     {
       "path": "/",
       "status": 200,
-      "title": "Аренда караванов и прицепов-автодомов в Московской области — FCampers Прокат",
-      "h1": "Караван на выходные, на неделю или на весь сезон",
-      "reveals": 13,
-      "revealsStillHidden": 3,
+      "title": "Прицепы специального назначения — продажа, подбор и доставка",
+      "h1": "Прицеп под вашу задачу — не «что есть», а что нужно",
+      "reveals": 14,
+      "revealsStillHidden": 0,
       "brokenImgs": 0,
       "docWidth": 1440,
-      "viewport": 1440
+      "viewport": 1440,
+      "emptyLinks": 0
     },
     {
-      "path": "/arenda/",
+      "path": "/katalog/",
       "status": 200,
-      "title": "Караваны в прокате — FC 360, FC 430, FC 500 — FCampers Прокат",
-      "h1": "Караваны в прокате",
+      "title": "Каталог прицепов специального назначения — Прицепы специального назначения",
+      "h1": "Прицепы под задачу",
+      "reveals": 4,
+      "revealsStillHidden": 0,
+      "brokenImgs": 0,
+      "docWidth": 1440,
+      "viewport": 1440,
+      "emptyLinks": 0
+    },
+    {
+      "path": "/katalog/psn-tech/",
+      "status": 200,
+      "title": "ПСН-Тех 3500 — Перевозка техники — Прицепы специального назначения",
+      "h1": "ПСН-Тех 3500",
       "reveals": 0,
       "revealsStillHidden": 0,
       "brokenImgs": 0,
       "docWidth": 1440,
-      "viewport": 1440
+      "viewport": 1440,
+      "emptyLinks": 0
     },
     {
-      "path": "/arenda/fc430/",
+      "path": "/katalog/psn-van/",
       "status": 200,
-      "title": "FC 430 в аренду — 4 места, санузел с душем — FCampers Прокат",
-      "h1": "FC 430",
+      "title": "ПСН-Фургон 4000 — Закрытые фургоны — Прицепы специального назначения",
+      "h1": "ПСН-Фургон 4000",
       "reveals": 0,
       "revealsStillHidden": 0,
       "brokenImgs": 0,
       "docWidth": 1440,
-      "viewport": 1440
+      "viewport": 1440,
+      "emptyLinks": 0
     },
     {
-      "path": "/arenda/fc360/",
+      "path": "/katalog/psn-master/",
       "status": 200,
-      "title": "FC 360 в аренду — 2–3 места, компактный караван — FCampers Прокат",
-      "h1": "FC 360",
+      "title": "ПСН-Мастер 4500 — Мастерские — Прицепы специального назначения",
+      "h1": "ПСН-Мастер 4500",
       "reveals": 0,
       "revealsStillHidden": 0,
       "brokenImgs": 0,
       "docWidth": 1440,
-      "viewport": 1440
+      "viewport": 1440,
+      "emptyLinks": 0
     },
     {
-      "path": "/arenda/fc500/",
+      "path": "/katalog/psn-ref/",
       "status": 200,
-      "title": "FC 500 в аренду — 5–6 мест, отдельная спальня — FCampers Прокат",
-      "h1": "FC 500",
+      "title": "ПСН-Реф 3000 — Рефрижераторы — Прицепы специального назначения",
+      "h1": "ПСН-Реф 3000",
       "reveals": 0,
       "revealsStillHidden": 0,
       "brokenImgs": 0,
       "docWidth": 1440,
-      "viewport": 1440
+      "viewport": 1440,
+      "emptyLinks": 0
     },
     {
       "path": "/usloviya/",
       "status": 200,
-      "title": "Условия аренды каравана — залог, документы, возврат — FCampers Прокат",
-      "h1": "Условия аренды каравана",
+      "title": "Оплата, доставка и гарантия — Прицепы специального назначения",
+      "h1": "Оплата, доставка и гарантия",
       "reveals": 0,
       "revealsStillHidden": 0,
       "brokenImgs": 0,
       "docWidth": 1440,
-      "viewport": 1440
+      "viewport": 1440,
+      "emptyLinks": 0
     },
     {
       "path": "/politika/",
       "status": 200,
-      "title": "Политика обработки персональных данных — FCampers",
+      "title": "Политика обработки персональных данных — Прицепы специального назначения",
       "h1": "Политика обработки персональных данных",
       "reveals": 0,
       "revealsStillHidden": 0,
       "brokenImgs": 0,
       "docWidth": 1440,
-      "viewport": 1440
+      "viewport": 1440,
+      "emptyLinks": 0
     },
     {
       "path": "/soglasie/",
       "status": 200,
-      "title": "Согласие на обработку персональных данных — FCampers",
+      "title": "Согласие на обработку персональных данных — Прицепы специального назначения",
       "h1": "Согласие на обработку персональных данных",
       "reveals": 0,
       "revealsStillHidden": 0,
       "brokenImgs": 0,
       "docWidth": 1440,
-      "viewport": 1440
+      "viewport": 1440,
+      "emptyLinks": 0
     },
     {
       "mobile": 390,
@@ -97,9 +117,15 @@
       "mobile": 320,
       "scrollWidth": 320,
       "clientWidth": 320
+    },
+    {
+      "form": {
+        "modelValue": "psn-master",
+        "errs": [
+          "Отметьте согласие на обработку персональных данных."
+        ]
+      }
     }
   ],
-  "problems": [
-    "/: 3/13 reveal-блоков не появились после прокрутки"
-  ]
+  "problems": []
 }

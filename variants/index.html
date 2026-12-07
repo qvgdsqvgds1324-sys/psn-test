@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Пять дизайн-вариантов — Прицепы специального назначения</title>
+  <link rel="stylesheet" href="fonts/fonts.css">
+  <style>
+    @font-face{font-family:"Manrope";src:url("../assets/fonts/manrope-cyrillic-wght-normal.woff2") format("woff2");font-weight:200 800;font-display:swap}
+    *{box-sizing:border-box;margin:0;padding:0}
+    body{font-family:"Manrope",system-ui,sans-serif;background:#0B0B0C;color:#F2F2F0;padding:48px 24px 80px}
+    .wrap{max-width:1100px;margin:0 auto}
+    h1{font-size:clamp(30px,4vw,46px);line-height:1.06;letter-spacing:-.02em;margin-bottom:14px}
+    p.lead{color:#A9A9A4;max-width:62ch;line-height:1.6}
+    .grid{display:grid;gap:18px;margin-top:40px;grid-template-columns:1fr}
+    @media(min-width:760px){.grid{grid-template-columns:1fr 1fr}}
+    a.card{display:block;border:1px solid #2A2A2E;border-radius:12px;overflow:hidden;text-decoration:none;color:inherit;transition:border-color .2s ease, transform .2s ease}
+    a.card:hover{border-color:#FFC400;transform:translateY(-2px)}
+    .card img{width:100%;aspect-ratio:16/10;object-fit:cover;object-position:top;display:block;background:#141416}
+    .card__body{padding:16px 18px 18px}
+    .card__num{font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:#FFC400;font-weight:700}
+    .card__name{font-size:19px;font-weight:800;margin:6px 0 6px}
+    .card__desc{font-size:13px;color:#A9A9A4;line-height:1.5}
+    .note{margin-top:36px;font-size:13px;color:#7C7C78;line-height:1.6}
+  </style>
+</head>
+<body>
+<div class="wrap">
+  <h1>Пять дизайн-направлений</h1>
+  <p class="lead">Один и тот же контент, пять визуальных систем. Ниже — реальные макеты, собранные на ваших моделях и ценах. Выберите направление — доведу его до всех страниц.</p>
+
+  <div class="grid">
+    <a class="card" href="v1.html">
+      <img src="../docs/variants/v1.png" alt="Вариант 1 — американский индастриал">
+      <div class="card__body">
+        <div class="card__num">Вариант 01</div>
+        <div class="card__name">Американский индастриал</div>
+        <div class="card__desc">Чёрный + сигнальный жёлтый, конденсированные заголовки капсом, фото во весь экран. Так выглядят Big Tex, Humbaur.</div>
+      </div>
+    </a>
+    <a class="card" href="v2.html">
+      <img src="../docs/variants/v2.png" alt="Вариант 2 — европейский инженерный">
+      <div class="card__body">
+        <div class="card__num">Вариант 02</div>
+        <div class="card__name">Европейский инженерный</div>
+        <div class="card__desc">Светлый фон, красный акцент, строгая сетка и таблицы характеристик. Логика Anssems: сначала факты, потом эмоции.</div>
+      </div>
+    </a>
+    <a class="card" href="v3.html">
+      <img src="../docs/variants/v3.png" alt="Вариант 3 — британский heritage">
+      <div class="card__body">
+        <div class="card__num">Вариант 03</div>
+        <div class="card__name">Британский heritage</div>
+        <div class="card__desc">Тёмно-зелёный и кремовый, антиква в заголовках, ощущение семейного дела. Для доверия и долгих отношений.</div>
+      </div>
+    </a>
+    <a class="card" href="v4.html">
+      <img src="../docs/variants/v4.png" alt="Вариант 4 — скандинавский минимализм">
+      <div class="card__body">
+        <div class="card__num">Вариант 04</div>
+        <div class="card__name">Скандинавский минимализм</div>
+        <div class="card__desc">Белый, воздух, крупные цифры, скруглённые фото. Ничего лишнего — премиально и спокойно.</div>
+      </div>
+    </a>
+    <a class="card" href="v5.html">
+      <img src="../docs/variants/v5.png" alt="Вариант 5 — конфигуратор">
+      <div class="card__body">
+        <div class="card__num">Вариант 05</div>
+        <div class="card__name">Конфигуратор</div>
+        <div class="card__desc">Сервисный стиль: подбор за три шага прямо на первом экране. Максимум заявок, меньше текста.</div>
+      </div>
+    </a>
+  </div>
+
+  <p class="note">Макеты используют типовые фото прицепов — после загрузки фото ПСН заменю их во всех вариантах одновременно.</p>
+</div>
+</body>
+</html>

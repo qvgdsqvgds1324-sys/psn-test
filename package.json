@@ -5,9 +5,10 @@
   "private": true,
   "type": "module",
   "scripts": {
+    "pages": "node scripts/gen-pages.mjs",
     "build:css": "tailwindcss -i ./src/app.css -o ./assets/build/app.css --minify",
     "build:js": "esbuild ./src/app.js --bundle --minify --format=esm --target=es2020 --outfile=./assets/build/app.js",
-    "build": "npm run build:css && npm run build:js && npm run stamp",
+    "build": "npm run pages && npm run build:css && npm run build:js && npm run stamp",
     "stamp": "node scripts/stamp.mjs",
     "serve": "node scripts/serve.mjs",
     "dev": "node scripts/serve.mjs"

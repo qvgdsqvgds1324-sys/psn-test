@@ -485,6 +485,59 @@ body {
   color: var(--color-navy);
 }
 
+/* ---------- бренд-марка ПСН ---------- */
+.brand-mark {
+  display: inline-grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  background: linear-gradient(150deg, #08182b, #0c6470);
+  color: #fff;
+  font-weight: 800;
+  font-size: 15px;
+  letter-spacing: 0.02em;
+  flex: 0 0 auto;
+}
+.brand-mark--light {
+  background: rgba(255, 255, 255, 0.16);
+}
+
+/* ---------- плитки направлений ---------- */
+.category-chip {
+  background: #fff;
+  border: 1px solid #e3e6e8;
+  border-radius: 14px;
+  padding: 16px 18px;
+}
+.category-chip strong {
+  display: block;
+  color: var(--color-navy);
+  font-weight: 800;
+  font-size: 15px;
+}
+.category-chip span {
+  display: block;
+  font-size: 13px;
+  color: var(--color-muted);
+  margin-top: 4px;
+  line-height: 1.5;
+}
+
+/* галочка в списках */
+.tick {
+  display: inline-grid;
+  place-items: center;
+  width: 22px;
+  height: 22px;
+  border-radius: 999px;
+  background: rgba(219, 22, 99, 0.1);
+  color: var(--color-primary);
+  font-weight: 800;
+  flex: 0 0 auto;
+  font-size: 12px;
+}
+
 /* баннер тестовой публикации */
 .test-banner {
   background: #fff4d6;

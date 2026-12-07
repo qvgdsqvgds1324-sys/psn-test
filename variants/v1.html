@@ -1,0 +1,210 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Вариант 1 — «Американский индастриал»</title>
+<link rel="stylesheet" href="fonts/fonts.css">
+<style>
+@font-face{font-family:"Manrope";src:url("../assets/fonts/manrope-cyrillic-wght-normal.woff2") format("woff2");font-weight:200 800;font-display:swap}
+@font-face{font-family:"Manrope";src:url("../assets/fonts/manrope-latin-wght-normal.woff2") format("woff2");font-weight:200 800;font-display:swap}
+
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+body{font-family:var(--font-body);color:var(--ink);background:var(--bg);line-height:1.55;-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+.wrap{width:100%;max-width:1320px;margin:0 auto;padding:0 clamp(16px,3vw,40px)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border-radius:var(--btn-radius);
+  padding:14px 26px;font-weight:var(--btn-weight);font-size:15px;letter-spacing:var(--btn-track);border:1px solid transparent;cursor:pointer}
+.btn--primary{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+.btn--ghost{background:transparent;color:var(--ghost-ink);border-color:var(--ghost-border)}
+.eyebrow{font-size:11px;letter-spacing:.18em;text-transform:uppercase;font-weight:700;color:var(--accent);font-family:var(--font-body)}
+h1{font-family:var(--font-display);font-weight:var(--h1-weight);font-size:clamp(34px,4.6vw,var(--h1-size));
+  line-height:var(--h1-lh);letter-spacing:var(--h1-track);text-transform:var(--h1-case);color:var(--h1-color)}
+h2{font-family:var(--font-display);font-weight:var(--h2-weight);font-size:clamp(24px,2.6vw,var(--h2-size));
+  line-height:1.12;letter-spacing:var(--h1-track);text-transform:var(--h2-case);color:var(--h1-color)}
+.lead{color:var(--muted);font-size:17px;max-width:52ch}
+
+/* header */
+.hdr{border-bottom:1px solid var(--line);background:var(--hdr-bg);color:var(--hdr-ink);position:relative;z-index:5}
+.hdr__in{display:flex;align-items:center;gap:28px;min-height:var(--hdr-h)}
+.hdr nav{display:none;gap:24px;font-size:14px;font-weight:600;letter-spacing:var(--nav-track);text-transform:var(--nav-case)}
+@media(min-width:1024px){.hdr nav{display:flex}}
+.hdr nav a{opacity:.85;white-space:nowrap}
+.hdr nav a:hover{opacity:1;color:var(--accent)}
+.logo{display:flex;align-items:center;gap:10px;font-weight:800}
+.logo__mark{display:grid;place-items:center;width:40px;height:40px;border-radius:var(--mark-radius);
+  background:var(--mark-bg);color:var(--mark-ink);font-size:13px;letter-spacing:.04em;font-family:var(--font-display);text-transform:uppercase}
+.logo__name{font-size:13px;line-height:1.15;font-weight:800;letter-spacing:var(--nav-track);text-transform:var(--nav-case);white-space:nowrap;flex:0 0 auto}
+.hdr__right{margin-left:auto;display:flex;align-items:center;gap:16px}
+.hdr__phone{font-size:14px;font-weight:700;white-space:nowrap}
+
+/* hero */
+.hero{position:relative;overflow:hidden;background:var(--hero-bg);color:var(--hero-ink)}
+.hero__content{position:relative;z-index:2;padding:clamp(48px,7vw,110px) 0}
+.hero__cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:32px}
+.hero__facts{display:grid;grid-template-columns:repeat(2,1fr);gap:1px;background:var(--line);border-top:1px solid var(--line)}
+@media(min-width:720px){.hero__facts{grid-template-columns:repeat(4,1fr)}}
+.fact{background:var(--fact-bg);padding:18px 20px}
+.fact b{display:block;font-family:var(--font-display);font-size:22px;font-weight:var(--h2-weight);letter-spacing:var(--h1-track);text-transform:var(--h2-case)}
+.fact span{font-size:12px;color:var(--muted)}
+
+/* section */
+.sec{padding:clamp(48px,6vw,96px) 0}
+.sec--alt{background:var(--alt-bg)}
+.sec__head{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:16px;margin-bottom:32px}
+
+/* cards */
+.grid{display:grid;gap:var(--card-gap);grid-template-columns:1fr}
+@media(min-width:640px){.grid{grid-template-columns:repeat(2,1fr)}}
+@media(min-width:1024px){.grid{grid-template-columns:repeat(4,1fr)}}
+.card{background:var(--card-bg);border:1px solid var(--card-border);border-radius:var(--card-radius);overflow:hidden;
+  display:flex;flex-direction:column;transition:var(--card-transition)}
+.card:hover{transform:var(--card-hover)}
+.card__img{position:relative;background:var(--img-bg);overflow:hidden}
+.card__img img{width:100%;aspect-ratio:16/10;object-fit:cover;mix-blend-mode:var(--img-blend)}
+.card__badge{position:absolute;top:12px;left:12px;font-size:10px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;
+  padding:5px 9px;border-radius:var(--badge-radius);background:var(--badge-bg);color:var(--badge-ink)}
+.card__body{padding:18px 18px 20px;display:flex;flex-direction:column;gap:6px;flex:1}
+.card__cat{font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--accent);font-weight:700}
+.card__name{font-family:var(--font-display);font-size:19px;font-weight:var(--h2-weight);letter-spacing:var(--h1-track);text-transform:var(--h2-case)}
+.card__note{font-size:13px;color:var(--muted);flex:1}
+.card__foot{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:14px;padding-top:14px;border-top:1px solid var(--line)}
+.card__price{font-size:13px;font-weight:700;color:var(--price-ink)}
+
+/* steps */
+.steps{display:grid;gap:var(--card-gap);grid-template-columns:1fr}
+@media(min-width:760px){.steps{grid-template-columns:repeat(3,1fr)}}
+.step{padding:22px;border:1px solid var(--card-border);border-radius:var(--card-radius);background:var(--card-bg)}
+.step b{display:block;font-family:var(--font-display);font-size:13px;letter-spacing:.16em;color:var(--accent);margin-bottom:10px}
+
+/* footer */
+.ftr{background:var(--ftr-bg);color:var(--ftr-ink);padding:36px 0;border-top:1px solid var(--line)}
+.ftr__in{display:flex;flex-wrap:wrap;gap:18px;justify-content:space-between;font-size:13px;opacity:.85}
+
+
+:root{
+  --font-body:"Manrope",system-ui,sans-serif;
+  --font-display:"Oswald","Manrope",system-ui,sans-serif;
+  --bg:#0B0B0C; --ink:#F2F2F0; --muted:#A9A9A4; --line:#26262A;
+  --accent:#FFC400; --accent-ink:#101010;
+  --ghost-ink:#F2F2F0; --ghost-border:#4A4A4E;
+  --hdr-bg:#0B0B0C; --hdr-ink:#EDEDEA;
+  --mark-bg:#FFC400; --mark-ink:#101010; --mark-radius:3px;
+  --hero-bg:#0B0B0C; --hero-ink:#F5F5F2; --fact-bg:#141416;
+  --card-bg:#141416; --card-border:#2A2A2E; --card-radius:3px; --card-gap:16px;
+  --card-transition:border-color .2s ease, transform .2s ease; --card-hover:translateY(-2px);
+  --img-bg:#1B1B1E; --img-blend:normal;
+  --badge-bg:#FFC400; --badge-ink:#101010; --badge-radius:2px;
+  --price-ink:#FFC400;
+  --alt-bg:#0F0F11; --ftr-bg:#08080A; --ftr-ink:#CFCFC9;
+  --btn-radius:3px; --btn-weight:700; --btn-track:.06em;
+  --h1-size:78px; --h1-lh:.98; --h1-track:-.01em; --h1-case:uppercase; --h1-color:#F5F5F2; --h1-weight:600;
+  --h2-size:40px; --h2-weight:500; --h2-case:uppercase;
+  --nav-case:uppercase; --nav-track:.08em; --hdr-h:76px;
+}
+
+
+.hero--overlay{min-height:min(78vh,720px);display:flex;flex-direction:column;justify-content:flex-end}
+.logo__name{font-size:10px;letter-spacing:.06em}
+.hdr nav{gap:18px;font-size:12.5px}
+.hdr__in{gap:20px}
+.hero__bg{position:absolute;inset:0;z-index:0}
+.hero__bg img{width:100%;height:100%;object-fit:cover;filter:grayscale(15%) contrast(1.05)}
+.hero__scrim{position:absolute;inset:0;z-index:1;background:linear-gradient(100deg,rgba(8,8,10,.96) 0%,rgba(8,8,10,.82) 42%,rgba(8,8,10,.25) 100%)}
+.hero--overlay .hero__content{padding-top:clamp(90px,16vh,220px)}
+
+</style>
+</head>
+<body>
+<header class="hdr"><div class="wrap hdr__in">
+  <a class="logo" href="#"><span class="logo__mark">ПСН</span><span class="logo__name">Прицепы<br>специального назначения</span></a>
+  <nav><a href="#">Каталог</a><a href="#">Направления</a><a href="#">Как купить</a><a href="#">Оплата и доставка</a><a href="#">Контакты</a></nav>
+  <div class="hdr__right">
+    <span class="hdr__phone">+7 (499) 638-24-05</span>
+    <a class="btn btn--primary" style="padding:11px 20px;font-size:13px" href="#">Получить смету</a>
+  </div>
+</div></header>
+
+
+<section class="hero hero--overlay">
+  <div class="hero__bg"><img src="../assets/img/model-400.webp" alt="Прицеп специального назначения"></div>
+  <div class="hero__scrim"></div>
+  <div class="wrap hero__content">
+    <span class="eyebrow">Дилер · Прицепы специального назначения</span>
+    <h1>Прицеп, который<br>не подведёт</h1>
+    <p class="lead">Перевозка техники, фургоны, мастерские, рефрижераторы. Подбираем под задачу, считаем смету за день, доставляем по РФ.</p>
+    <div class="hero__cta">
+      <a class="btn btn--primary" href="#">Подобрать прицеп →</a>
+      <a class="btn btn--ghost" href="#">Каталог</a>
+    </div>
+  </div>
+</section>
+<div class="wrap" style="padding:0"><div class="hero__facts">
+  <div class="fact"><b>6</b><span>направлений</span></div>
+  <div class="fact"><b>1 день</b><span>смета</span></div>
+  <div class="fact"><b>24 мес</b><span>гарантия по договору</span></div>
+  <div class="fact"><b>по РФ</b><span>доставка</span></div>
+</div></div>
+
+<section class="sec">
+  <div class="wrap">
+    <div class="sec__head">
+      <div><span class="eyebrow">Каталог</span><h2 style="margin-top:8px">Модели, которые берут чаще</h2></div>
+      <a class="btn btn--ghost" href="#">Все модели →</a>
+    </div>
+    <div class="grid">
+      <article class="card">
+        <div class="card__img"><img src="../assets/img/model-300.webp" alt="ПСН-Тех 3500"><span class="card__badge">В наличии</span></div>
+        <div class="card__body">
+          <span class="card__cat">Перевозка техники</span>
+          <span class="card__name">ПСН-Тех 3500</span>
+          <span class="card__note">Рифлёный пол, аппарель, крепления</span>
+          <div class="card__foot"><span class="card__price">Цена по запросу</span><a class="btn btn--ghost" style="padding:8px 16px;font-size:13px" href="#">Смета</a></div>
+        </div>
+      </article>
+      <article class="card">
+        <div class="card__img"><img src="../assets/img/model-400.webp" alt="ПСН-Фургон 4000"><span class="card__badge">Под заказ</span></div>
+        <div class="card__body">
+          <span class="card__cat">Закрытые фургоны</span>
+          <span class="card__name">ПСН-Фургон 4000</span>
+          <span class="card__note">Усиленный пол, двери под замок</span>
+          <div class="card__foot"><span class="card__price">Цена по запросу</span><a class="btn btn--ghost" style="padding:8px 16px;font-size:13px" href="#">Смета</a></div>
+        </div>
+      </article>
+      <article class="card">
+        <div class="card__img"><img src="../assets/img/model-500.webp" alt="ПСН-Мастер 4500"><span class="card__badge">Под заказ</span></div>
+        <div class="card__body">
+          <span class="card__cat">Мастерские</span>
+          <span class="card__name">ПСН-Мастер 4500</span>
+          <span class="card__note">Верстак, 220 В, отопление</span>
+          <div class="card__foot"><span class="card__price">Цена по запросу</span><a class="btn btn--ghost" style="padding:8px 16px;font-size:13px" href="#">Смета</a></div>
+        </div>
+      </article>
+      <article class="card">
+        <div class="card__img"><img src="../assets/img/model-500.webp" alt="ПСН-Реф 3000"><span class="card__badge">Под заказ</span></div>
+        <div class="card__body">
+          <span class="card__cat">Рефрижераторы</span>
+          <span class="card__name">ПСН-Реф 3000</span>
+          <span class="card__note">Изотермический корпус 40–50 мм</span>
+          <div class="card__foot"><span class="card__price">Цена по запросу</span><a class="btn btn--ghost" style="padding:8px 16px;font-size:13px" href="#">Смета</a></div>
+        </div>
+      </article></div>
+  </div>
+</section>
+
+<section class="sec sec--alt">
+  <div class="wrap">
+    <div class="sec__head"><h2>Как купить</h2></div>
+    <div class="steps">
+      <div class="step"><b>01</b><strong>Заявка</strong><p style="font-size:14px;color:var(--muted);margin-top:8px">Описываете, что перевозите и в каких условиях.</p></div>
+      <div class="step"><b>02</b><strong>Смета</strong><p style="font-size:14px;color:var(--muted);margin-top:8px">Присылаем 2–3 конфигурации с ценой и сроком.</p></div>
+      <div class="step"><b>03</b><strong>Поставка</strong><p style="font-size:14px;color:var(--muted);margin-top:8px">Договор, оплата, выдача со склада или доставка.</p></div>
+    </div>
+  </div>
+</section>
+
+<footer class="ftr"><div class="wrap ftr__in"><span>© 2026 Прицепы специального назначения</span><span>+7 (499) 638-24-05 · familycampers@ya.ru</span></div></footer>
+</body>
+</html>

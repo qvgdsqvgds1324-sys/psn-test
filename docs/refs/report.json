@@ -1,0 +1,244 @@
+[
+  {
+    "name": "bigtex",
+    "url": "https://bigtextrailers.com/",
+    "ok": false,
+    "error": "TimeoutError: page.goto: Timeout 35000ms exceeded.\nCall log:\n\u001b[2m  - navigating to \"https://bigtextrailers.com/\", waiting until \"domcontentl"
+  },
+  {
+    "name": "featherlite",
+    "url": "https://www.featherlitetrailers.com/",
+    "ok": false,
+    "error": "TimeoutError: page.goto: Timeout 35000ms exceeded.\nCall log:\n\u001b[2m  - navigating to \"https://www.featherlitetrailers.com/\", waiting until \"do"
+  },
+  {
+    "name": "atc",
+    "url": "https://www.atctrailers.com/",
+    "ok": false,
+    "error": "TimeoutError: page.goto: Timeout 35000ms exceeded.\nCall log:\n\u001b[2m  - navigating to \"https://www.atctrailers.com/\", waiting until \"domcontent"
+  },
+  {
+    "name": "legend",
+    "url": "https://www.legendtrailers.com/",
+    "ok": false,
+    "error": "Error: page.goto: net::ERR_TIMED_OUT at https://www.legendtrailers.com/\nCall log:\n\u001b[2m  - navigating to \"https://www.legendtrailers.com/\", w"
+  },
+  {
+    "name": "pace-american",
+    "url": "https://www.paceamerican.com/",
+    "ok": true,
+    "status": 403,
+    "title": "403 Forbidden",
+    "h1": [
+      "Forbidden"
+    ],
+    "h2": [],
+    "nav": [],
+    "ctas": [],
+    "colors": {
+      "body": "rgba(0, 0, 0, 0)",
+      "text": "rgb(0, 0, 0)",
+      "header": null
+    },
+    "fonts": "\"Times New Roman\""
+  },
+  {
+    "name": "anssems",
+    "url": "https://www.anssems.com/",
+    "ok": true,
+    "status": 200,
+    "title": "Home - Anssems Webshop (DE)",
+    "h1": [],
+    "h2": [
+      "Anhängerkategorien",
+      "Ausgewählte Modelle",
+      "Ausgewählte Modelle",
+      "Verschiedene Marken, eine gemeinsame Basis.",
+      "Kastenanhänger",
+      "Plattformanhänger",
+      "Kipper",
+      "Plattformanhänger"
+    ],
+    "nav": [
+      "Broschüren",
+      "Über uns",
+      "Tipps & Ratgeber",
+      "Kontakt",
+      "Sortiment ansehen",
+      "Best Deals",
+      "Ersatzteile & Zubehör",
+      "Händler finden",
+      "Händlerportal",
+      "Broschüren",
+      "Über uns",
+      "Tipps & Ratgeber",
+      "Kontakt"
+    ],
+    "ctas": [
+      "Broschüren",
+      "Über uns",
+      "Tipps & Ratgeber",
+      "Kontakt",
+      "Sortiment ansehen",
+      "Best Deals",
+      "Ersatzteile & Zubehör",
+      "Händler finden",
+      "Kastenanhänger",
+      "Plattformanhänger",
+      "Kipper"
+    ],
+    "colors": {
+      "body": "rgb(255, 255, 255)",
+      "text": "rgb(30, 39, 46)",
+      "header": "rgba(0, 0, 0, 0)"
+    },
+    "fonts": "\"Acid Grotesk\", -apple-system, BlinkMacSystemFont, \"avenir next\", avenir, \"segoe"
+  },
+  {
+    "name": "unsinn",
+    "url": "https://www.unsinn.de/",
+    "ok": false,
+    "error": "TimeoutError: page.goto: Timeout 35000ms exceeded.\nCall log:\n\u001b[2m  - navigating to \"https://www.unsinn.de/\", waiting until \"domcontentloaded"
+  },
+  {
+    "name": "saris",
+    "url": "https://www.saris.nl/",
+    "ok": true,
+    "status": 200,
+    "title": "Domein gereserveerd | Domain Reserved",
+    "h1": [
+      "Domein Gereserveerd"
+    ],
+    "h2": [],
+    "nav": [],
+    "ctas": [
+      "Ga naar ek.co"
+    ],
+    "colors": {
+      "body": "rgba(0, 0, 0, 0)",
+      "text": "rgb(255, 255, 255)",
+      "header": null
+    },
+    "fonts": "\"Segoe UI\", Arial, Helvetica, sans-serif"
+  },
+  {
+    "name": "brian-james",
+    "url": "https://www.brianjames.co.uk/",
+    "ok": true,
+    "status": 403,
+    "title": "Just a moment...",
+    "h1": [
+      "www.brianjames.co.uk"
+    ],
+    "h2": [
+      "Performing security verification",
+      "Verification successful. Waiting for www.brianjames.co.uk to respond"
+    ],
+    "nav": [],
+    "ctas": [],
+    "colors": {
+      "body": "rgba(0, 0, 0, 0)",
+      "text": "rgb(49, 49, 49)",
+      "header": null
+    },
+    "fonts": "system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, \"Helvetica Neu"
+  },
+  {
+    "name": "ifor-williams",
+    "url": "https://www.iforwilliams.co.uk/",
+    "ok": true,
+    "status": 200,
+    "title": "",
+    "h1": [],
+    "h2": [],
+    "nav": [],
+    "ctas": [],
+    "colors": {
+      "body": "rgba(0, 0, 0, 0)",
+      "text": "rgb(0, 0, 0)",
+      "header": null
+    },
+    "fonts": "\"Times New Roman\""
+  },
+  {
+    "name": "tpv",
+    "url": "https://www.tpv.hr/",
+    "ok": true,
+    "status": 200,
+    "title": "TPV – za projekte i nekretnine",
+    "h1": [
+      "",
+      ""
+    ],
+    "h2": [],
+    "nav": [
+      "Početna",
+      "Kontakti"
+    ],
+    "ctas": [
+      "Početna",
+      "Kontakti",
+      "Poštovani, dobrodošli na naše stranice."
+    ],
+    "colors": {
+      "body": "rgb(255, 255, 255)",
+      "text": "rgb(51, 54, 58)",
+      "header": "rgba(0, 0, 0, 0)"
+    },
+    "fonts": "Roboto, sans-serif"
+  },
+  {
+    "name": "humbaur",
+    "url": "https://www.humbaur.com/",
+    "ok": true,
+    "status": 200,
+    "title": "Humbaur | Anhänger von Humbaur",
+    "h1": [
+      "Anhänger und Aufbauten von Humbaur"
+    ],
+    "h2": [
+      "Verpassen Sie nicht unsere Neuheiten und Aktionen!",
+      "Die neuen Humbaur BOOM-Boxen",
+      "Achtung: Fake Shops",
+      "Der neue Humbaur Pferdeanhänger: AREION",
+      "Humbaur macht's möglich",
+      "PKW-Anhänger",
+      "LKW-Anhänger",
+      "Pferdeanhänger"
+    ],
+    "nav": [
+      "Navigation überspringen",
+      "Presse",
+      "Messen/Events",
+      "Über uns",
+      "Wissenswertes",
+      "Partner Login",
+      "",
+      "Partner Login",
+      "",
+      "Anhänger",
+      "PKW-Anhänger",
+      "Alle PKW-Anhänger entdecken",
+      "Tieflader Von 750 bis 1.500 kg Gesamtgewicht und die Multifunktionstieflader mit dem gewissen Etwas ab 756,00 €",
+      "Hochlader Einachs- und Tandemhochlader, auch mit niedriger Ladefläche, und Hebebühnen-Anhänger mit Plane ab 1.911,00 €"
+    ],
+    "ctas": [
+      "Navigation überspringen",
+      "Presse",
+      "Messen/Events",
+      "Über uns",
+      "Wissenswertes",
+      "Partner Login",
+      "Partner Login",
+      "Anhänger",
+      "PKW-Anhänger",
+      "Alle PKW-Anhänger entdecken"
+    ],
+    "colors": {
+      "body": "rgb(255, 255, 255)",
+      "text": "rgb(0, 0, 0)",
+      "header": "rgba(0, 0, 0, 0)"
+    },
+    "fonts": "Frutiger, sans-serif"
+  }
+]
