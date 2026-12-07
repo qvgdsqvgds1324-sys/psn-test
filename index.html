@@ -1,0 +1,641 @@
+<!doctype html>
+<html lang="ru" data-theme="fprokat">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Аренда караванов и прицепов-автодомов в Московской области — FCampers Прокат</title>
+  <meta name="description" content="Прокат прицепов-караванов FCampers: от 7 000 ₽ в сутки, сезон апрель–сентябрь. Шесть караванов на 2–6 мест, полная комплектация, отопление и санузел. Выдача в Красногорске.">
+  <link rel="canonical" href="https://qvgdsqvgds1324-sys.github.io/prokat-test/">
+  <meta name="theme-color" content="#08182b">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="ru_RU">
+  <meta property="og:site_name" content="FCampers Прокат">
+  <meta property="og:title" content="Аренда караванов FCampers — от 7 000 ₽ в сутки">
+  <meta property="og:description" content="Шесть караванов на 2–6 мест. Полная комплектация, отопление, санузел и кухня. Выдача в Красногорске, сезон апрель–сентябрь.">
+  <meta property="og:url" content="https://qvgdsqvgds1324-sys.github.io/prokat-test/">
+  <meta property="og:image" content="https://qvgdsqvgds1324-sys.github.io/prokat-test/assets/img/og-prokat.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Аренда караванов FCampers — от 7 000 ₽ в сутки">
+  <meta name="twitter:description" content="Шесть караванов на 2–6 мест. Полная комплектация, отопление, санузел и кухня. Выдача в Красногорске.">
+  <meta name="twitter:image" content="https://qvgdsqvgds1324-sys.github.io/prokat-test/assets/img/og-prokat.jpg">
+  <link rel="icon" href="assets/img/logo.png">
+  <link rel="preload" href="assets/fonts/manrope-cyrillic-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="assets/build/app.css?v=587cbb14">
+  <!--
+    Счётчик Яндекс.Метрики для нового сайта создаётся отдельно в интерфейсе Метрики.
+    Подставьте свой ID и раскомментируйте блок — чужой счётчик подключать нельзя.
+  <script>
+    (function (m, e, t, r, i, k, a) {
+      m[i] = m[i] || function () { (m[i].a = m[i].a || []).push(arguments); };
+      m[i].l = 1 * new Date();
+      for (var j = 0; j < document.scripts.length; j++) { if (document.scripts[j].src === r) { return; } }
+      k = e.createElement(t); a = e.getElementsByTagName(t)[0]; k.async = 1; k.src = r; a.parentNode.insertBefore(k, a);
+    })(window, document, "script", "https://mc.yandex.ru/metrika/tag.js", "ym");
+    ym(00000000, "init", { clickmap: true, trackLinks: true, accurateTrackBounce: true, webvisor: true });
+  </script>
+  -->
+  <script src="assets/js/track.js" defer></script>
+</head>
+<body>
+<div class="test-banner" id="testBanner">
+  <div class="container-x py-2 text-[13px] flex flex-wrap items-center gap-x-2 gap-y-1">
+    <strong>Тестовая версия.</strong>
+    <span>Опубликована для проверки вёрстки. Заявки с этого адреса пока не отправляются — форма заработает после подключения домена.</span>
+  </div>
+</div>
+<a class="sr-only focus:not-sr-only focus:absolute focus:z-50 focus:top-2 focus:left-2 focus:bg-white focus:px-4 focus:py-2 focus:rounded-xl focus:shadow" href="#main">К содержимому</a>
+
+<header class="site-head">
+  <div class="container-x flex items-center gap-4 py-3">
+    <a href="./" class="flex items-center gap-2 shrink-0" aria-label="FCampers Прокат — на главную">
+      <img src="assets/img/logo.png" alt="FCampers" class="h-7 sm:h-8 w-auto" width="840" height="188">
+      <span class="hidden sm:inline text-[11px] font-extrabold uppercase tracking-[0.14em] text-primary border border-primary/30 rounded-full px-2 py-0.5">Прокат</span>
+    </a>
+
+    <nav class="hidden xl:flex items-center gap-6 ml-2" aria-label="Основная навигация">
+      <a class="nav-link" href="arenda/">Караваны</a>
+      <a class="nav-link" href="#tariffs">Цены</a>
+      <a class="nav-link" href="#steps">Как арендовать</a>
+      <a class="nav-link" href="#status">Наличие</a>
+      <a class="nav-link" href="usloviya/">Условия</a>
+      <a class="nav-link" href="#faq">Вопросы</a>
+    </nav>
+
+    <div class="ml-auto flex items-center gap-2 sm:gap-3">
+      <a class="hidden md:block text-sm font-semibold text-navy whitespace-nowrap" href="tel:+74996382405">+7 (499) 638-24-05</a>
+      <a class="btn btn-primary btn-sm rounded-xl hidden sm:inline-flex" href="#lead">Забронировать</a>
+      <button id="burger" class="btn btn-ghost btn-sm xl:hidden" type="button" aria-label="Меню" aria-expanded="false" aria-controls="mobileMenu">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+      </button>
+    </div>
+  </div>
+  <div id="mobileMenu" class="mobile-menu xl:hidden border-t border-base-300 bg-white" hidden>
+    <div class="container-x py-3 grid gap-1 text-sm font-semibold">
+      <a class="mobile-menu-cta btn btn-primary btn-sm rounded-xl justify-center mb-2" href="#lead">Забронировать</a>
+      <a class="py-2" href="arenda/">Караваны</a>
+      <a class="py-2" href="#tariffs">Цены</a>
+      <a class="py-2" href="#steps">Как арендовать</a>
+      <a class="py-2" href="#status">Наличие</a>
+      <a class="py-2" href="usloviya/">Условия аренды</a>
+      <a class="py-2" href="#faq">Вопросы</a>
+      <a class="py-2 text-primary" href="tel:+74996382405">+7 (499) 638-24-05</a>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+
+  <!-- ================= HERO ================= -->
+  <section class="hero-dark overflow-hidden">
+    <div class="container-x py-10 lg:py-16 grid lg:grid-cols-[1.05fr_0.95fr] gap-8 lg:gap-14 items-center">
+      <div>
+        <span class="eyebrow">Прокат караванов · Красногорск</span>
+        <h1 class="h1-fluid font-extrabold tracking-tight mt-4 text-balance max-w-[15ch]">
+          Караван на выходные, на неделю или на весь сезон
+        </h1>
+        <p class="mt-5 text-white/75 text-base sm:text-lg max-w-xl">
+          Шесть прицепов FCampers в парке: от компактного двухместного до шестиместного.
+          Полная комплектация, отопление, санузел и кухня. Забираете на своём автомобиле —
+          или привезём на место стоянки.
+        </p>
+
+        <div class="mt-7 flex flex-wrap gap-3">
+          <a class="btn btn-primary btn-lg rounded-xl" href="arenda/">Выбрать караван</a>
+          <a class="btn btn-outline btn-lg rounded-xl text-white border-white/40 hover:bg-white hover:text-navy" href="#lead">Проверить даты</a>
+        </div>
+
+        <div class="hero-stats mt-8">
+          <div class="hero-stat"><b>от 7 000 ₽</b><span>за сутки</span></div>
+          <div class="hero-stat"><b>6</b><span>караванов в парке</span></div>
+          <div class="hero-stat"><b>2–6</b><span>спальных мест</span></div>
+          <div class="hero-stat"><b>апр–сен</b><span>сезон аренды</span></div>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-2 gap-3 sm:gap-4">
+        <div class="hero-photo col-span-2">
+          <img src="assets/img/model-400.webp" alt="Прицеп-караван FCampers FC 430 в профиль" width="1600" height="1000" fetchpriority="high">
+        </div>
+        <div class="hero-photo hero-photo--tall">
+          <img src="assets/img/gallery/gallery-05.webp" alt="Салон каравана: обеденная группа, кухня и телевизор" width="1400" height="1867" loading="lazy">
+        </div>
+        <div class="hero-photo hero-photo--tall">
+          <img src="assets/img/gallery/gallery-01.webp" alt="Обеденная группа у окна в караване" width="1400" height="1867" loading="lazy">
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= ПАРК ================= -->
+  <section id="fleet" class="section">
+    <div class="container-x">
+      <div class="flex flex-wrap items-end justify-between gap-4">
+        <div>
+          <span class="eyebrow">Парк</span>
+          <h2 class="section-title mt-2">Три модели — под разную компанию</h2>
+        </div>
+        <a class="btn btn-outline rounded-xl" href="arenda/">Сравнить все <span aria-hidden="true">→</span></a>
+      </div>
+
+      <div class="mt-8 grid sm:grid-cols-2 lg:grid-cols-3 gap-5 lg:gap-6">
+        <article class="model-card reveal">
+          <div class="model-photo-wrap">
+            <img class="model-photo" src="assets/img/model-300.webp" alt="Караван FCampers FC 360 в профиль" width="1600" height="1000" loading="lazy">
+            <span class="model-badge">Для двоих</span>
+          </div>
+          <div class="p-5 flex flex-col grow">
+            <div class="flex items-baseline justify-between gap-3">
+              <h3 class="text-xl font-extrabold">FC 360</h3>
+              <span class="text-xs font-semibold text-muted whitespace-nowrap">2–3 места</span>
+            </div>
+            <p class="text-sm text-muted mt-2">Компактный караван для пары или семьи с одним ребёнком. Легко идёт за легковым автомобилем.</p>
+            <ul class="mt-4 text-sm space-y-1 text-muted">
+              <li>· жилой модуль 360 см</li>
+              <li>· независимая подвеска, тормоз наката</li>
+              <li>· отопление и горячая вода</li>
+            </ul>
+            <div class="mt-auto pt-5 border-t border-base-300 flex flex-wrap items-center justify-between gap-3">
+              <div>
+                <span class="model-price">от 7 000 ₽</span>
+                <span class="block text-xs text-muted">за сутки</span>
+              </div>
+              <a class="btn btn-primary btn-sm rounded-xl hidden sm:inline-flex" href="arenda/fc360/">Подробнее</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="model-card reveal">
+          <div class="model-photo-wrap">
+            <img class="model-photo" src="assets/img/model-400.webp" alt="Караван FCampers FC 430 в профиль" width="1600" height="1000" loading="lazy">
+            <span class="model-badge">Хит проката</span>
+          </div>
+          <div class="p-5 flex flex-col grow">
+            <div class="flex items-baseline justify-between gap-3">
+              <h3 class="text-xl font-extrabold">FC 430</h3>
+              <span class="text-xs font-semibold text-muted whitespace-nowrap">4 места</span>
+            </div>
+            <p class="text-sm text-muted mt-2">Санузел с душем, полноценная кухня и спальное место для четверых — хватает на две недели в дороге.</p>
+            <ul class="mt-4 text-sm space-y-1 text-muted">
+              <li>· жилой модуль 430 см</li>
+              <li>· санузел с душем и бойлером</li>
+              <li>· холодильник 65 л, газовая плита</li>
+            </ul>
+            <div class="mt-auto pt-5 border-t border-base-300 flex flex-wrap items-center justify-between gap-3">
+              <div>
+                <span class="model-price">от 8 000 ₽</span>
+                <span class="block text-xs text-muted">за сутки</span>
+              </div>
+              <a class="btn btn-primary btn-sm rounded-xl hidden sm:inline-flex" href="arenda/fc430/">Подробнее</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="model-card reveal">
+          <div class="model-photo-wrap">
+            <img class="model-photo" src="assets/img/model-500.webp" alt="Караван FCampers FC 500 в профиль" width="1600" height="1000" loading="lazy">
+            <span class="model-badge">Для большой семьи</span>
+          </div>
+          <div class="p-5 flex flex-col grow">
+            <div class="flex items-baseline justify-between gap-3">
+              <h3 class="text-xl font-extrabold">FC 500</h3>
+              <span class="text-xs font-semibold text-muted whitespace-nowrap">5–6 мест</span>
+            </div>
+            <p class="text-sm text-muted mt-2">Просторный караван для большой семьи или двух пар: отдельная спальня и обеденная группа.</p>
+            <ul class="mt-4 text-sm space-y-1 text-muted">
+              <li>· жилой модуль 500 см</li>
+              <li>· отдельная спальня</li>
+              <li>· санузел и кухонный блок</li>
+            </ul>
+            <div class="mt-auto pt-5 border-t border-base-300 flex flex-wrap items-center justify-between gap-3">
+              <div>
+                <span class="model-price">от 10 000 ₽</span>
+                <span class="block text-xs text-muted">за сутки</span>
+              </div>
+              <a class="btn btn-primary btn-sm rounded-xl hidden sm:inline-flex" href="arenda/fc500/">Подробнее</a>
+            </div>
+          </div>
+        </article>
+      </div>
+
+      <p class="legal-note mt-5">
+        Цены указаны за сутки аренды базовой комплектации. Итоговая стоимость зависит от модели, срока и сезона.
+        Информация на сайте не является публичной офертой.
+      </p>
+    </div>
+  </section>
+
+  <!-- ================= ЧТО ВХОДИТ ================= -->
+  <section id="included" class="section bg-sand">
+    <div class="container-x">
+      <div class="max-w-2xl">
+        <span class="eyebrow">Комплектация</span>
+        <h2 class="section-title mt-2">Что уже есть в караване</h2>
+        <p class="text-muted mt-3">Всё перечисленное входит в стоимость аренды. Дополнительно платите только за топливо автомобиля и стоянки.</p>
+      </div>
+
+      <div class="mt-8 grid sm:grid-cols-2 lg:grid-cols-3 gap-5 lg:gap-6">
+        <div class="feature-tile reveal">
+          <span class="feature-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7v11a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2z"/><path d="M7 7V5a2 2 0 0 1 2-2h6a2 2 0 0 1 2 2v2"/></svg></span>
+          <h3 class="font-extrabold mt-4">Спальные места и матрасы</h3>
+          <p class="text-sm text-muted mt-2">Заправленные спальные места, матрасы, подушки и постель — караван приезжает готовым.</p>
+        </div>
+        <div class="feature-tile reveal">
+          <span class="feature-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2v6a3 3 0 0 0 6 0V2"/><path d="M9 8v14"/><path d="M17 2c-1.5 2-2 3.5-2 5.5S16 11 17 12V22"/></svg></span>
+          <h3 class="font-extrabold mt-4">Кухня</h3>
+          <p class="text-sm text-muted mt-2">Газовая плита, раковина, холодильник 65 л, посуда и приборы на арендуемый экипаж.</p>
+        </div>
+        <div class="feature-tile reveal">
+          <span class="feature-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16v16H4z"/><path d="M8 8v.01M12 12v.01M16 8v.01"/></svg></span>
+          <h3 class="font-extrabold mt-4">Санузел с душем</h3>
+          <p class="text-sm text-muted mt-2">Душ, поддон и место под кассетный унитаз. Наличие унитаза уточняйте по конкретной модели.</p>
+        </div>
+        <div class="feature-tile reveal">
+          <span class="feature-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v20"/><path d="M4.9 7.9 19 2.1"/><path d="M4.9 16.1 19 21.9"/><circle cx="12" cy="12" r="3"/></svg></span>
+          <h3 class="font-extrabold mt-4">Отопление и горячая вода</h3>
+          <p class="text-sm text-muted mt-2">Автономный дизельный отопитель 5 кВт, бойлер 10 л, бак воды 65 л с насосом.</p>
+        </div>
+        <div class="feature-tile reveal">
+          <span class="feature-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="16" height="10" rx="2"/><path d="M22 11v2"/><path d="M6 11v2"/></svg></span>
+          <h3 class="font-extrabold mt-4">Электричество</h3>
+          <p class="text-sm text-muted mt-2">АКБ 150 Ач с зарядкой, освещение, USB-розетки. Подключение к 220 В — на стоянке.</p>
+        </div>
+        <div class="feature-tile reveal">
+          <span class="feature-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18"/><path d="M5 21V10l7-5 7 5v11"/><path d="M9 21v-6h6v6"/></svg></span>
+          <h3 class="font-extrabold mt-4">Кемпинговый набор</h3>
+          <p class="text-sm text-muted mt-2">Стол, складные стулья, маркиза от солнца и дождя, удлинитель и мелочи для стоянки.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= КАК АРЕНДОВАТЬ ================= -->
+  <section id="steps" class="section">
+    <div class="container-x">
+      <div class="max-w-2xl">
+        <span class="eyebrow">Порядок</span>
+        <h2 class="section-title mt-2">Как арендовать караван</h2>
+        <p class="text-muted mt-3">От заявки до выдачи — обычно три-четыре дня. В сезон бронируйте за две-три недели.</p>
+      </div>
+
+      <div class="mt-8 grid sm:grid-cols-2 lg:grid-cols-4 gap-5 lg:gap-6">
+        <div class="feature-tile reveal">
+          <span class="step-num">1</span>
+          <h3 class="font-extrabold mt-4">Выбираете караван и даты</h3>
+          <p class="text-sm text-muted mt-2">Оставьте заявку с датами — мы проверим, свободен ли караван в этот период.</p>
+        </div>
+        <div class="feature-tile reveal">
+          <span class="step-num">2</span>
+          <h3 class="font-extrabold mt-4">Подтверждаем и считаем</h3>
+          <p class="text-sm text-muted mt-2">Присылаем точный расчёт, договор и список того, что нужно взять с собой.</p>
+        </div>
+        <div class="feature-tile reveal">
+          <span class="step-num">3</span>
+          <h3 class="font-extrabold mt-4">Вносите залог и оплату</h3>
+          <p class="text-sm text-muted mt-2">Аренда оплачивается заранее, залог возвращается после сдачи каравана.</p>
+        </div>
+        <div class="feature-tile reveal">
+          <span class="step-num">4</span>
+          <h3 class="font-extrabold mt-4">Забираете в Красногорске</h3>
+          <p class="text-sm text-muted mt-2">Провожаем, показываем технику, подключаем к вашему фаркопу. Дальше — ваш маршрут.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= НАЛИЧИЕ ================= -->
+  <section id="status" class="section bg-sand">
+    <div class="container-x">
+      <div class="flex flex-wrap items-end justify-between gap-4">
+        <div class="max-w-2xl">
+          <span class="eyebrow">Статус парка</span>
+          <h2 class="section-title mt-2">Что свободно на ближайшие недели</h2>
+          <p class="text-muted mt-3">Статусы обновляем вручную. Точные даты подтверждаем в ответ на заявку — караван закрепляется за вами после подтверждения.</p>
+        </div>
+      </div>
+
+      <div class="mt-8 grid gap-3">
+        <div class="unit-row">
+          <span class="unit-no">01</span>
+          <div class="min-w-0"><span class="unit-name">FC 430</span> <span class="text-sm text-muted">· 4 места · модуль 430 см</span></div>
+          <span class="status-pill status-free">свободен</span>
+          <a class="btn btn-ghost btn-sm rounded-xl justify-self-start lg:justify-self-end" href="arenda/fc430/">Забронировать →</a>
+        </div>
+        <div class="unit-row">
+          <span class="unit-no">02</span>
+          <div class="min-w-0"><span class="unit-name">FC 430</span> <span class="text-sm text-muted">· 4 места · модуль 430 см</span></div>
+          <span class="status-pill status-free">свободен</span>
+          <a class="btn btn-ghost btn-sm rounded-xl justify-self-start lg:justify-self-end" href="arenda/fc430/">Забронировать →</a>
+        </div>
+        <div class="unit-row">
+          <span class="unit-no">03</span>
+          <div class="min-w-0"><span class="unit-name">FC 430</span> <span class="text-sm text-muted">· 4 места · модуль 430 см</span></div>
+          <span class="status-pill status-busy">в аренде до 12 июня</span>
+          <a class="btn btn-ghost btn-sm rounded-xl justify-self-start lg:justify-self-end" href="#lead">Встать в очередь →</a>
+        </div>
+        <div class="unit-row">
+          <span class="unit-no">04</span>
+          <div class="min-w-0"><span class="unit-name">FC 360</span> <span class="text-sm text-muted">· 2–3 места · модуль 360 см</span></div>
+          <span class="status-pill status-free">свободен</span>
+          <a class="btn btn-ghost btn-sm rounded-xl justify-self-start lg:justify-self-end" href="arenda/fc360/">Забронировать →</a>
+        </div>
+        <div class="unit-row">
+          <span class="unit-no">05</span>
+          <div class="min-w-0"><span class="unit-name">FC 360</span> <span class="text-sm text-muted">· 2–3 места · модуль 360 см</span></div>
+          <span class="status-pill status-busy">в аренде до 20 июня</span>
+          <a class="btn btn-ghost btn-sm rounded-xl justify-self-start lg:justify-self-end" href="#lead">Встать в очередь →</a>
+        </div>
+        <div class="unit-row">
+          <span class="unit-no">06</span>
+          <div class="min-w-0"><span class="unit-name">FC 500</span> <span class="text-sm text-muted">· 5–6 мест · модуль 500 см</span></div>
+          <span class="status-pill status-free">свободен</span>
+          <a class="btn btn-ghost btn-sm rounded-xl justify-self-start lg:justify-self-end" href="arenda/fc500/">Забронировать →</a>
+        </div>
+      </div>
+
+      <p class="legal-note mt-5">Статусы в таблице приведены для примера и требуют обновления перед публикацией.</p>
+    </div>
+  </section>
+
+  <!-- ================= ЦЕНЫ ================= -->
+  <section id="tariffs" class="section">
+    <div class="container-x">
+      <div class="max-w-2xl">
+        <span class="eyebrow">Тарифы</span>
+        <h2 class="section-title mt-2">Сколько стоит аренда</h2>
+        <p class="text-muted mt-3">
+          Чем дольше срок, тем ниже цена сутки. Минимальный срок аренды — 2 суток.
+          Залог возвращается после осмотра каравана.
+        </p>
+      </div>
+
+      <div class="mt-8 tariff-scroll">
+        <table class="tariff-table">
+          <caption class="sr-only">Стоимость аренды каравана за сутки по моделям и срокам</caption>
+          <thead>
+            <tr>
+              <th scope="col">Модель</th>
+              <th scope="col">1–3 суток</th>
+              <th scope="col">4–6 суток</th>
+              <th scope="col">7–13 суток</th>
+              <th scope="col">от 14 суток</th>
+              <th scope="col">Залог</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>FC 360</strong><br><span class="text-xs text-muted">2–3 места</span></td>
+              <td>7 000 ₽</td>
+              <td>6 500 ₽</td>
+              <td>6 000 ₽</td>
+              <td>5 500 ₽</td>
+              <td>30 000 ₽</td>
+            </tr>
+            <tr>
+              <td><strong>FC 430</strong><br><span class="text-xs text-muted">4 места</span></td>
+              <td>8 000 ₽</td>
+              <td>7 500 ₽</td>
+              <td>7 000 ₽</td>
+              <td>6 000 ₽</td>
+              <td>30 000 ₽</td>
+            </tr>
+            <tr>
+              <td><strong>FC 500</strong><br><span class="text-xs text-muted">5–6 мест</span></td>
+              <td>10 000 ₽</td>
+              <td>9 500 ₽</td>
+              <td>8 500 ₽</td>
+              <td>7 500 ₽</td>
+              <td>40 000 ₽</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="mt-6 grid sm:grid-cols-3 gap-4 text-sm">
+        <div class="feature-tile">
+          <div class="font-extrabold">Что входит в цену</div>
+          <p class="text-muted mt-2">Комплектация каравана, постель, посуда, кемпинговый набор, инструктаж при выдаче.</p>
+        </div>
+        <div class="feature-tile">
+          <div class="font-extrabold">Что оплачивается отдельно</div>
+          <p class="text-muted mt-2">Топливо вашего автомобиля, стоянки и кемпинги, газовые баллоны сверх комплекта, доставка каравана на место.</p>
+        </div>
+        <div class="feature-tile">
+          <div class="font-extrabold">Залог</div>
+          <p class="text-muted mt-2">Возвращается в день сдачи после осмотра. Удерживается только стоимость повреждений.</p>
+        </div>
+      </div>
+
+      <p class="legal-note mt-5">
+        Цены действуют на сезон апрель–сентябрь и не являются публичной офертой. В праздничные даты возможен отдельный тариф.
+      </p>
+    </div>
+  </section>
+
+  <!-- ================= ТРЕБОВАНИЯ ================= -->
+  <section id="requirements" class="section bg-sand">
+    <div class="container-x grid lg:grid-cols-[0.9fr_1.1fr] gap-8 lg:gap-14 items-start">
+      <div>
+        <span class="eyebrow">Документы и допуск</span>
+        <h2 class="section-title mt-2">Что нужно, чтобы взять караван</h2>
+        <p class="text-muted mt-3">Караван буксируется вашим автомобилем. Проверьте требования до бронирования — на выдаче документы проверяем обязательно.</p>
+        <a class="btn btn-primary rounded-xl mt-6" href="#lead">Проверить даты</a>
+      </div>
+      <ul class="grid sm:grid-cols-2 gap-4">
+        <li class="feature-tile">
+          <div class="font-extrabold">Паспорт</div>
+          <p class="text-sm text-muted mt-2">Арендатор — гражданин РФ старше 23 лет.</p>
+        </li>
+        <li class="feature-tile">
+          <div class="font-extrabold">Водительское удостоверение</div>
+          <p class="text-sm text-muted mt-2">Категория B — если полная масса прицепа до 750 кг. Для более тяжёлых караванов нужна категория BE.</p>
+        </li>
+        <li class="feature-tile">
+          <div class="font-extrabold">Стаж вождения</div>
+          <p class="text-sm text-muted mt-2">Не менее 2 лет.</p>
+        </li>
+        <li class="feature-tile">
+          <div class="font-extrabold">Фаркоп и тягач</div>
+          <p class="text-sm text-muted mt-2">Исправное ТСУ, розетка и технически исправный автомобиль с допуском к буксировке.</p>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ================= FAQ ================= -->
+  <section id="faq" class="section">
+    <div class="container-x">
+      <div class="max-w-2xl">
+        <span class="eyebrow">Вопросы</span>
+        <h2 class="section-title mt-2">Частые вопросы об аренде</h2>
+      </div>
+
+      <div class="mt-8 grid lg:grid-cols-2 gap-3">
+        <div class="collapse collapse-plus bg-white border border-base-300 rounded-2xl">
+          <input type="radio" name="faq" aria-label="Вопрос: какая категория прав нужна">
+          <div class="collapse-title font-bold">Какая категория прав нужна?</div>
+          <div class="collapse-content text-sm text-muted">Если полная масса прицепа не превышает 750 кг, достаточно категории B. Для более тяжёлых караванов нужна BE. Уточните модель при бронировании — подскажем, что подойдёт под ваше удостоверение.</div>
+        </div>
+        <div class="collapse collapse-plus bg-white border border-base-300 rounded-2xl">
+          <input type="radio" name="faq" aria-label="Вопрос: что если нет фаркопа">
+          <div class="collapse-title font-bold">Что делать, если у меня нет фаркопа?</div>
+          <div class="collapse-content text-sm text-muted">Караван можно доставить на место стоянки — стоимость зависит от расстояния. Либо установите ТСУ заранее: на выдаче нужны фаркоп, розетка и исправная электрика.</div>
+        </div>
+        <div class="collapse collapse-plus bg-white border border-base-300 rounded-2xl">
+          <input type="radio" name="faq" aria-label="Вопрос: что входит в стоимость аренды">
+          <div class="collapse-title font-bold">Что входит в стоимость аренды?</div>
+          <div class="collapse-content text-sm text-muted">Комплектация каравана по выбранной модели, постель, посуда, кемпинговый набор и инструктаж. Не входят: топливо автомобиля, стоянки, газ сверх комплекта и доставка каравана.</div>
+        </div>
+        <div class="collapse collapse-plus bg-white border border-base-300 rounded-2xl">
+          <input type="radio" name="faq" aria-label="Вопрос: как возвращается залог">
+          <div class="collapse-title font-bold">Как возвращается залог?</div>
+          <div class="collapse-content text-sm text-muted">Залог вносится вместе с оплатой аренды и возвращается в день сдачи каравана после осмотра. Удерживается только стоимость подтверждённых повреждений.</div>
+        </div>
+        <div class="collapse collapse-plus bg-white border border-base-300 rounded-2xl">
+          <input type="radio" name="faq" aria-label="Вопрос: можно ли с животными">
+          <div class="collapse-title font-bold">Можно ли поехать с животными?</div>
+          <div class="collapse-content text-sm text-muted">По согласованию — сообщите об этом в заявке. После возврата с животными нужна дополнительная химчистка, её стоимость обсуждаем заранее.</div>
+        </div>
+        <div class="collapse collapse-plus bg-white border border-base-300 rounded-2xl">
+          <input type="radio" name="faq" aria-label="Вопрос: как отменить бронь">
+          <div class="collapse-title font-bold">Как отменить или перенести бронь?</div>
+          <div class="collapse-content text-sm text-muted">Бесплатно — не позднее чем за 7 дней до выдачи. Позже удерживается стоимость первых суток; условия переноса указаны в договоре.</div>
+        </div>
+      </div>
+      <p class="legal-note mt-5">Полные правила — в разделе <a class="link link-primary" href="usloviya/">«Условия аренды»</a>.</p>
+    </div>
+  </section>
+
+  <!-- ================= ЗАЯВКА ================= -->
+  <section id="lead" class="section">
+    <div class="container-x grid lg:grid-cols-2 gap-8 lg:gap-12 items-start">
+      <div>
+        <span class="eyebrow">Бронирование</span>
+        <h2 class="section-title mt-2">Проверим даты и посчитаем стоимость</h2>
+        <p class="text-muted mt-3 max-w-lg">Выберите караван и даты — покажем предварительную сумму. Заявку подтвердим в рабочее время: свободен ли караван в эти дни и что нужно подготовить.</p>
+
+        <div class="mt-8 space-y-4 text-sm">
+          <div class="flex items-center gap-3">
+            <span class="feature-icon shrink-0"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.8 19.8 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.12 4.18 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.9.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg></span>
+            <a class="font-semibold text-navy" href="tel:+74996382405">+7 (499) 638-24-05</a>
+          </div>
+          <div class="flex items-center gap-3">
+            <span class="feature-icon shrink-0"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg></span>
+            <a class="font-semibold text-navy" href="mailto:familycampers@ya.ru">familycampers@ya.ru</a>
+          </div>
+          <div class="flex items-start gap-3">
+            <span class="feature-icon shrink-0"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 0 1 16 0z"/><circle cx="12" cy="10" r="3"/></svg></span>
+            <span class="text-muted">Московская обл., г. Красногорск, Оптический пр., 8А<br><span class="text-xs">Пн–Пт: 9:00–18:00 · выдача по договорённости</span></span>
+          </div>
+        </div>
+      </div>
+
+      <div class="lead-card">
+        <h3 class="text-xl font-extrabold">Запрос на аренду</h3>
+        <p class="text-sm text-muted mt-1">Нажимая кнопку, вы соглашаетесь на обработку персональных данных.</p>
+
+        <form id="leadForm" class="mt-5 grid gap-3" novalidate>
+          <label class="form-control w-full">
+            <span class="label-text font-semibold text-sm mb-1">Караван *</span>
+            <select id="fModel" name="model" class="select select-bordered w-full rounded-xl" required>
+              <option value="fc360">FC 360 — 2–3 места, от 7 000 ₽/сутки</option>
+              <option value="fc430" selected>FC 430 — 4 места, от 8 000 ₽/сутки</option>
+              <option value="fc500">FC 500 — 5–6 мест, от 10 000 ₽/сутки</option>
+            </select>
+          </label>
+
+          <div class="grid sm:grid-cols-2 gap-3">
+            <label class="form-control w-full">
+              <span class="label-text font-semibold text-sm mb-1">Дата выдачи *</span>
+              <input id="fFrom" name="dateFrom" type="date" required class="input input-bordered w-full rounded-xl">
+            </label>
+            <label class="form-control w-full">
+              <span class="label-text font-semibold text-sm mb-1">Дата возврата *</span>
+              <input id="fTo" name="dateTo" type="date" required class="input input-bordered w-full rounded-xl">
+            </label>
+          </div>
+
+          <div id="calcResult" class="calc-box" aria-live="polite"></div>
+
+          <label class="form-control w-full">
+            <span class="label-text font-semibold text-sm mb-1">Имя *</span>
+            <input name="name" type="text" required autocomplete="name" class="input input-bordered w-full rounded-xl" placeholder="Как к вам обращаться">
+          </label>
+          <label class="form-control w-full">
+            <span class="label-text font-semibold text-sm mb-1">Телефон *</span>
+            <input name="phone" type="tel" required autocomplete="tel" inputmode="tel" class="input input-bordered w-full rounded-xl" placeholder="+7 (___) ___-__-__">
+          </label>
+          <label class="form-control w-full">
+            <span class="label-text font-semibold text-sm mb-1">Комментарий</span>
+            <textarea name="comment" rows="2" class="textarea textarea-bordered w-full rounded-xl" placeholder="Маршрут, сколько человек, животные, вопросы"></textarea>
+          </label>
+
+          <label class="label cursor-pointer justify-start gap-3 items-start py-1">
+            <input type="checkbox" name="consent" required class="checkbox checkbox-primary checkbox-sm mt-0.5">
+            <span class="text-xs leading-relaxed">
+              Я даю <a class="link link-primary" href="soglasie/" target="_blank" rel="noopener" data-consent-open aria-haspopup="dialog">согласие на обработку персональных данных</a>
+              и принимаю <a class="link link-primary" href="politika/" target="_blank" rel="noopener">политику обработки персональных данных</a>.
+            </span>
+          </label>
+
+          <input type="checkbox" name="botcheck" tabindex="-1" style="display:none" aria-hidden="true">
+
+          <button class="btn btn-primary rounded-xl" type="submit">Отправить запрос</button>
+          <div id="formOk" class="alert alert-success text-sm rounded-xl" hidden></div>
+          <div id="formErr" class="alert alert-error text-sm rounded-xl" hidden></div>
+        </form>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-foot">
+  <div class="container-x py-12 grid md:grid-cols-[1.2fr_0.8fr_0.8fr] gap-8">
+    <div>
+      <div class="flex items-center gap-2">
+        <img src="assets/img/logo-white.png" alt="FCampers" class="h-7 sm:h-8 w-auto" width="840" height="188">
+        <span class="text-[11px] font-extrabold uppercase tracking-[0.14em] text-white/70 border border-white/25 rounded-full px-2 py-0.5">Прокат</span>
+      </div>
+      <p class="text-sm mt-4 max-w-sm">Аренда прицепов-караванов Family Campers. Собственное производство в Красногорске, шесть караванов в прокате, сезон апрель–сентябрь.</p>
+    </div>
+    <div class="text-sm">
+      <div class="font-bold text-white mb-3">Реквизиты</div>
+      <p>ООО «Семейные кемперы»</p>
+      <p>ИНН 5024254758</p>
+      <p>КПП 502401001</p>
+      <p>ОГРН 1255000067574</p>
+      <p class="mt-2">Московская обл., г. Красногорск,<br>Оптический пр., 8А</p>
+    </div>
+    <div class="text-sm">
+      <div class="font-bold text-white mb-3">Контакты и документы</div>
+      <p><a href="tel:+74996382405">+7 (499) 638-24-05</a></p>
+      <p><a href="mailto:familycampers@ya.ru">familycampers@ya.ru</a></p>
+      <p class="mt-3"><a href="usloviya/">Условия аренды</a></p>
+      <p><a href="politika/" target="_blank" rel="noopener">Политика обработки персональных данных</a></p>
+      <p><a href="soglasie/" target="_blank" rel="noopener">Согласие на обработку персональных данных</a></p>
+      <p class="mt-3"><a href="https://familycampers.ru/" target="_blank" rel="noopener">Новые караваны под заказ →</a></p>
+    </div>
+  </div>
+  <div class="border-t border-white/10">
+    <div class="container-x py-5 flex flex-col sm:flex-row gap-3 sm:items-center sm:justify-between text-xs text-white/50">
+      <p>© <span data-year>2026</span> FCampers Прокат. Все права защищены.</p>
+      <p>Информация на сайте не является публичной офертой.</p>
+    </div>
+  </div>
+</footer>
+
+<div id="consentModal" class="consent-modal" hidden>
+  <div class="consent-modal__box" role="dialog" aria-modal="true" aria-labelledby="consentModalTitle">
+    <button type="button" class="consent-modal__close" data-consent-close aria-label="Закрыть">×</button>
+    <h3 id="consentModalTitle">Согласие на обработку персональных данных</h3>
+    <p>Заполняя форму на сайте проката, вы даёте согласие на обработку ваших персональных данных оператору — ООО «Семейные кемперы».</p>
+    <p class="text-sm text-muted">Полный текст: <a class="link link-primary" href="soglasie/" target="_blank" rel="noopener">согласие</a> · <a class="link link-primary" href="politika/" target="_blank" rel="noopener">политика обработки персональных данных</a></p>
+    <div class="flex flex-wrap gap-3 mt-5">
+      <button type="button" class="btn btn-primary rounded-xl" data-consent-accept>Согласен</button>
+      <button type="button" class="btn btn-outline rounded-xl" data-consent-close>Закрыть</button>
+    </div>
+  </div>
+</div>
+
+<script type="module" src="assets/build/app.js?v=541700ce"></script>
+</body>
+</html>

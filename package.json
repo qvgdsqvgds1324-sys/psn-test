@@ -1,0 +1,21 @@
+{
+  "name": "fcampers-prokat",
+  "version": "0.1.0",
+  "description": "FCampers Прокат — аренда прицепов-караванов",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build:css": "tailwindcss -i ./src/app.css -o ./assets/build/app.css --minify",
+    "build:js": "esbuild ./src/app.js --bundle --minify --format=esm --target=es2020 --outfile=./assets/build/app.js",
+    "build": "npm run build:css && npm run build:js && npm run stamp",
+    "stamp": "node scripts/stamp.mjs",
+    "serve": "node scripts/serve.mjs",
+    "dev": "node scripts/serve.mjs"
+  },
+  "dependencies": {
+    "@tailwindcss/cli": "^4.3.5",
+    "daisyui": "^5.8.1",
+    "esbuild": "^0.28.2",
+    "tailwindcss": "^4.3.5"
+  }
+}
