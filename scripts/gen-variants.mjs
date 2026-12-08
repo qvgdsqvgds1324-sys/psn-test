@@ -149,6 +149,84 @@ const THEMES = {
 `,
   },
 
+  /* светлая версия варианта 1 — та же типографика, белый фон */
+  v1l: {
+    title: 'Вариант 1L — «Американский индастриал, светлый»',
+    heroStyle: 'frame',
+    css: `
+:root{
+  --font-body:"Manrope",system-ui,sans-serif;
+  --font-display:"Oswald","Manrope",system-ui,sans-serif;
+  --bg:#FFFFFF; --ink:#101010; --muted:#61615E; --line:#101010;
+  --accent:#FFC400; --accent-ink:#101010;
+  --ghost-ink:#101010; --ghost-border:#101010;
+  --hdr-bg:#FFFFFF; --hdr-ink:#101010;
+  --mark-bg:#FFC400; --mark-ink:#101010; --mark-radius:2px;
+  --hero-bg:#FFFFFF; --hero-ink:#101010; --fact-bg:#FFFFFF;
+  --card-bg:#FFFFFF; --card-border:#DCDCD8; --card-radius:2px; --card-gap:16px;
+  --card-transition:border-color .2s ease, transform .2s ease; --card-hover:translateY(-2px);
+  --img-bg:#F4F4F2; --img-blend:normal;
+  --badge-bg:#FFC400; --badge-ink:#101010; --badge-radius:2px;
+  --price-ink:#101010;
+  --alt-bg:#F6F6F3; --ftr-bg:#101010; --ftr-ink:#EFEFEA;
+  --btn-radius:2px; --btn-weight:700; --btn-track:.06em;
+  --h1-size:78px; --h1-lh:.98; --h1-track:-.01em; --h1-case:uppercase; --h1-color:#101010; --h1-weight:600;
+  --h2-size:40px; --h2-weight:500; --h2-case:uppercase;
+  --nav-case:uppercase; --nav-track:.08em; --hdr-h:76px;
+}
+`,
+    heroMarkup: () => `
+<section class="hero hero--frame">
+  <div class="wrap hero__grid">
+    <div class="hero__text">
+      <span class="eyebrow">Дилер · Прицепы специального назначения</span>
+      <h1>Прицеп, который<br>не подведёт</h1>
+      <p class="lead">Перевозка техники, фургоны, мастерские, рефрижераторы. Подбираем под задачу, считаем смету за день, доставляем по РФ.</p>
+      <div class="hero__cta">
+        <a class="btn btn--primary" href="#">Подобрать прицеп →</a>
+        <a class="btn btn--ghost" href="#">Каталог</a>
+      </div>
+    </div>
+    <div class="hero__pic"><img src="../assets/img/model-400.webp" alt="Прицеп специального назначения"></div>
+  </div>
+</section>
+<div class="wrap"><div class="hero__facts">
+  <div class="fact"><b>6</b><span>направлений</span></div>
+  <div class="fact"><b>1 день</b><span>смета</span></div>
+  <div class="fact"><b>24 мес</b><span>гарантия по договору</span></div>
+  <div class="fact"><b>по РФ</b><span>доставка</span></div>
+</div></div>`,
+    extraCss: `
+.hdr{border-bottom-width:2px}
+.logo__name{font-size:10px;letter-spacing:.06em}
+.hdr nav{gap:18px;font-size:12.5px}
+.hdr__in{gap:20px}
+.btn--primary:hover{background:#E6B000;border-color:#E6B000}
+.hero--frame{padding:clamp(36px,4.5vw,64px) 0 0;background:#fff}
+.hero__grid{display:grid;gap:32px;align-items:center}
+@media(min-width:960px){.hero__grid{grid-template-columns:1.02fr .98fr;gap:48px}}
+.hero--frame h1{margin-top:14px}
+.hero--frame .lead{margin-top:16px}
+.hero__pic{border:2px solid #101010;background:#F4F4F2;line-height:0}
+.hero__pic img{width:100%;aspect-ratio:4/3;object-fit:cover}
+.hero__facts{margin-top:clamp(28px,3.5vw,48px);border-top:2px solid #101010;border-bottom:2px solid #101010;background:#fff}
+.hero__facts .fact{border-right:1px solid #E2E2DE}
+.hero__facts .fact:last-child{border-right:0}
+.fact{background:#fff}
+.fact b{color:#101010}
+.card{border-width:1px}
+.card:hover{border-color:#101010;box-shadow:6px 6px 0 #FFC400}
+.sec--alt{background:#F6F6F3;border-block:1px solid #E2E2DE}
+.step{border:1px solid #DCDCD8;border-top:3px solid #FFC400}
+.eyebrow{color:#101010;background:#FFC400;padding:4px 8px;letter-spacing:.12em}
+/* жёлтый текст на белом не проходит по контрасту — оставляем жёлтый только как заливку */
+.card__cat{color:#101010;font-weight:800}
+.step b{color:#101010}
+.hdr nav a:hover{color:#101010;text-decoration:underline;text-underline-offset:4px}
+.ftr{border-top:0}
+`,
+  },
+
   v2: {
     title: 'Вариант 2 — «Европейский инженерный»',
     heroStyle: 'split',
