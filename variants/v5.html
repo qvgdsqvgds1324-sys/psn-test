@@ -39,6 +39,24 @@ h2{font-family:var(--font-display);font-weight:var(--h2-weight);font-size:clamp(
 .logo__name{font-size:13px;line-height:1.15;font-weight:800;letter-spacing:var(--nav-track);text-transform:var(--nav-case);white-space:nowrap;flex:0 0 auto}
 .hdr__right{margin-left:auto;display:flex;align-items:center;gap:16px}
 .hdr__phone{font-size:14px;font-weight:700;white-space:nowrap}
+/* мобильная шапка */
+.burger{display:none;position:relative}
+.burger>summary{list-style:none;cursor:pointer;width:40px;height:40px;border:1px solid var(--line);border-radius:var(--btn-radius);display:grid;place-items:center}
+.burger>summary::-webkit-details-marker{display:none}
+.burger__icon{display:block;width:16px;height:2px;background:currentColor;position:relative}
+.burger__icon::before,.burger__icon::after{content:"";position:absolute;left:0;width:16px;height:2px;background:currentColor}
+.burger__icon::before{top:-5px}
+.burger__icon::after{top:5px}
+.burger__panel{position:absolute;right:0;top:calc(100% + 10px);background:var(--hdr-bg);border:1px solid var(--line);
+  border-radius:var(--card-radius);padding:14px;display:grid;gap:10px;min-width:min(76vw,250px);z-index:30;
+  box-shadow:0 18px 50px rgba(0,0,0,.18);font-size:14px;font-weight:600;color:var(--hdr-ink)}
+.burger__panel a{white-space:nowrap}
+.burger__panel .btn{width:100%}
+@media(max-width:1023px){.burger{display:block}.hdr nav{display:none}}
+@media(max-width:900px){.hdr__phone{display:none}}
+@media(max-width:560px){.hdr__cta{display:none}}
+@media(max-width:430px){.logo__name{display:none}}
+
 
 /* hero */
 .hero{position:relative;overflow:hidden;background:var(--hero-bg);color:var(--hero-ink)}
@@ -82,6 +100,15 @@ h2{font-family:var(--font-display);font-weight:var(--h2-weight);font-size:clamp(
 /* footer */
 .ftr{background:var(--ftr-bg);color:var(--ftr-ink);padding:36px 0;border-top:1px solid var(--line)}
 .ftr__in{display:flex;flex-wrap:wrap;gap:18px;justify-content:space-between;font-size:13px;opacity:.85}
+
+/* мобильные уточнения — обязательно в конце, иначе базовые правила перебивают */
+@media(max-width:560px){
+  .hero__cta{flex-direction:column;align-items:stretch;gap:10px}
+  .hero__cta .btn{width:100%}
+  .hero__cta>span{text-align:center}
+  .sec__head{flex-direction:column;align-items:stretch;gap:14px}
+  .sec__head .btn{width:100%}
+}
 
 
 :root{
@@ -139,7 +166,18 @@ body{background:
   <nav><a href="#">Каталог</a><a href="#">Направления</a><a href="#">Как купить</a><a href="#">Оплата и доставка</a><a href="#">Контакты</a></nav>
   <div class="hdr__right">
     <span class="hdr__phone">+7 (499) 638-24-05</span>
-    <a class="btn btn--primary" style="padding:11px 20px;font-size:13px" href="#">Получить смету</a>
+    <a class="btn btn--primary hdr__cta" style="padding:11px 20px;font-size:13px" href="#">Получить смету</a>
+    <details class="burger">
+      <summary aria-label="Меню"><span class="burger__icon"></span></summary>
+      <div class="burger__panel">
+        <a href="#">Каталог</a>
+        <a href="#">Направления</a>
+        <a href="#">Как купить</a>
+        <a href="#">Оплата и доставка</a>
+        <a href="#">Контакты</a>
+        <a class="btn btn--primary" style="padding:11px 18px;font-size:13px" href="#">Получить смету</a>
+      </div>
+    </details>
   </div>
 </div></header>
 
