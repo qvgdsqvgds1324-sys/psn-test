@@ -9,3 +9,7 @@ config.php
 docs/screenshots/*.png
 playwright-report/
 test-results/
+tools/models/raw/
+__pycache__/
+*.pyc
+*.pyo

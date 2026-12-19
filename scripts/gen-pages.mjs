@@ -44,6 +44,7 @@ const header = (prefix, current = '') => `<header class="site-head">
     </a>
     <nav class="hidden xl:flex items-center gap-6 ml-2" aria-label="Основная навигация">
       <a class="nav-link" href="${prefix}katalog/"${current === 'katalog' ? ' aria-current="page"' : ''}>Каталог</a>
+      <a class="nav-link" href="${prefix}3d/">3D-модели</a>
       <a class="nav-link" href="${prefix}katalog/#categories">Направления</a>
       <a class="nav-link" href="${prefix}#how">Как купить</a>
       <a class="nav-link" href="${prefix}usloviya/">Оплата и доставка</a>
@@ -61,6 +62,7 @@ const header = (prefix, current = '') => `<header class="site-head">
     <div class="container-x py-3 grid gap-1 text-sm font-semibold">
       <a class="mobile-menu-cta btn btn-primary btn-sm rounded-xl justify-center mb-2" href="${prefix}#lead">Получить смету</a>
       <a class="py-2" href="${prefix}katalog/">Каталог</a>
+      <a class="py-2" href="${prefix}3d/">3D-модели по фото</a>
       <a class="py-2" href="${prefix}katalog/#categories">Направления</a>
       <a class="py-2" href="${prefix}#how">Как купить</a>
       <a class="py-2" href="${prefix}usloviya/">Оплата и доставка</a>
@@ -89,6 +91,7 @@ const footer = (prefix) => `<footer class="site-foot">
       <p><a href="${PHONE_HREF}">${PHONE}</a></p>
       <p><a href="mailto:familycampers@ya.ru">familycampers@ya.ru</a></p>
       <p class="mt-3"><a href="${prefix}usloviya/">Оплата и доставка</a></p>
+      <p><a href="${prefix}3d/">3D-модели прицепов</a></p>
       <p><a href="${prefix}politika/" target="_blank" rel="noopener">Политика обработки персональных данных</a></p>
       <p><a href="${prefix}soglasie/" target="_blank" rel="noopener">Согласие на обработку персональных данных</a></p>
     </div>

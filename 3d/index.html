@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>3D-модели по фото — ПСН</title>
+  <meta name="description" content="Пять новых интерактивных 3D-моделей прицепов ПСН, воссозданных по фотографиям из чата: прицеп для собак, бортовой, раскладной дом, дом для спецслужб и прицеп для мотоциклов. AQUA 08 открывает коллекцию.">
+  <meta name="theme-color" content="#08182b">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="ru_RU">
+  <meta property="og:site_name" content="ПСН — Прицепы специального назначения">
+  <meta property="og:title" content="Пять прицепов, собранных по фото — 3D-коллекция ПСН">
+  <meta property="og:description" content="Вращайте, приближайте, рассматривайте детали. Пять новых 3D-моделей по фотографиям из чата ПСН и AQUA 08 как первая карточка коллекции.">
+  <meta property="og:url" content="https://qvgdsqvgds1324-sys.github.io/psn-test/3d/">
+  <meta property="og:image" content="https://qvgdsqvgds1324-sys.github.io/psn-test/assets/models/posters/psn-dog.webp">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="../assets/fonts/manrope-cyrillic-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="./style.css?v=1">
+  <script type="module" src="../assets/build/psn-viewer.js?v=1"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">К содержимому</a>
+
+  <header class="site-header">
+    <div class="container site-header__inner">
+      <a class="brand" href="../" aria-label="ПСН — Прицепы специального назначения, на главную">
+        <span class="brand__mark" aria-hidden="true">ПСН</span>
+        <span class="brand__copy"><strong>Прицепы специального</strong><span>назначения</span></span>
+      </a>
+      <nav class="site-nav" aria-label="Основная навигация">
+        <a href="#showroom" class="is-current">3D-просмотр</a>
+        <a href="#collection">Коллекция</a>
+        <a href="../katalog/">Каталог</a>
+        <a href="../">На главную <span aria-hidden="true">↗</span></a>
+      </nav>
+      <a class="header-cta" href="../#lead">Получить смету <span aria-hidden="true">→</span></a>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="container">
+        <div class="hero__eyebrow"><span class="hero__eyebrow-line"></span>3D-коллекция ПСН <span class="hero__eyebrow-divider">/</span> собрано по фотографиям</div>
+        <h1 id="hero-title">Пять прицепов,<br>собранных <em>по фото.</em></h1>
+        <div class="hero__bottom">
+          <p class="hero__lead">Фотографии из чата ПСН стали объёмными. Вращайте модели, приближайте фурнитуру и заглядывайте в детали: <strong>AQUA 08</strong> открывает коллекцию, а пять новых прицепов продолжают её — от компактного кинологического фургона до дома для экстренных служб.</p>
+          <div class="hero__actions">
+            <a class="button button--primary" href="#showroom">Рассмотреть в 3D <span aria-hidden="true">↓</span></a>
+            <a class="button button--outline" href="#collection">Вся коллекция <span class="button__count">06</span></a>
+          </div>
+        </div>
+        <div class="hero__stats" aria-label="Коллекция в цифрах">
+          <div class="hero-stat"><strong>05</strong><span>новых моделей<br>по фотографиям из чата</span></div>
+          <div class="hero-stat"><strong>360°</strong><span>свободный обзор:<br>тяните и приближайте</span></div>
+          <div class="hero-stat"><strong>GLB</strong><span>каждую модель можно<br>скачать для просмотра</span></div>
+          <div class="hero-stat hero-stat--accent"><strong>01</strong><span>первая карточка —<br><a href="https://qvgdsqvgds1324-sys.github.io/aqua08-toilet-trailer/" target="_blank" rel="noopener">AQUA 08 ↗</a></span></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="showroom" id="showroom" aria-labelledby="showroom-title">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <div class="section-label"><span>01</span> Интерактивный просмотр</div>
+            <h2 id="showroom-title">Каждый прицеп — <span>в деталях.</span></h2>
+          </div>
+          <p>Выберите модель в ленте ниже. Потяните сцену, чтобы обойти прицеп вокруг, или включите автооборот и просто наблюдайте.</p>
+        </div>
+
+        <div class="showroom__layout">
+          <div class="viewer-column">
+            <div class="stage" id="stage" data-model="psn-dog">
+              <canvas id="model-canvas" tabindex="0" aria-label="Интерактивная 3D-модель прицепа. Потяните мышью или пальцем, чтобы вращать."></canvas>
+              <div class="stage__topbar">
+                <div class="stage__caption"><span id="stage-number">02 / 06</span><i></i><span id="stage-kind">Прицеп для собак</span></div>
+                <div class="stage__badge"><span></span>3D по фотографиям</div>
+              </div>
+              <div class="stage__tools">
+                <button class="tool is-on" id="auto-toggle" type="button" aria-pressed="true">
+                  <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M20 7v5h-5M4 17v-5h5M6.1 8.2A7.2 7.2 0 0 1 19 10M18 15.8A7.2 7.2 0 0 1 5 14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                  <span>Автооборот включён</span>
+                </button>
+                <button class="tool" id="reset-view" type="button">
+                  <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M4 12a8 8 0 1 0 2.4-5.7M4 4v5h5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                  <span>Сбросить ракурс</span>
+                </button>
+              </div>
+              <div class="stage__hint" aria-hidden="true">
+                <span><svg viewBox="0 0 24 24" width="17" height="17"><path d="M8 11V7a2 2 0 0 1 4 0v3-6a2 2 0 0 1 4 0v6-4a2 2 0 0 1 4 0v7c0 4.4-2.8 7-7.2 7H12c-2 0-3.4-.8-4.7-2.5L4 12.2a1.8 1.8 0 0 1 2.8-2.2L8 11Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg><b>Тяните</b> — поворот</span>
+                <span><svg viewBox="0 0 24 24" width="17" height="17"><rect x="7" y="3" width="10" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M12 7v4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg><b>Колесо</b> — масштаб</span>
+              </div>
+              <div class="loading" id="loading" role="status" aria-live="polite">
+                <div class="loader-ring" aria-hidden="true"></div>
+                <span id="loading-label">Загружаем 3D-модель</span>
+                <div class="loader-track" aria-hidden="true"><i id="loading-bar"></i></div>
+              </div>
+              <div class="stage__fallback" id="webgl-fallback" hidden>
+                <strong>Для 3D-просмотра нужен WebGL.</strong>
+                <span>Откройте страницу в современном браузере или скачайте GLB-файл модели в карточке справа.</span>
+              </div>
+              <div class="viewer-toast" id="viewer-toast" role="status" aria-live="polite"></div>
+            </div>
+            <div class="viewer-caption">
+              <span><i class="live-dot"></i>Модель загружена с сервера ПСН</span>
+              <span>← → переключают модели с клавиатуры</span>
+            </div>
+          </div>
+          <aside class="details" id="model-details" aria-live="polite"></aside>
+        </div>
+
+        <div class="tabs-heading"><span>Все новые модели</span><i></i><span>Выберите карточку</span></div>
+        <div class="model-tabs" id="model-tabs" role="group" aria-label="Выбор 3D-модели"></div>
+      </div>
+    </section>
+
+    <section class="collection" id="collection" aria-labelledby="collection-title">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <div class="section-label"><span>02</span> Вся 3D-коллекция</div>
+            <h2 id="collection-title">Шесть моделей. <span>Начните с AQUA.</span></h2>
+          </div>
+          <p>Первая карточка — уже опубликованная витрина AQUA 08. Остальные пять собраны по фотографиям из чата ПСН: нажмите на превью, чтобы открыть модель в просмотрщике.</p>
+        </div>
+        <div class="collection-grid" id="collection-grid"></div>
+      </div>
+    </section>
+
+    <section class="process" aria-labelledby="process-title">
+      <div class="container">
+        <div class="process__panel">
+          <div class="process__intro">
+            <div class="section-label"><span>03</span> Как это сделано</div>
+            <h2 id="process-title">От фотографии —<br>до модели, которую<br>можно вращать.</h2>
+            <p>Мы не выдаём реконструкцию за заводской чертёж. Это честная визуальная модель для выбора и обсуждения: форма, узлы и отделка читаются по снимкам, а точные размеры и комплектацию нужно уточнять у производителя.</p>
+          </div>
+          <ol class="process__steps">
+            <li><span class="process__num">01</span><div><strong>Разбираем кадры</strong><p>Смотрим ракурсы, силуэт, число осей, двери, люки, фурнитуру и цветовые акценты.</p></div></li>
+            <li><span class="process__num">02</span><div><strong>Собираем форму</strong><p>Строим кузов, раму, колёса и мелкие детали. Каждая модель — процедурный 3D-объект, а не вывеска с картинкой.</p></div></li>
+            <li><span class="process__num">03</span><div><strong>Проверяем в браузере</strong><p>Упаковываем GLB для быстрой загрузки, тестируем вращение, масштаб, переключение и мобильный вид.</p></div></li>
+          </ol>
+        </div>
+        <div class="honesty-note">
+          <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M12 10.5v6M12 7.3v.3" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg>
+          <p><strong>Важно.</strong> Модели созданы по фотографиям и являются художественной реконструкцией для сайта ПСН. Габариты, массы и нагрузки не указаны намеренно: их следует брать из официальной спецификации. Мелкий крепёж, подсветка и часть фурнитуры могут быть творческим обобщением.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container site-footer__inner">
+      <a class="brand brand--footer" href="../" aria-label="ПСН — на главную">
+        <span class="brand__mark" aria-hidden="true">ПСН</span>
+        <span class="brand__copy"><strong>Прицепы специального</strong><span>назначения</span></span>
+      </a>
+      <div class="site-footer__links">
+        <a href="../katalog/">Каталог</a>
+        <a href="../#lead">Оставить заявку</a>
+        <a href="https://github.com/qvgdsqvgds1324-sys/psn-test" target="_blank" rel="noopener">Исходный код <span aria-hidden="true">↗</span></a>
+      </div>
+      <div class="site-footer__bottom"><span>© 2026 Прицепы специального назначения</span><span>3D-коллекция по фотографиям из чата ПСН</span></div>
+    </div>
+  </footer>
+  <noscript><div class="noscript">Для интерактивного 3D-просмотра включите JavaScript. Модели доступны в коллекции на этой странице.</div></noscript>
+</body>
+</html>

@@ -20,7 +20,7 @@
   <meta name="twitter:image" content="https://qvgdsqvgds1324-sys.github.io/psn-test/assets/img/model-400.webp">
   <link rel="icon" href="assets/img/logo.png">
   <link rel="preload" href="assets/fonts/manrope-cyrillic-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="assets/build/app.css?v=00f62fee">
+  <link rel="stylesheet" href="assets/build/app.css?v=a07fc21b">
   <script src="assets/js/track.js" defer></script>
 </head>
 <body>
@@ -44,6 +44,7 @@
 
     <nav class="hidden xl:flex items-center gap-6 ml-2" aria-label="Основная навигация">
       <a class="nav-link" href="katalog/">Каталог</a>
+      <a class="nav-link" href="3d/">3D-модели</a>
       <a class="nav-link" href="katalog/#categories">Направления</a>
       <a class="nav-link" href="#how">Как купить</a>
       <a class="nav-link" href="usloviya/">Оплата и доставка</a>
@@ -62,6 +63,7 @@
     <div class="container-x py-3 grid gap-1 text-sm font-semibold">
       <a class="mobile-menu-cta btn btn-primary btn-sm rounded-xl justify-center mb-2" href="#lead">Получить смету</a>
       <a class="py-2" href="katalog/">Каталог</a>
+      <a class="py-2" href="3d/">3D-модели по фото</a>
       <a class="py-2" href="katalog/#categories">Направления</a>
       <a class="py-2" href="#how">Как купить</a>
       <a class="py-2" href="usloviya/">Оплата и доставка</a>
@@ -88,6 +90,7 @@
 
         <div class="mt-7 flex flex-wrap gap-3">
           <a class="btn btn-primary btn-lg rounded-xl" href="katalog/">Смотреть каталог</a>
+          <a class="btn btn-outline btn-lg rounded-xl text-white border-white/40 hover:bg-white hover:text-navy" href="3d/">3D-модели по фото <span aria-hidden="true">↗</span></a>
           <a class="btn btn-outline btn-lg rounded-xl text-white border-white/40 hover:bg-white hover:text-navy" href="#lead">Получить смету</a>
         </div>
 
@@ -111,6 +114,26 @@
         </div>
       </div>
       <p class="text-white/45 text-xs lg:col-start-2">На фото — типовые прицепы. Фото моделей ПСН добавим из цеха.</p>
+    </div>
+  </section>
+
+  <!-- ================= 3D-КОЛЛЕКЦИЯ ПО ФОТО ================= -->
+  <section id="3d" aria-labelledby="three-d-title" style="background:#08182b;color:#fff;padding:58px 0;border-top:1px solid rgba(255,255,255,.08);border-bottom:1px solid rgba(255,255,255,.08)">
+    <div class="container-x" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:34px;align-items:center">
+      <div>
+        <span class="eyebrow" style="color:#ff8fb3">3D-коллекция · по фотографиям из чата ПСН</span>
+        <h2 id="three-d-title" class="section-title" style="color:#fff;margin-top:12px">Пять новых прицепов.<br>Теперь их можно вращать.</h2>
+        <p style="color:rgba(232,242,250,.74);max-width:620px;margin:16px 0 0;line-height:1.7">Прицеп для собак, бортовой прицеп, раскладной дом, дом для спецслужб и прицеп для мотоциклов — объёмные модели, собранные по кадрам из переписки. <strong style="color:#fff">AQUA 08</strong> открывает коллекцию.</p>
+        <div style="display:flex;flex-wrap:wrap;align-items:center;gap:14px;margin-top:24px">
+          <a class="btn btn-primary rounded-xl" href="3d/">Открыть 3D-витрину <span aria-hidden="true">→</span></a>
+          <span style="color:rgba(214,231,244,.56);font-size:12px">Вращение 360° · скачивание GLB · бесплатно</span>
+        </div>
+      </div>
+      <a href="3d/" aria-label="Открыть коллекцию из пяти новых 3D-моделей прицепов" style="display:grid;grid-template-columns:1.2fr .8fr;grid-template-rows:1fr 1fr;gap:10px;text-decoration:none;min-height:235px">
+        <img src="assets/models/posters/psn-dog.webp" alt="3D-модель прицепа для собак" width="960" height="720" style="grid-row:span 2;width:100%;height:100%;object-fit:cover;border-radius:20px;border:1px solid rgba(255,255,255,.13)" loading="lazy">
+        <img src="assets/models/posters/psn-foldhouse.webp" alt="3D-модель раскладного дома" width="960" height="720" style="width:100%;height:100%;object-fit:cover;border-radius:16px;border:1px solid rgba(255,255,255,.13)" loading="lazy">
+        <img src="assets/models/posters/psn-service.webp" alt="3D-модель дома для спецслужб" width="960" height="720" style="width:100%;height:100%;object-fit:cover;border-radius:16px;border:1px solid rgba(255,255,255,.13)" loading="lazy">
+      </a>
     </div>
   </section>
 
@@ -460,6 +483,6 @@
   </div>
 </div>
 
-<script type="module" src="assets/build/app.js?v=56a994cf"></script>
+<script type="module" src="assets/build/app.js?v=d79eb0ab"></script>
 </body>
 </html>
