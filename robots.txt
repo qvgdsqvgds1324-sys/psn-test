@@ -1,2 +1,3 @@
 User-agent: *
-Disallow: /
+Allow: /
+Sitemap: https://qvgdsqvgds1324-sys.github.io/psn-test/sitemap.xml

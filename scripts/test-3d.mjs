@@ -152,16 +152,15 @@ try {
 
   await page.goto(`${base}/`, { waitUntil: 'networkidle' });
   const rootCheck = await page.evaluate(() => ({
-    navLinks: [...document.querySelectorAll('a[href="3d/"]')].length,
-    promo: Boolean(document.querySelector('#three-d-title')),
-    promoHref: document.querySelector('[id="3d"] a.btn')?.getAttribute('href'),
+    links: [...document.querySelectorAll('a')].filter((a) => a.href === location.origin + new URL('./3d/', location.href).pathname).length,
+    promo: Boolean(document.querySelector('.band3d')) && document.querySelectorAll('#models .pcard').length === 6,
     overflow: document.documentElement.scrollWidth > innerWidth + 1,
   }));
-  ok('PSN homepage now promotes the 3D collection', rootCheck.promo && rootCheck.promoHref === '3d/' && rootCheck.navLinks >= 3);
+  ok('PSN homepage now promotes the 3D collection', rootCheck.promo && rootCheck.links >= 3, `${rootCheck.links} showroom links`);
   ok('homepage has no horizontal overflow at 1440', !rootCheck.overflow);
-  await page.evaluate(() => window.scrollTo({ top: document.querySelector('[id="3d"]').offsetTop - 82, behavior: 'instant' }));
+  await page.evaluate(() => window.scrollTo({ top: document.querySelector('.band3d').offsetTop - 82, behavior: 'instant' }));
   await page.waitForTimeout(650);
-  await shot('home-3d-entry.png');
+  await shot('home-3d-band.png');
   await page.goto(`${base}/katalog/`, { waitUntil: 'networkidle' });
   ok('catalog navigation links to the 3D models', (await page.locator('a[href="../3d/"]').count()) >= 2);
   await context.close();

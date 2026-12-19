@@ -1,0 +1,221 @@
+// Приёмочные проверки публичного сайта ПСН в реальном браузере Edge.
+// Сервер: PORT=8131 node scripts/serve.mjs. Запуск: node scripts/test-site.mjs [baseUrl] [--shots]
+import { chromium } from 'playwright-core';
+import assert from 'node:assert/strict';
+import { mkdir } from 'node:fs/promises';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { MODELS } from '../src/site-data.mjs';
+
+const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
+const args = process.argv.slice(2);
+const base = (args.find((x) => x.startsWith('http')) || 'http://127.0.0.1:8130').replace(/\/$/, '');
+const shots = args.includes('--shots');
+const docs = path.join(root, 'docs', 'site');
+if (shots) await mkdir(docs, { recursive: true });
+const browser = await chromium.launch({
+  executablePath: process.env.PSN_BROWSER || 'C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe',
+  headless: true,
+  args: ['--no-sandbox', '--enable-webgl', '--ignore-gpu-blocklist'],
+});
+const checks = [];
+const ok = (name, cond, detail = '') => {
+  assert.ok(cond, `${name}${detail ? ': ' + detail : ''}`);
+  checks.push(name);
+  console.log(`  ✓ ${name}${detail ? ' — ' + detail : ''}`);
+};
+const errors = [];
+const track = (page, prefix = '') => {
+  page.on('pageerror', (e) => errors.push(prefix + 'PAGEERROR ' + e.message));
+  page.on('console', (m) => { if (m.type() === 'error') errors.push(prefix + m.text()); });
+  page.on('response', (r) => { if (r.status() >= 400 && !r.url().includes('/does-not-exist/')) errors.push(prefix + `HTTP ${r.status()} ${r.url()}`); });
+};
+let page;
+async function go(route, wait = 'networkidle') {
+  const resp = await page.goto(base + route, { waitUntil: wait });
+  return resp;
+}
+async function shot(name, fullPage = false) {
+  if (shots) await page.screenshot({ path: path.join(docs, name), fullPage });
+}
+async function text(sel) { return (await page.locator(sel).textContent()).trim(); }
+async function pageScrollWidth() { return page.evaluate(() => [document.documentElement.scrollWidth, window.innerWidth]); }
+
+try {
+  const context = await browser.newContext({ viewport: { width: 1440, height: 1000 }, deviceScaleFactor: 1, reducedMotion: 'no-preference' });
+  await context.addInitScript(() => {
+    window.__opened = [];
+    window.open = (url) => { window.__opened.push(String(url)); return null; };
+  });
+  page = await context.newPage();
+  track(page);
+
+  console.log('ГЛАВНАЯ /');
+  let r = await go('/');
+  ok('homepage responds 200 and uses the new title', r.status() === 200 && (await page.title()).includes('продажа, подбор и 3D-модели'));
+  await page.evaluate(() => document.fonts.ready);
+  const fonts = await page.evaluate(() => [...document.fonts].filter((f) => f.status === 'loaded').map((f) => f.family));
+  ok('Oswald and Manrope load locally', fonts.includes('Oswald') && fonts.includes('Manrope'), [...new Set(fonts)].join(', '));
+  const h1 = (await page.locator('h1').innerText()).replace(/\s+/g, ' ').trim();
+  ok('hero carries the bold industrial headline', h1 === 'ПРИЦЕП, КОТОРЫЙ НЕ ПОДВЕДЁТ', h1);
+  ok('hero uses a real photo-based model poster', await page.locator('.hero__pic img').evaluate((im) => im.complete && im.naturalWidth === 960));
+  ok('six real models are shown in the homepage catalogue', (await page.locator('#models .pcard').count()) === 6 && (await page.locator('#models .pcard').evaluateAll((els) => els.map((e) => e.dataset.model))).join(',') === MODELS.map((m) => m.slug).join(','));
+  ok('all six homepage card images are loaded', await page.locator('#models .pcard__img img').evaluateAll((imgs) => imgs.every((im) => im.complete && im.naturalWidth > 0)));
+  ok('homepage has four proof facts and the 3D feature band', (await page.locator('.hero .fact').count()) === 4 && (await page.locator('.band3d').count()) === 1);
+  ok('homepage keeps AQUA 08 as the first card', (await page.locator('#models .pcard').first().getAttribute('data-model')) === 'aqua08');
+  ok('homepage has six benefits and four purchase steps', (await page.locator('.benefit').count()) === 6 && (await page.locator('.step').count()) === 4);
+  ok('homepage FAQ has five questions', (await page.locator('.faq details').count()) === 5);
+  let sw = await pageScrollWidth();
+  ok('desktop homepage has no horizontal overflow', sw[0] <= sw[1] + 1, `${sw[0]} / ${sw[1]}`);
+  const bodyText = (await page.locator('body').innerText()).toLowerCase();
+  ok('old rental/test placeholder copy is gone from homepage', !/fcampers|псн-тех|псн-фургон|псн-мастер|псн-реф|тестовая версия/.test(bodyText));
+  const homeLinks = await page.locator('a').evaluateAll((els) => els.map((e) => e.href));
+  ok('homepage links to the 3D showroom and six product pages', homeLinks.filter((h) => h === base + '/3d/').length >= 3 && MODELS.every((m) => homeLinks.includes(base + `/katalog/${m.slug}/`)), `${homeLinks.filter((h) => h === base + '/3d/').length} showroom links`);
+  await shot('home-desktop.png');
+  if (shots) await page.screenshot({ path: path.join(docs, 'home-desktop-full.png'), fullPage: true });
+  await page.locator('.faq details').nth(1).locator('summary').click();
+  ok('FAQ accordion opens on click', await page.locator('.faq details').nth(1).evaluate((el) => el.open));
+
+  console.log('КАТАЛОГ /katalog/');
+  r = await go('/katalog/');
+  ok('catalog responds 200', r.status() === 200);
+  ok('catalog shows six models and three filters', (await page.locator('#catalogGrid .pcard').count()) === 6 && (await page.locator('.filter-btn').count()) === 3);
+  ok('catalog explains model count to screen readers', (await page.locator('#catalogCount').textContent()).includes('6'));
+  await page.locator('.filter-btn[data-filter="cargo"]').click();
+  let visibleIds = await page.locator('#catalogGrid .pcard:not(.is-filtered)').evaluateAll((els) => els.map((e) => e.dataset.model));
+  ok('filter «Перевозка и платформы» leaves dog, flatbed and moto', visibleIds.join(',') === 'psn-dog,psn-flatbed,psn-moto', visibleIds.join(', '));
+  ok('filter updates the visible counter', (await page.locator('#catalogCount').textContent()) === 'Показано 3 из 6 моделей');
+  await page.locator('.filter-btn[data-filter="modules"]').click();
+  visibleIds = await page.locator('#catalogGrid .pcard:not(.is-filtered)').evaluateAll((els) => els.map((e) => e.dataset.model));
+  ok('filter «Дома и модули» leaves AQUA 08, foldhouse and service', visibleIds.join(',') === 'aqua08,psn-foldhouse,psn-service', visibleIds.join(', '));
+  ok('active filter is exposed with aria-pressed', (await page.locator('.filter-btn[data-filter="modules"]').getAttribute('aria-pressed')) === 'true');
+  await page.locator('.filter-btn[data-filter="all"]').click();
+  ok('«Все модели» restores all six cards', (await page.locator('#catalogGrid .pcard:not(.is-filtered)').count()) === 6);
+  await shot('catalog-desktop.png');
+
+  console.log('ШЕСТЬ КАРТОЧЕК ТОВАРОВ');
+  for (const m of MODELS) {
+    r = await go(`/katalog/${m.slug}/`);
+    const title = await text('h1');
+    const cards = await page.locator('.related .pcard').count();
+    const specs = await page.locator('.spec-row').count();
+    const uses = await page.locator('.use-list li').count();
+    const selected = await page.locator('#leadModel').inputValue();
+    const glbHref = m.glb ? await page.locator('.product-actions__sub a').first().getAttribute('href') : null;
+    const cta = await page.locator('.product-view-cta__actions a').first().getAttribute('href');
+    let glbOk = true;
+    if (m.glb) {
+      const glb = await page.request.get(new URL(glbHref, page.url()).href);
+      glbOk = glb.status() === 200 && (await glb.body()).length > 200000;
+    }
+    const externalOk = m.external3d ? cta === m.external3d : cta === `../../3d/#${m.viewerId}`;
+    ok(`${m.slug}: title, content, related, 3D link${m.glb ? ' and GLB' : ''}`, r.status() === 200 && title === m.title && cards === 3 && specs === m.specs.length && uses >= 3 && selected === m.slug && glbOk && externalOk, `${title}; ${specs} specs; ${uses} use cases`);
+    ok(`${m.slug}: price is «Цена по запросу», disclaimer present`, (await page.locator('.product-price').textContent()).includes('Цена по запросу') && (await page.locator('.disclaimer').count()) === 1);
+  }
+
+  await go('/katalog/psn-service/');
+  await shot('product-service-desktop.png');
+  await go('/katalog/aqua08/');
+  ok('AQUA 08 links out to its own interactive showroom', (await page.locator('.product-actions a.btn--ghost').getAttribute('href')) === 'https://qvgdsqvgds1324-sys.github.io/aqua08-toilet-trailer/');
+  ok('AQUA 08 page makes clear it is a presentation concept', (await page.locator('.disclaimer').innerText()).includes('презентационный концепт'));
+  await shot('product-aqua-desktop.png');
+  await go('/katalog/psn-moto/');
+  await page.locator('.product-actions a.btn--ghost').click();
+  await page.waitForFunction(() => window.__PSN_VIEWER__?.state.loaded && window.__PSN_VIEWER__.state.id === 'psn-moto', null, { timeout: 30000 });
+  ok('«Смотреть в 3D» on a product page opens its model in the real showroom', page.url().endsWith('/3d/#psn-moto') && (await page.evaluate(() => window.__PSN_VIEWER__.state.stats.triangles)) > 30000);
+
+  console.log('ЗАЯВКА В WHATSAPP / ПОЧТУ');
+  await go('/katalog/psn-dog/');
+  await page.locator('#leadForm button[type="submit"]').click();
+  ok('empty lead form is rejected at the name field', (await page.locator('#leadError').isVisible()) && (await page.locator('#leadError').textContent()).includes('имя') && (await page.locator('#leadName').getAttribute('aria-invalid')) === 'true');
+  await page.fill('#leadName', 'Иван');
+  await page.fill('#leadPhone', '12-34');
+  await page.locator('#leadForm button[type="submit"]').click();
+  ok('invalid phone is rejected with an accessible message', (await page.locator('#leadError').textContent()).includes('телефон') && (await page.locator('#leadPhone').getAttribute('aria-invalid')) === 'true');
+  await page.fill('#leadPhone', '+7 (999) 123-45-67');
+  await page.locator('#leadForm button[type="submit"]').click();
+  ok('consent is required before a draft can be created', (await page.locator('#leadError').textContent()).includes('согласие'));
+  await page.fill('#leadTask', 'Поездки с двумя собаками на выставки');
+  await page.locator('#leadForm input[name="consent"]').check();
+  await page.locator('#leadForm button[type="submit"]').click();
+  await page.waitForTimeout(350);
+  const lead = await page.evaluate(() => ({
+    hidden: document.querySelector('#leadResult').hidden,
+    status: document.querySelector('#leadStatus').textContent,
+    wa: document.querySelector('#leadWhatsapp').href,
+    mail: document.querySelector('#leadMail').href,
+    opened: window.__opened.at(-1),
+    errorHidden: document.querySelector('#leadError').hidden,
+  }));
+  const waText = new URL(lead.wa).searchParams.get('text');
+  const mailText = new URL(lead.mail).searchParams.get('body');
+  ok('valid form creates a WhatsApp draft without sending it', !lead.hidden && lead.errorHidden && lead.opened === lead.wa && lead.wa.startsWith('https://wa.me/74996382405?text='));
+  ok('draft contains preselected model, name, phone and task', ['Модель: Прицеп для собак', 'Имя: Иван', 'Телефон: +7 (999) 123-45-67', 'Поездки с двумя собаками на выставки'].every((part) => waText.includes(part)) && lead.status.includes('Прицеп для собак'));
+  ok('email alternative carries the same draft', lead.mail.startsWith('mailto:familycampers@ya.ru?') && mailText === waText);
+  ok('consent links point to the correct legal pages', (await page.locator('.consent a').first().getAttribute('href')) === '../../soglasie/' && (await page.locator('.consent a').last().getAttribute('href')) === '../../politika/');
+  const legalTargets = await Promise.all(['/politika/', '/soglasie/'].map(async (p) => (await page.request.get(base + p)).status()));
+  ok('both legal documents are reachable', legalTargets.every((x) => x === 200));
+  await go('/');
+  ok('homepage form starts with neutral model choice', (await page.locator('#leadModel').inputValue()) === '');
+
+  console.log('УСЛОВИЯ, ПРАВОВЫЕ СТРАНИЦЫ, РЕДИРЕКТЫ');
+  r = await go('/usloviya/');
+  ok('terms page explains payment, delivery, documents and warranty', r.status() === 200 && (await page.locator('.terms-section').count()) === 8 && (await page.locator('h1').innerText()).replace(/\s+/g, ' ').includes('ОПЛАТА, ДОСТАВКА'));
+  ok('terms page uses the unified header and footer', (await page.locator('.site-head').count()) === 1 && (await page.locator('.site-foot').count()) === 1);
+  for (const [dir, expected] of [['politika', 'Политика обработки персональных данных'], ['soglasie', 'Согласие на обработку персональных данных']]) {
+    r = await go(`/${dir}/`);
+    const t = await text('h1');
+    const body = await page.locator('body').innerText();
+    ok(`${dir}: legal document is styled in the unified shell`, r.status() === 200 && t.includes(expected) && (await page.locator('.legal-card').count()) === 1 && (await page.locator('.site-head').count()) === 1);
+    ok(`${dir}: no old FCampers / prokat-test references`, !/FCampers|prokat-test|каравана/i.test(body));
+  }
+  ok('consent now refers to a PSN trailer, not a caravan rental', (await page.locator('body').innerText()).includes('сведения о выбранной модели прицепа'));
+  r = await go('/katalog/psn-tech/');
+  await page.waitForURL(/\/katalog\/$/);
+  ok('retired fictional model URL redirects to the new catalogue', r.status() === 200 && page.url().endsWith('/katalog/'));
+  const bad = await context.newPage();
+  const badResp = await bad.goto(base + '/this-page-does-not-exist-psn/', { waitUntil: 'domcontentloaded' });
+  ok('missing page returns a branded 404 with a route back', badResp.status() === 404 && (await bad.locator('h1').textContent()).includes('Такой страницы нет') && (await bad.locator('a').count()) >= 2);
+  await bad.close();
+
+  console.log('ШИРИНА 390×844');
+  const mobile = await browser.newContext({ viewport: { width: 390, height: 844 }, deviceScaleFactor: 1, isMobile: true, hasTouch: true });
+  await mobile.addInitScript(() => { window.open = () => null; });
+  const mpage = await mobile.newPage();
+  track(mpage, 'MOBILE ');
+  const previous = page;
+  page = mpage;
+  await go('/');
+  sw = await pageScrollWidth();
+  ok('mobile homepage has no horizontal overflow', sw[0] <= sw[1] + 1, `${sw[0]} / ${sw[1]}`);
+  ok('mobile header collapses navigation into a burger', await page.locator('#menuToggle').isVisible() && !(await page.locator('.head__nav').isVisible()) && !(await page.locator('.head__right .btn').isVisible()));
+  await page.locator('#menuToggle').click();
+  ok('burger opens the mobile menu and updates aria-expanded', (await page.locator('#menuToggle').getAttribute('aria-expanded')) === 'true' && await page.locator('#mobileMenu').isVisible() && (await page.locator('#mobileMenu a').count()) === 8);
+  await shot('home-mobile-menu.png');
+  await page.keyboard.press('Escape');
+  ok('Escape closes the mobile menu', (await page.locator('#menuToggle').getAttribute('aria-expanded')) === 'false' && await page.locator('#mobileMenu').isHidden());
+  await shot('home-mobile.png');
+  await go('/katalog/');
+  sw = await pageScrollWidth();
+  ok('mobile catalog fits viewport and filters wrap', sw[0] <= sw[1] + 1 && (await page.locator('.filter-btn').count()) === 3 && (await page.locator('.pcard').count()) === 6);
+  await go('/katalog/psn-service/');
+  sw = await pageScrollWidth();
+  const mobileWidths = await page.evaluate(() => ({ poster: document.querySelector('.product-poster').getBoundingClientRect().width, input: document.querySelector('#leadName').getBoundingClientRect().width, h1: document.querySelector('h1').getBoundingClientRect().width }));
+  ok('mobile product page fits viewport and form fields remain usable', sw[0] <= sw[1] + 1 && mobileWidths.poster > 330 && mobileWidths.poster <= 390 && mobileWidths.input > 230 && mobileWidths.h1 <= 360, JSON.stringify(mobileWidths));
+  await shot('product-service-mobile.png');
+  await go('/usloviya/');
+  sw = await pageScrollWidth();
+  ok('mobile terms page fits viewport', sw[0] <= sw[1] + 1);
+  await mobile.close();
+  page = previous;
+  await context.close();
+
+  ok('no browser errors, page errors or failed resources on normal pages', errors.length === 0, errors.slice(0, 4).join(' | '));
+  console.log(`\nPASS ${checks.length} checks`);
+} catch (error) {
+  console.error('\nFAILED after', checks.length, 'checks:', error.stack || error);
+  if (errors.length) console.error('Captured browser errors:', errors.slice(0, 12));
+  process.exitCode = 1;
+} finally {
+  await browser.close();
+}

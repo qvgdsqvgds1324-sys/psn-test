@@ -1,217 +1,154 @@
 <!doctype html>
-<html lang="ru" data-theme="fprokat">
+<html lang="ru">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Каталог прицепов специального назначения — Прицепы специального назначения</title>
-  <meta name="description" content="Прицепы для перевозки техники, закрытые фургоны, мастерские, рефрижераторы. Цена по запросу, смета в течение рабочего дня.">
+  <title>Каталог прицепов ПСН — шесть моделей с интерактивным 3D</title>
+  <meta name="description" content="Каталог ПСН: AQUA 08, прицеп для собак, бортовой прицеп, раскладной дом, дом для спецслужб и прицеп для мотоциклов. Сравнивайте назначение и оснащение, смотрите 3D и запрашивайте смету.">
   <link rel="canonical" href="https://qvgdsqvgds1324-sys.github.io/psn-test/katalog/">
-  <meta name="theme-color" content="#08182b">
+  <meta name="theme-color" content="#ffc400">
   <meta property="og:type" content="website">
   <meta property="og:locale" content="ru_RU">
-  <meta property="og:site_name" content="Прицепы специального назначения">
-  <meta property="og:title" content="Каталог прицепов специального назначения — Прицепы специального назначения">
-  <meta property="og:description" content="Прицепы для перевозки техники, закрытые фургоны, мастерские, рефрижераторы. Цена по запросу, смета в течение рабочего дня.">
+  <meta property="og:site_name" content="ПСН — Прицепы специального назначения">
+  <meta property="og:title" content="Каталог прицепов ПСН — шесть моделей с интерактивным 3D">
+  <meta property="og:description" content="Каталог ПСН: AQUA 08, прицеп для собак, бортовой прицеп, раскладной дом, дом для спецслужб и прицеп для мотоциклов. Сравнивайте назначение и оснащение, смотрите 3D и запрашивайте смету.">
   <meta property="og:url" content="https://qvgdsqvgds1324-sys.github.io/psn-test/katalog/">
-  <meta property="og:image" content="https://qvgdsqvgds1324-sys.github.io/psn-test/assets/img/model-400.webp">
+  <meta property="og:image" content="https://qvgdsqvgds1324-sys.github.io/psn-test/assets/models/posters/psn-dog.webp">
   <meta name="twitter:card" content="summary_large_image">
-  <link rel="icon" href="../assets/img/logo.png">
+  <meta name="twitter:title" content="Каталог прицепов ПСН — шесть моделей с интерактивным 3D">
+  <meta name="twitter:description" content="Каталог ПСН: AQUA 08, прицеп для собак, бортовой прицеп, раскладной дом, дом для спецслужб и прицеп для мотоциклов. Сравнивайте назначение и оснащение, смотрите 3D и запрашивайте смету.">
+  <meta name="twitter:image" content="https://qvgdsqvgds1324-sys.github.io/psn-test/assets/models/posters/psn-dog.webp">
+  <link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="../assets/fonts/oswald-cyr.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="../assets/fonts/manrope-cyrillic-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="../assets/build/app.css?v=a07fc21b">
-  <script src="../assets/js/track.js" defer></script>
+  <link rel="stylesheet" href="../assets/build/site.css?v=fe096319">
+  <script type="module" src="../assets/build/site.js?v=f630bf82"></script>
 </head>
 <body>
-<header class="site-head">
-  <div class="container-x flex items-center gap-4 py-3">
-    <a href="../" class="flex items-center gap-2 shrink-0" aria-label="Прицепы специального назначения — на главную">
-      <span class="brand-mark">ПСН</span>
-      <span class="hidden sm:block leading-tight">
-        <span class="block text-[13px] font-extrabold text-navy">Прицепы специального</span>
-        <span class="block text-[13px] font-extrabold text-navy">назначения</span>
-      </span>
+<a class="skip" href="#main">К содержимому</a>
+<header class="site-head" id="top">
+  <div class="wrap head">
+    <a class="brand" href="../" aria-label="ПСН — Прицепы специального назначения, на главную">
+      <span class="brand__mark" aria-hidden="true">ПСН</span>
+      <span class="brand__name">Прицепы<br>специального назначения</span>
     </a>
-    <nav class="hidden xl:flex items-center gap-6 ml-2" aria-label="Основная навигация">
-      <a class="nav-link" href="../katalog/" aria-current="page">Каталог</a>
-      <a class="nav-link" href="../3d/">3D-модели</a>
-      <a class="nav-link" href="../katalog/#categories">Направления</a>
-      <a class="nav-link" href="../#how">Как купить</a>
-      <a class="nav-link" href="../usloviya/">Оплата и доставка</a>
-      <a class="nav-link" href="../#faq">Вопросы</a>
-    </nav>
-    <div class="ml-auto flex items-center gap-2 sm:gap-3">
-      <a class="hidden md:block text-sm font-semibold text-navy whitespace-nowrap" href="tel:+74996382405">+7 (499) 638-24-05</a>
-      <a class="btn btn-primary btn-sm rounded-xl hidden sm:inline-flex" href="../#lead">Получить смету</a>
-      <button id="burger" class="btn btn-ghost btn-sm xl:hidden" type="button" aria-label="Меню" aria-expanded="false" aria-controls="mobileMenu">
-        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
-      </button>
+    <nav class="head__nav" aria-label="Основная навигация"><a href="../katalog/" aria-current="page">Каталог</a><a href="../3d/">3D-модели</a><a href="../#how">Как купить</a><a href="../usloviya/">Оплата и доставка</a><a href="../#contacts">Контакты</a></nav>
+    <div class="head__right">
+      <a class="head__phone" href="tel:+74996382405">+7 (499) 638-24-05</a>
+      <a class="btn btn--primary btn--sm" href="../#lead">Получить смету</a>
+      <button class="burger" id="menuToggle" type="button" aria-label="Открыть меню" aria-controls="mobileMenu" aria-expanded="false"><span class="burger__icon" aria-hidden="true"></span></button>
     </div>
   </div>
-  <div id="mobileMenu" class="mobile-menu xl:hidden border-t border-base-300 bg-white" hidden>
-    <div class="container-x py-3 grid gap-1 text-sm font-semibold">
-      <a class="mobile-menu-cta btn btn-primary btn-sm rounded-xl justify-center mb-2" href="../#lead">Получить смету</a>
-      <a class="py-2" href="../katalog/">Каталог</a>
-      <a class="py-2" href="../3d/">3D-модели по фото</a>
-      <a class="py-2" href="../katalog/#categories">Направления</a>
-      <a class="py-2" href="../#how">Как купить</a>
-      <a class="py-2" href="../usloviya/">Оплата и доставка</a>
-      <a class="py-2" href="../#faq">Вопросы</a>
-      <a class="py-2 text-primary" href="tel:+74996382405">+7 (499) 638-24-05</a>
+  <div class="mobile-menu" id="mobileMenu" hidden>
+    <div class="wrap">
+      <div class="mobile-menu__grid"><a href="../katalog/" aria-current="page">Каталог</a><a href="../3d/">3D-модели</a><a href="../#how">Как купить</a><a href="../usloviya/">Оплата и доставка</a><a href="../#contacts">Контакты</a></div>
+      <div class="mobile-menu__actions"><a class="btn btn--primary btn--sm" href="../#lead">Получить смету →</a><a class="btn btn--ghost btn--sm" href="../katalog/">Весь каталог</a></div>
+      <a class="mobile-menu__phone" href="tel:+74996382405">+7 (499) 638-24-05</a>
     </div>
   </div>
 </header>
+<main id="main">
 
-<main>
-  <section class="section bg-sand">
-    <div class="container-x">
-      <nav class="text-sm text-muted mb-6" aria-label="Хлебные крошки">
-        <a class="link link-hover" href="../">Главная</a> /
-        <span class="text-navy font-semibold">Каталог</span>
-      </nav>
-      <div class="max-w-3xl">
-        <span class="eyebrow">Каталог</span>
-        <h1 class="h1-fluid font-extrabold mt-3">Прицепы под задачу</h1>
-        <p class="text-muted mt-4">Готовые направления и модели, которые собираем под вашу задачу. Если нужной конфигурации нет — подберём или соберём по параметрам.</p>
-      </div>
+<section class="page-hero">
+  <div class="wrap">
+    <nav class="crumbs" aria-label="Хлебные крошки"><a href="../">Главная</a><i></i><span>Каталог</span></nav>
+    <div class="page-hero__row"><div><span class="eyebrow">Каталог ПСН · 06 моделей</span><h1>Техника под задачу</h1><p class="lead">От компактного фургона для питомцев до санитарного модуля на восемь кабин. Выберите направление, сравните оснащение и откройте любую модель в объёме — у каждой есть 3D-витрина.</p></div><div class="page-hero__stats" aria-label="Каталог в цифрах"><div><b>06</b><span>моделей</span></div><div><b>05</b><span>по фотографиям</span></div><div><b>3D</b><span>у каждой</span></div></div></div>
+  </div>
+</section>
+<section class="section">
+  <div class="wrap">
+    <div class="catalog-tools">
+      <div class="filters" data-catalog-filters role="group" aria-label="Фильтр моделей по назначению"><button class="filter-btn is-active" type="button" data-filter="all" aria-pressed="true">Все модели <small>6</small></button><button class="filter-btn" type="button" data-filter="cargo" aria-pressed="false">Перевозка и платформы <small>3</small></button><button class="filter-btn" type="button" data-filter="modules" aria-pressed="false">Дома и модули <small>3</small></button></div>
+      <span class="catalog-count" id="catalogCount" aria-live="polite">Показаны все 6 моделей</span>
     </div>
-  </section>
+    <div class="cards" id="catalogGrid"><article class="pcard" data-group="modules" data-model="aqua08">
+  <a class="pcard__img" href="../katalog/aqua08/" aria-label="AQUA 08 — открыть карточку">
+    <img src="../assets/models/posters/aqua08.webp" alt="AQUA 08 — 3D-постер прицепа ПСН" width="960" height="720" loading="lazy">
+    <span class="pcard__badge">Флагман коллекции</span><span class="pcard__3d">3D</span>
+  </a>
+  <div class="pcard__body">
+    <span class="pcard__cat">Санитарные модули</span>
+    <h3 class="pcard__name"><a href="../katalog/aqua08/">AQUA 08</a></h3>
+    <p class="pcard__note">Флагманский санитарный модуль: восемь кабин, двери с лестницами, солнечная кровля.</p>
+    <div class="pcard__foot"><span class="pcard__price">Цена по запросу</span><div class="pcard__actions"><a class="pcard__more" href="../katalog/aqua08/">Подробнее ↗</a><a class="btn btn--ghost btn--sm" href="../katalog/aqua08/#lead">Смета</a></div></div>
+  </div>
+</article>
+<article class="pcard" data-group="cargo" data-model="psn-dog">
+  <a class="pcard__img" href="../katalog/psn-dog/" aria-label="Прицеп для собак — открыть карточку">
+    <img src="../assets/models/posters/psn-dog.webp" alt="Прицеп для собак — 3D-постер прицепа ПСН" width="960" height="720" loading="lazy">
+    <span class="pcard__badge">Для питомцев</span><span class="pcard__3d">3D</span>
+  </a>
+  <div class="pcard__body">
+    <span class="pcard__cat">Перевозка животных</span>
+    <h3 class="pcard__name"><a href="../katalog/psn-dog/">Прицеп для собак</a></h3>
+    <p class="pcard__note">Компактный одноосный фургон с круглой вентиляцией, задними решётками и рифлёным рундуком.</p>
+    <div class="pcard__foot"><span class="pcard__price">Цена по запросу</span><div class="pcard__actions"><a class="pcard__more" href="../katalog/psn-dog/">Подробнее ↗</a><a class="btn btn--ghost btn--sm" href="../katalog/psn-dog/#lead">Смета</a></div></div>
+  </div>
+</article>
+<article class="pcard" data-group="cargo" data-model="psn-flatbed">
+  <a class="pcard__img" href="../katalog/psn-flatbed/" aria-label="Бортовой прицеп — открыть карточку">
+    <img src="../assets/models/posters/psn-flatbed.webp" alt="Бортовой прицеп — 3D-постер прицепа ПСН" width="960" height="720" loading="lazy">
+    <span class="pcard__badge">Универсальный</span><span class="pcard__3d">3D</span>
+  </a>
+  <div class="pcard__body">
+    <span class="pcard__cat">Грузовые платформы</span>
+    <h3 class="pcard__name"><a href="../katalog/psn-flatbed/">Бортовой прицеп</a></h3>
+    <p class="pcard__note">Лёгкая одноосная платформа с рёбристыми бортами, петлями, замками и запасным колесом на дышле.</p>
+    <div class="pcard__foot"><span class="pcard__price">Цена по запросу</span><div class="pcard__actions"><a class="pcard__more" href="../katalog/psn-flatbed/">Подробнее ↗</a><a class="btn btn--ghost btn--sm" href="../katalog/psn-flatbed/#lead">Смета</a></div></div>
+  </div>
+</article>
+<article class="pcard" data-group="modules" data-model="psn-foldhouse">
+  <a class="pcard__img" href="../katalog/psn-foldhouse/" aria-label="Раскладной дом — открыть карточку">
+    <img src="../assets/models/posters/psn-foldhouse.webp" alt="Раскладной дом — 3D-постер прицепа ПСН" width="960" height="720" loading="lazy">
+    <span class="pcard__badge">Дом-модуль</span><span class="pcard__3d">3D</span>
+  </a>
+  <div class="pcard__body">
+    <span class="pcard__cat">Жилые модули</span>
+    <h3 class="pcard__name"><a href="../katalog/psn-foldhouse/">Раскладной дом</a></h3>
+    <p class="pcard__note">Компактный транспортный контур дома: фанера, белая дверь с окном, быстрозажимные замки и синий патрубок.</p>
+    <div class="pcard__foot"><span class="pcard__price">Цена по запросу</span><div class="pcard__actions"><a class="pcard__more" href="../katalog/psn-foldhouse/">Подробнее ↗</a><a class="btn btn--ghost btn--sm" href="../katalog/psn-foldhouse/#lead">Смета</a></div></div>
+  </div>
+</article>
+<article class="pcard" data-group="modules" data-model="psn-service">
+  <a class="pcard__img" href="../katalog/psn-service/" aria-label="Дом для спец служб — открыть карточку">
+    <img src="../assets/models/posters/psn-service.webp" alt="Дом для спец служб — 3D-постер прицепа ПСН" width="960" height="720" loading="lazy">
+    <span class="pcard__badge">Для спецслужб</span><span class="pcard__3d">3D</span>
+  </a>
+  <div class="pcard__body">
+    <span class="pcard__cat">Сервисные модули</span>
+    <h3 class="pcard__name"><a href="../katalog/psn-service/">Дом для спец служб</a></h3>
+    <p class="pcard__note">Белый модуль с алюминиевыми углами, оранжево-синей ливреей, дверью с окном и маркировкой «112».</p>
+    <div class="pcard__foot"><span class="pcard__price">Цена по запросу</span><div class="pcard__actions"><a class="pcard__more" href="../katalog/psn-service/">Подробнее ↗</a><a class="btn btn--ghost btn--sm" href="../katalog/psn-service/#lead">Смета</a></div></div>
+  </div>
+</article>
+<article class="pcard" data-group="cargo" data-model="psn-moto">
+  <a class="pcard__img" href="../katalog/psn-moto/" aria-label="Прицеп для мотоциклов — открыть карточку">
+    <img src="../assets/models/posters/psn-moto.webp" alt="Прицеп для мотоциклов — 3D-постер прицепа ПСН" width="960" height="720" loading="lazy">
+    <span class="pcard__badge">С аппарелью</span><span class="pcard__3d">3D</span>
+  </a>
+  <div class="pcard__body">
+    <span class="pcard__cat">Перевозка техники</span>
+    <h3 class="pcard__name"><a href="../katalog/psn-moto/">Прицеп для мотоциклов</a></h3>
+    <p class="pcard__note">Закрытый фургон с опускаемой рифлёной аппарелью, светлым салоном, направляющими и запасным колесом.</p>
+    <div class="pcard__foot"><span class="pcard__price">Цена по запросу</span><div class="pcard__actions"><a class="pcard__more" href="../katalog/psn-moto/">Подробнее ↗</a><a class="btn btn--ghost btn--sm" href="../katalog/psn-moto/#lead">Смета</a></div></div>
+  </div>
+</article></div>
+    <div class="catalog-cta"><div><span class="eyebrow">Нестандартная задача?</span><h2>Нужной конфигурации нет в каталоге?</h2><p>Опишите, что перевозите или где планируете использовать модуль. Подберём ближайшую модель и обсудим изменения: размеры, двери, вентиляцию, электрику или крепления.</p></div><div class="catalog-cta__actions"><a class="btn btn--primary" href="../#lead">Обсудить задачу <span aria-hidden="true">→</span></a><a class="btn btn--ghost" href="tel:+74996382405">Позвонить</a></div></div>
+  </div>
+</section>
 
-  <section class="section">
-    <div class="container-x">
-      <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-5 lg:gap-6">
-        <article class="model-card reveal">
-          <div class="model-photo-wrap">
-            <img class="model-photo" src="../assets/img/model-300.webp" alt="ПСН-Тех 3500 — Перевозка техники" width="1600" height="1000" loading="lazy">
-            <span class="model-badge">В наличии</span>
-          </div>
-          <div class="p-5 flex flex-col grow">
-            <div class="flex items-baseline justify-between gap-3">
-              <h2 class="text-lg font-extrabold">ПСН-Тех 3500</h2>
-              <span class="text-xs font-semibold text-muted whitespace-nowrap">Перевозка техники</span>
-            </div>
-            <p class="text-sm text-muted mt-2">Закрытый прицеп для квадроциклов и снегоходов: рифлёный пол, аппарель, крепления.</p>
-            <div class="mt-auto pt-5 border-t border-base-300 flex flex-wrap items-center justify-between gap-3">
-              <span class="text-sm font-extrabold text-navy">Цена по запросу</span>
-              <a class="btn btn-primary btn-sm rounded-xl" href="psn-tech/">Подробнее</a>
-            </div>
-          </div>
-        </article>
-        <article class="model-card reveal">
-          <div class="model-photo-wrap">
-            <img class="model-photo" src="../assets/img/model-400.webp" alt="ПСН-Фургон 4000 — Закрытые фургоны" width="1600" height="1000" loading="lazy">
-            <span class="model-badge">Под заказ</span>
-          </div>
-          <div class="p-5 flex flex-col grow">
-            <div class="flex items-baseline justify-between gap-3">
-              <h2 class="text-lg font-extrabold">ПСН-Фургон 4000</h2>
-              <span class="text-xs font-semibold text-muted whitespace-nowrap">Закрытые фургоны</span>
-            </div>
-            <p class="text-sm text-muted mt-2">Универсальный закрытый фургон для оборудования, инструмента и грузов под замком.</p>
-            <div class="mt-auto pt-5 border-t border-base-300 flex flex-wrap items-center justify-between gap-3">
-              <span class="text-sm font-extrabold text-navy">Цена по запросу</span>
-              <a class="btn btn-primary btn-sm rounded-xl" href="psn-van/">Подробнее</a>
-            </div>
-          </div>
-        </article>
-        <article class="model-card reveal">
-          <div class="model-photo-wrap">
-            <img class="model-photo" src="../assets/img/model-500.webp" alt="ПСН-Мастер 4500 — Мастерские" width="1600" height="1000" loading="lazy">
-            <span class="model-badge">Под заказ</span>
-          </div>
-          <div class="p-5 flex flex-col grow">
-            <div class="flex items-baseline justify-between gap-3">
-              <h2 class="text-lg font-extrabold">ПСН-Мастер 4500</h2>
-              <span class="text-xs font-semibold text-muted whitespace-nowrap">Мастерские</span>
-            </div>
-            <p class="text-sm text-muted mt-2">Мобильная мастерская: верстак, освещение, розетки 220 В и отопление.</p>
-            <div class="mt-auto pt-5 border-t border-base-300 flex flex-wrap items-center justify-between gap-3">
-              <span class="text-sm font-extrabold text-navy">Цена по запросу</span>
-              <a class="btn btn-primary btn-sm rounded-xl" href="psn-master/">Подробнее</a>
-            </div>
-          </div>
-        </article>
-        <article class="model-card reveal">
-          <div class="model-photo-wrap">
-            <img class="model-photo" src="../assets/img/model-500.webp" alt="ПСН-Реф 3000 — Рефрижераторы" width="1600" height="1000" loading="lazy">
-            <span class="model-badge">Под заказ</span>
-          </div>
-          <div class="p-5 flex flex-col grow">
-            <div class="flex items-baseline justify-between gap-3">
-              <h2 class="text-lg font-extrabold">ПСН-Реф 3000</h2>
-              <span class="text-xs font-semibold text-muted whitespace-nowrap">Рефрижераторы</span>
-            </div>
-            <p class="text-sm text-muted mt-2">Изотермический фургон для перевозки продуктов и товаров с температурным режимом.</p>
-            <div class="mt-auto pt-5 border-t border-base-300 flex flex-wrap items-center justify-between gap-3">
-              <span class="text-sm font-extrabold text-navy">Цена по запросу</span>
-              <a class="btn btn-primary btn-sm rounded-xl" href="psn-ref/">Подробнее</a>
-            </div>
-          </div>
-        </article>
-      </div>
-      <p class="legal-note mt-5">Цены и комплектации указаны справочно и не являются публичной офертой. Точная стоимость — после согласования конфигурации.</p>
-    </div>
-  </section>
-
-  <section id="categories" class="section bg-sand">
-    <div class="container-x">
-      <h2 class="section-title">Направления</h2>
-      <p class="text-muted mt-3 max-w-2xl">Что возим — от квадроцикла до мобильной мастерской. Под каждое направление подберём модель и оснащение.</p>
-      <ul class="mt-8 grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
-        <li class="category-chip"><strong>Перевозка техники</strong><span>Квадроциклы, снегоходы, мотоциклы, гидроциклы</span></li>
-        <li class="category-chip"><strong>Закрытые фургоны</strong><span>Оборудование, инструмент, грузы под замком</span></li>
-        <li class="category-chip"><strong>Мастерские</strong><span>Мобильные сервисные и выездные бригады</span></li>
-        <li class="category-chip"><strong>Рефрижераторы</strong><span>Изотермические и холодильные фургоны</span></li>
-        <li class="category-chip"><strong>Лодки и гидроциклы</strong><span>Лодочные прицепы и слипы</span></li>
-        <li class="category-chip"><strong>Под задачу</strong><span>Индивидуальная планировка и оснащение</span></li>
-      </ul>
-    </div>
-  </section>
-
-  <section class="section">
-    <div class="container-x">
-      <div class="lead-card max-w-3xl">
-        <h2 class="text-2xl font-extrabold">Нет нужной конфигурации?</h2>
-        <p class="text-sm text-muted mt-2">Опишите задачу: что перевозите, габариты, нужен ли пол из алюминия, аппарель, электрика или отопление. Подберём модель или соберём под параметры.</p>
-        <div class="mt-5 flex flex-wrap gap-3">
-          <a class="btn btn-primary rounded-xl" href="../#lead">Получить смету</a>
-          <a class="btn btn-outline rounded-xl" href="tel:+74996382405">+7 (499) 638-24-05</a>
-        </div>
-      </div>
-    </div>
-  </section>
 </main>
-
 <footer class="site-foot">
-  <div class="container-x py-12 grid md:grid-cols-[1.2fr_0.8fr_0.8fr] gap-8">
-    <div>
-      <div class="flex items-center gap-2">
-        <span class="brand-mark brand-mark--light">ПСН</span>
-        <span class="text-[13px] font-extrabold text-white/85">Прицепы специального назначения</span>
-      </div>
-      <p class="text-sm mt-4 max-w-sm">Продажа прицепов специального назначения: перевозка техники, закрытые фургоны, мастерские, рефрижераторы, лодочные прицепы и проекты под задачу.</p>
+  <div class="wrap foot-top">
+    <div class="foot-brand">
+      <a class="brand" href="../" aria-label="ПСН — на главную"><span class="brand__mark" aria-hidden="true">ПСН</span><span class="brand__name">Прицепы<br>специального назначения</span></a>
+      <p>Шесть моделей для перевозки, сервиса и мобильных задач. Пять новых 3D-моделей собраны по фотографиям из чата ПСН, AQUA 08 открывает коллекцию.</p>
     </div>
-    <div class="text-sm">
-      <div class="font-bold text-white mb-3">Реквизиты</div>
-      <p class="text-white/50 text-xs">Реквизиты продавца уточняются</p>
-      <p class="mt-2 text-white/60 text-xs">Адрес и график — в разделе контактов на главной</p>
-    </div>
-    <div class="text-sm">
-      <div class="font-bold text-white mb-3">Контакты и документы</div>
-      <p><a href="tel:+74996382405">+7 (499) 638-24-05</a></p>
-      <p><a href="mailto:familycampers@ya.ru">familycampers@ya.ru</a></p>
-      <p class="mt-3"><a href="../usloviya/">Оплата и доставка</a></p>
-      <p><a href="../3d/">3D-модели прицепов</a></p>
-      <p><a href="../politika/" target="_blank" rel="noopener">Политика обработки персональных данных</a></p>
-      <p><a href="../soglasie/" target="_blank" rel="noopener">Согласие на обработку персональных данных</a></p>
-    </div>
+    <div class="foot-col"><h3>Каталог</h3><div class="foot-col__list"><a href="../katalog/aqua08/">AQUA 08</a><a href="../katalog/psn-dog/">Прицеп для собак</a><a href="../katalog/psn-flatbed/">Бортовой прицеп</a><a href="../katalog/psn-foldhouse/">Раскладной дом</a><a href="../katalog/psn-service/">Дом для спец служб</a><a href="../katalog/psn-moto/">Прицеп для мотоциклов</a></div></div>
+    <div class="foot-col"><h3>Покупателю</h3><div class="foot-col__list"><a href="../3d/">3D-витрина</a><a href="../#how">Как купить</a><a href="../usloviya/">Оплата и доставка</a><a href="../#faq">Вопросы и ответы</a><a href="../politika/">Политика ПДн</a><a href="../soglasie/">Согласие на обработку ПДн</a></div></div>
+    <div class="foot-col"><h3>Связаться</h3><div class="foot-col__list"><a class="foot-phone" href="tel:+74996382405">+7 (499) 638-24-05</a><a href="mailto:familycampers@ya.ru">familycampers@ya.ru</a><a href="https://wa.me/74996382405" target="_blank" rel="noopener">WhatsApp ↗</a><span>Красногорск, Московская область</span><span>Ответим в рабочее время</span></div></div>
   </div>
-  <div class="border-t border-white/10">
-    <div class="container-x py-5 flex flex-col sm:flex-row gap-3 sm:items-center sm:justify-between text-xs text-white/50">
-      <p>© <span data-year>2026</span> Прицепы специального назначения. Все права защищены.</p>
-      <p>Информация на сайте не является публичной офертой.</p>
-    </div>
-  </div>
+  <div class="wrap foot-bottom"><span>© 2026 ПСН · Прицепы специального назначения</span><span>Информация на сайте не является публичной офертой. Изображения — визуальные 3D-реконструкции.</span></div>
 </footer>
-
-<script type="module" src="../assets/build/app.js?v=d79eb0ab"></script>
 </body>
 </html>

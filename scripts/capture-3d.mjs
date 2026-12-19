@@ -26,15 +26,15 @@ try {
       body.poster-mode .model-tabs, body.poster-mode .collection, body.poster-mode .process,
       body.poster-mode .site-footer, body.poster-mode .stage__topbar, body.poster-mode .stage__tools,
       body.poster-mode .stage__hint, body.poster-mode .viewer-toast, body.poster-mode .skip-link { display: none !important; }
-      body.poster-mode { background: #0a1a2a !important; overflow: hidden !important; }
+      body.poster-mode { background: #c7cdc4 !important; overflow: hidden !important; }
       body.poster-mode main { display: block !important; }
-      body.poster-mode .showroom { padding: 0 !important; border: 0 !important; background: #0a1a2a !important; }
+      body.poster-mode .showroom { padding: 0 !important; border: 0 !important; background: #c7cdc4 !important; }
       body.poster-mode .showroom > .container { width: 960px !important; max-width: none !important; margin: 0 !important; }
       body.poster-mode .showroom__layout { display: block !important; }
       body.poster-mode .viewer-column { display: block !important; }
-      body.poster-mode .stage { width: 960px !important; height: 720px !important; flex: none !important; border-radius: 0 !important; border: 0 !important; box-shadow: none !important; background: radial-gradient(ellipse at 50% 41%, #344e63 0%, #1c3b52 33%, #0f283c 59%, #0a1b2c 83%, #081624 100%) !important; }
-      body.poster-mode .stage::before { opacity: .28 !important; }
-      body.poster-mode .stage::after { opacity: .8 !important; }
+      body.poster-mode .stage { width: 960px !important; height: 720px !important; flex: none !important; border-radius: 0 !important; border: 0 !important; box-shadow: none !important; background: radial-gradient(ellipse at 50% 41%, #e6e7e1 0%, #d8dbd4 39%, #c7cdc4 70%, #b7c0b7 100%) !important; }
+      body.poster-mode .stage::before { opacity: .24 !important; }
+      body.poster-mode .stage::after { opacity: .9 !important; }
       body.poster-mode .loading { display: none !important; }
       body.poster-mode #model-canvas { opacity: 1 !important; }
     `,

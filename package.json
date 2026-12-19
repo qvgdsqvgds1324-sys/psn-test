@@ -1,28 +1,26 @@
 {
   "name": "psn-trailers-site",
-  "version": "0.2.0",
-  "description": "ПСН — сайт прицепов специального назначения и интерактивная 3D-коллекция по фотографиям из чата",
+  "version": "0.3.0",
+  "description": "ПСН — сайт для продажи прицепов специального назначения и интерактивная 3D-витрина по фотографиям из чата",
   "private": true,
   "type": "module",
   "scripts": {
-    "pages": "node scripts/gen-pages.mjs",
-    "build:css": "tailwindcss -i ./src/app.css -o ./assets/build/app.css --minify",
-    "build:js": "esbuild ./src/app.js --bundle --minify --format=esm --target=es2020 --outfile=./assets/build/app.js",
+    "build:css": "node -e \"require('node:fs').copyFileSync('src/site.css','assets/build/site.css')\"",
+    "build:js": "esbuild src/site.js --bundle --minify --format=esm --target=es2020 --outfile=assets/build/site.js",
     "build:3d": "esbuild tools/models/viewer/main.js --bundle --minify --format=esm --target=es2020 --outfile=assets/build/psn-viewer.js",
-    "build": "npm run pages && npm run build:css && npm run build:js && npm run build:3d && npm run stamp",
-    "test:3d": "node scripts/test-3d.mjs",
-    "stamp": "node scripts/stamp.mjs",
+    "pages": "node scripts/build-site.mjs",
+    "build": "npm run build:css && npm run build:js && npm run pages && npm run build:3d",
     "serve": "node scripts/serve.mjs",
-    "dev": "node scripts/serve.mjs"
+    "dev": "node scripts/serve.mjs",
+    "test:site": "node scripts/test-site.mjs",
+    "test:3d": "node scripts/test-3d.mjs",
+    "test": "node scripts/test-site.mjs && node scripts/test-3d.mjs"
   },
   "dependencies": {
-    "@tailwindcss/cli": "^4.3.5",
-    "daisyui": "^5.8.1",
-    "esbuild": "^0.28.2",
-    "tailwindcss": "^4.3.5",
     "three": "0.187.0"
   },
   "devDependencies": {
+    "esbuild": "^0.28.2",
     "playwright-core": "^1.66.1"
   }
 }
