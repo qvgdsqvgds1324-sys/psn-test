@@ -49,14 +49,13 @@ if (filters) {
 
 /* ---------- конструктор заявки ---------- */
 /* Данные не отправляются на сервер сайта. Браузер формирует готовый текст,
-   а пользователь отправляет его сам через WhatsApp или почту. */
+   а пользователь отправляет его сам через WhatsApp на номер владельца. */
 const form = document.getElementById('leadForm');
 if (form) {
   const result = document.getElementById('leadResult');
   const error = document.getElementById('leadError');
   const status = document.getElementById('leadStatus');
   const waLink = document.getElementById('leadWhatsapp');
-  const mailLink = document.getElementById('leadMail');
   const invalid = (el, on) => el.setAttribute('aria-invalid', on ? 'true' : 'false');
 
   const showError = (message, field) => {
@@ -97,7 +96,6 @@ if (form) {
 
     const selected = model.options[model.selectedIndex]?.textContent || 'Подберите модель за меня';
     const cleanTask = (task.value.trim() || 'Нужна консультация по выбору и стоимости.').slice(0, 900);
-    const subject = `Заявка с сайта ПСН — ${selected}`;
     const text = [
       'Здравствуйте! Хочу обсудить покупку прицепа ПСН.',
       `Модель: ${selected}`,
@@ -107,10 +105,8 @@ if (form) {
       'Заявка сформирована на сайте ПСН.',
     ].join('\n');
     const waHref = `${form.dataset.whatsapp}?text=${encodeURIComponent(text)}`;
-    const mailHref = `mailto:${form.dataset.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(text)}`;
     if (waLink) waLink.href = waHref;
-    if (mailLink) mailLink.href = mailHref;
-    if (status) status.textContent = `Черновик для модели «${selected}» готов. Осталось отправить его в удобном мессенджере или почте.`;
+    if (status) status.textContent = `Черновик для модели «${selected}» готов. Осталось отправить его в WhatsApp или позвонить по указанному телефону.`;
     if (result) result.hidden = false;
 
     // Первый шаг — открыть WhatsApp с готовым текстом. Сообщение отправит сам пользователь.
@@ -124,4 +120,4 @@ if (form) {
   }));
 }
 
-window.__PSN_SITE__ = { leadMode: 'whatsapp-or-email-draft', year: 2026 };
+window.__PSN_SITE__ = { leadMode: 'whatsapp-draft', year: 2026 };

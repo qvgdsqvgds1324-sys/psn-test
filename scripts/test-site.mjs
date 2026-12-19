@@ -68,7 +68,7 @@ try {
   let sw = await pageScrollWidth();
   ok('desktop homepage has no horizontal overflow', sw[0] <= sw[1] + 1, `${sw[0]} / ${sw[1]}`);
   const bodyText = (await page.locator('body').innerText()).toLowerCase();
-  ok('old rental/test placeholder copy is gone from homepage', !/fcampers|псн-тех|псн-фургон|псн-мастер|псн-реф|тестовая версия/.test(bodyText));
+  ok('old rental/test placeholder copy is gone from homepage', !/псн-тех|псн-фургон|псн-мастер|псн-реф|тестовая версия/.test(bodyText));
   const homeLinks = await page.locator('a').evaluateAll((els) => els.map((e) => e.href));
   ok('homepage links to the 3D showroom and six product pages', homeLinks.filter((h) => h === base + '/3d/').length >= 3 && MODELS.every((m) => homeLinks.includes(base + `/katalog/${m.slug}/`)), `${homeLinks.filter((h) => h === base + '/3d/').length} showroom links`);
   await shot('home-desktop.png');
@@ -124,7 +124,7 @@ try {
   await page.waitForFunction(() => window.__PSN_VIEWER__?.state.loaded && window.__PSN_VIEWER__.state.id === 'psn-moto', null, { timeout: 30000 });
   ok('«Смотреть в 3D» on a product page opens its model in the real showroom', page.url().endsWith('/3d/#psn-moto') && (await page.evaluate(() => window.__PSN_VIEWER__.state.stats.triangles)) > 30000);
 
-  console.log('ЗАЯВКА В WHATSAPP / ПОЧТУ');
+  console.log('ЗАЯВКА В WHATSAPP / ЗВОНОК');
   await go('/katalog/psn-dog/');
   await page.locator('#leadForm button[type="submit"]').click();
   ok('empty lead form is rejected at the name field', (await page.locator('#leadError').isVisible()) && (await page.locator('#leadError').textContent()).includes('имя') && (await page.locator('#leadName').getAttribute('aria-invalid')) === 'true');
@@ -143,20 +143,23 @@ try {
     hidden: document.querySelector('#leadResult').hidden,
     status: document.querySelector('#leadStatus').textContent,
     wa: document.querySelector('#leadWhatsapp').href,
-    mail: document.querySelector('#leadMail').href,
     opened: window.__opened.at(-1),
     errorHidden: document.querySelector('#leadError').hidden,
   }));
   const waText = new URL(lead.wa).searchParams.get('text');
-  const mailText = new URL(lead.mail).searchParams.get('body');
-  ok('valid form creates a WhatsApp draft without sending it', !lead.hidden && lead.errorHidden && lead.opened === lead.wa && lead.wa.startsWith('https://wa.me/74996382405?text='));
+  ok('valid form creates a WhatsApp draft without sending it', !lead.hidden && lead.errorHidden && lead.opened === lead.wa && lead.wa.startsWith('https://wa.me/79035945288?text='));
   ok('draft contains preselected model, name, phone and task', ['Модель: Прицеп для собак', 'Имя: Иван', 'Телефон: +7 (999) 123-45-67', 'Поездки с двумя собаками на выставки'].every((part) => waText.includes(part)) && lead.status.includes('Прицеп для собак'));
-  ok('email alternative carries the same draft', lead.mail.startsWith('mailto:familycampers@ya.ru?') && mailText === waText);
+  const resultActions = await page.locator('#leadResult a').evaluateAll((els) => els.map((e) => ({ href: e.getAttribute('href'), text: e.textContent.trim() })));
+  ok('after drafting only WhatsApp and a call to the owner number are offered', resultActions.length === 2 && resultActions[0].href.startsWith('https://wa.me/79035945288?text=') && resultActions[1].href === 'tel:+79035945288' && resultActions[1].text.includes('8 903 594-52-88') && (await page.locator('a[href^="mailto:"]').count()) === 0);
   ok('consent links point to the correct legal pages', (await page.locator('.consent a').first().getAttribute('href')) === '../../soglasie/' && (await page.locator('.consent a').last().getAttribute('href')) === '../../politika/');
   const legalTargets = await Promise.all(['/politika/', '/soglasie/'].map(async (p) => (await page.request.get(base + p)).status()));
   ok('both legal documents are reachable', legalTargets.every((x) => x === 200));
   await go('/');
   ok('homepage form starts with neutral model choice', (await page.locator('#leadModel').inputValue()) === '');
+  const phoneLinks = await page.locator('a[href^="tel:"]').evaluateAll((els) => els.map((e) => ({ href: e.getAttribute('href'), text: e.textContent.trim() })));
+  ok('only the owner phone +79035945288 is published as a phone contact', phoneLinks.length >= 4 && phoneLinks.every((x) => x.href === 'tel:+79035945288' && x.text.includes('8 903 594-52-88')), `${phoneLinks.length} phone links`);
+  const contactBlock = await page.locator('.site-foot').innerText();
+  ok('footer contains the owner phone and no email', contactBlock.includes('8 903 594-52-88') && !contactBlock.includes('@') && (await page.locator('a[href^="mailto:"]').count()) === 0);
 
   console.log('УСЛОВИЯ, ПРАВОВЫЕ СТРАНИЦЫ, РЕДИРЕКТЫ');
   r = await go('/usloviya/');
@@ -167,9 +170,10 @@ try {
     const t = await text('h1');
     const body = await page.locator('body').innerText();
     ok(`${dir}: legal document is styled in the unified shell`, r.status() === 200 && t.includes(expected) && (await page.locator('.legal-card').count()) === 1 && (await page.locator('.site-head').count()) === 1);
-    ok(`${dir}: no old FCampers / prokat-test references`, !/FCampers|prokat-test|каравана/i.test(body));
+    const contactLinks = await page.locator('a[href^="mailto:"], a[href*="wa.me"]').count();
+    ok(`${dir}: contains no old email, company details or rental wording`, !/@|ОГРН|ИНН|КПП|Оптический|каравана/i.test(body) && contactLinks === 0);
   }
-  ok('consent now refers to a PSN trailer, not a caravan rental', (await page.locator('body').innerText()).includes('сведения о выбранной модели прицепа'));
+  ok('consent describes voluntary processing for a PSN lead', (await page.locator('.legal-card').innerText()).includes('владельцу сайта ПСН') && (await page.locator('.legal-card').innerText()).includes('не сохраняет данные формы'));
   r = await go('/katalog/psn-tech/');
   await page.waitForURL(/\/katalog\/$/);
   ok('retired fictional model URL redirects to the new catalogue', r.status() === 200 && page.url().endsWith('/katalog/'));

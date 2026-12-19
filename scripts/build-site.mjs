@@ -96,7 +96,7 @@ function footer(prefix = './') {
     </div>
     <div class="foot-col"><h3>Каталог</h3><div class="foot-col__list">${MODELS.map((m) => `<a href="${prefix}katalog/${m.slug}/">${esc(m.title)}</a>`).join('')}</div></div>
     <div class="foot-col"><h3>Покупателю</h3><div class="foot-col__list"><a href="${prefix}3d/">3D-витрина</a><a href="${prefix}#how">Как купить</a><a href="${prefix}usloviya/">Оплата и доставка</a><a href="${prefix}#faq">Вопросы и ответы</a><a href="${prefix}politika/">Политика ПДн</a><a href="${prefix}soglasie/">Согласие на обработку ПДн</a></div></div>
-    <div class="foot-col"><h3>Связаться</h3><div class="foot-col__list"><a class="foot-phone" href="${CONTACTS.phoneHref}">${CONTACTS.phone}</a><a href="mailto:${CONTACTS.email}">${CONTACTS.email}</a><a href="${CONTACTS.whatsapp}" target="_blank" rel="noopener">WhatsApp ↗</a><span>${esc(CONTACTS.city)}</span><span>Ответим в рабочее время</span></div></div>
+    <div class="foot-col"><h3>Связаться</h3><div class="foot-col__list"><a class="foot-phone" href="${CONTACTS.phoneHref}">${CONTACTS.phone}</a><span>Позвоните или оставьте заявку</span><span>Ответим в рабочее время</span></div></div>
   </div>
   <div class="wrap foot-bottom"><span>© 2026 ПСН · Прицепы специального назначения</span><span>Информация на сайте не является публичной офертой. Изображения — визуальные 3D-реконструкции.</span></div>
 </footer>`;
@@ -139,12 +139,12 @@ function leadBand(prefix = './', selected = '') {
       <span class="eyebrow eyebrow--dark">Заявка на прицеп</span>
       <h2 id="lead-title">РАССКАЖИТЕ ЗАДАЧУ —<br>ПОДБЕРЁМ ИСПОЛНЕНИЕ</h2>
       <p>Опишите, что планируете перевозить или разместить, и укажите удобный телефон. Мы уточним детали, проверим доступность и подготовим предложение со стоимостью и сроком.</p>
-      <div class="lead-contacts"><a class="lead-phone" href="${CONTACTS.phoneHref}">${CONTACTS.phone}</a><a href="mailto:${CONTACTS.email}">${CONTACTS.email}</a><span>${esc(CONTACTS.city)} · по договорённости</span></div>
+      <div class="lead-contacts"><a class="lead-phone" href="${CONTACTS.phoneHref}">${CONTACTS.phone}</a><span>Позвоните или заполните форму заявки</span></div>
       <div class="lead-band__note"><span>Ответ в рабочее время</span><span>Без предоплаты за консультацию</span><span>Физлица и организации</span></div>
     </div>
     <div class="lead-card">
       <div class="lead-card__top"><span class="lead-card__title">БЫСТРАЯ ЗАЯВКА</span><span class="lead-card__step">3 поля · без регистрации</span></div>
-      <form id="leadForm" data-whatsapp="${CONTACTS.whatsapp}" data-email="${CONTACTS.email}" novalidate autocomplete="on">
+      <form id="leadForm" data-whatsapp="${CONTACTS.whatsapp}" novalidate autocomplete="on">
         <div class="form-grid">
           <div class="field"><label for="leadName">Ваше имя *</label><input id="leadName" name="name" type="text" autocomplete="name" placeholder="Как к вам обращаться" required minlength="2"></div>
           <div class="field"><label for="leadPhone">Телефон *</label><input id="leadPhone" name="phone" type="tel" autocomplete="tel" inputmode="tel" placeholder="+7 (999) 000-00-00" required></div>
@@ -156,7 +156,7 @@ function leadBand(prefix = './', selected = '') {
         <div class="form-error" id="leadError" role="alert" hidden></div>
         <div class="form-actions"><button class="btn btn--primary btn--lg" type="submit">Подготовить заявку в WhatsApp →</button></div>
         <div class="form-note"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 4.5 6v5.4c0 4.5 3.1 8.2 7.5 9.6 4.4-1.4 7.5-5.1 7.5-9.6V6L12 3Z" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="m8.7 12 2.2 2.2 4.4-4.5" fill="none" stroke="currentColor" stroke-width="1.7"/></svg><span>Браузер сформирует готовое сообщение и откроет WhatsApp. Вы сами подтверждаете отправку. Данные формы не сохраняются на сайте.</span></div>
-        <div class="form-result" id="leadResult" role="status" aria-live="polite" hidden><strong>ЗАЯВКА СФОРМИРОВАНА</strong><p id="leadStatus"></p><div class="form-result__actions"><a class="btn btn--primary" id="leadWhatsapp" href="${CONTACTS.whatsapp}" target="_blank" rel="noopener">Отправить в WhatsApp ↗</a><a class="btn btn--ghost" id="leadMail" href="mailto:${CONTACTS.email}">Написать на почту</a></div></div>
+        <div class="form-result" id="leadResult" role="status" aria-live="polite" hidden><strong>ЗАЯВКА СФОРМИРОВАНА</strong><p id="leadStatus"></p><div class="form-result__actions"><a class="btn btn--primary" id="leadWhatsapp" href="${CONTACTS.whatsapp}" target="_blank" rel="noopener">Отправить в WhatsApp ↗</a><a class="btn btn--ghost" href="${CONTACTS.phoneHref}">Позвонить: ${CONTACTS.phone}</a></div></div>
       </form>
     </div>
   </div>
@@ -229,7 +229,7 @@ const home = page({
 <section class="section" id="how" aria-labelledby="how-title">
   <div class="wrap">
     <div class="section-head"><div><span class="eyebrow">Как купить</span><h2 id="how-title">Четыре шага<br>до получения</h2></div><a class="btn btn--ghost" href="usloviya/">Условия покупки <span aria-hidden="true">→</span></a></div>
-    <div class="steps"><article class="step"><span class="step__no">01</span><h3>Заявка</h3><p>Расскажите о задаче или выберите модель в 3D-витрине. Оставьте имя и телефон для связи.</p></article><article class="step"><span class="step__no">02</span><h3>Смета и конфигурация</h3><p>Уточняем детали, комплектацию, наличие и срок. Присылаем предложение со стоимостью.</p></article><article class="step"><span class="step__no">03</span><h3>Договор и оплата</h3><p>Фиксируем модель, опции, цену и срок поставки. Работаем с физическими и юридическими лицами.</p></article><article class="step"><span class="step__no">04</span><h3>Получение</h3><p>Самовывоз в Красногорске или доставка. Передаём прицеп с документами и гарантийными материалами.</p></article></div>
+    <div class="steps"><article class="step"><span class="step__no">01</span><h3>Заявка</h3><p>Расскажите о задаче или выберите модель в 3D-витрине. Оставьте имя и телефон для связи.</p></article><article class="step"><span class="step__no">02</span><h3>Смета и конфигурация</h3><p>Уточняем детали, комплектацию, наличие и срок. Присылаем предложение со стоимостью.</p></article><article class="step"><span class="step__no">03</span><h3>Договор и оплата</h3><p>Фиксируем модель, опции, цену и срок поставки. Работаем с физическими и юридическими лицами.</p></article><article class="step"><span class="step__no">04</span><h3>Получение</h3><p>Самовывоз по предварительной договорённости или доставка. Передаём прицеп с документами и гарантийными материалами.</p></article></div>
   </div>
 </section>
 
@@ -377,7 +377,7 @@ const TERMS = [
   },
   {
     title: 'Доставка и получение',
-    text: 'Самовывоз организуем по предварительной договорённости. Отправка возможна по Московской области и России.',
+    text: 'Самовывоз организуем по предварительной договорённости. Отправка возможна по России.',
     items: ['Способ доставки — своими силами или транспортной компанией — выбираем вместе с покупателем.', 'Стоимость и срок доставки зависят от адреса, габаритов и способа перевозки и согласуются заранее.', 'Для перегона своим ходом нужен автомобиль с исправным фаркопом, розеткой и допуском к буксировке прицепа.', 'Подготовим документы, необходимые для перевозки и постановки прицепа на учёт.'],
   },
   {
@@ -424,7 +424,7 @@ const terms = page({
 <section class="section">
   <div class="wrap terms-grid">
     <div class="terms">${TERMS.map((t, i) => `<section class="terms-section"><div class="terms-section__head"><span class="terms-section__no">${String(i + 1).padStart(2, '0')}</span><h2>${esc(t.title)}</h2></div><p>${esc(t.text)}</p>${t.items ? `<ul>${t.items.map((x) => `<li>${esc(x)}</li>`).join('')}</ul>` : ''}</section>`).join('\n')}<p class="doc-note">Редакция от 19.12.2026. Материал носит справочный характер, не является публичной офертой и не заменяет договор. Правовые документы: <a class="link-arrow" href="../politika/">политика обработки ПДн</a> · <a class="link-arrow" href="../soglasie/">согласие на обработку ПДн</a>.</p></div>
-    <aside class="terms-aside"><span class="eyebrow">Есть вопрос?</span><h2>Нужна консультация?</h2><p>Не уверены, какая модель подойдёт, или хотите изменить комплектацию? Опишите задачу — вернёмся с предложением.</p><a class="btn btn--primary btn--wide" href="../#lead">Получить смету <span aria-hidden="true">→</span></a><div class="terms-aside__contacts"><a href="${CONTACTS.phoneHref}">${CONTACTS.phone}</a><a href="mailto:${CONTACTS.email}">${CONTACTS.email}</a><a href="${CONTACTS.whatsapp}" target="_blank" rel="noopener">WhatsApp ↗</a><a href="../katalog/">Перейти в каталог ↗</a></div></aside>
+    <aside class="terms-aside"><span class="eyebrow">Есть вопрос?</span><h2>Нужна консультация?</h2><p>Не уверены, какая модель подойдёт, или хотите изменить комплектацию? Позвоните или опишите задачу — вернёмся с предложением.</p><a class="btn btn--primary btn--wide" href="../#lead">Получить смету <span aria-hidden="true">→</span></a><div class="terms-aside__contacts"><a href="${CONTACTS.phoneHref}">${CONTACTS.phone}</a><span>Ответим в рабочее время</span><a href="../katalog/">Перейти в каталог ↗</a></div></aside>
   </div>
 </section>
 `,
@@ -433,7 +433,7 @@ write('usloviya/index.html', terms);
 
 /* ================================================================ правовые документы */
 for (const doc of [
-  { dir: 'politika', title: 'Политика обработки персональных данных — ПСН', desc: 'Политика обработки персональных данных ООО «Семейные кемперы» для сайта ПСН.' },
+  { dir: 'politika', title: 'Политика обработки персональных данных — ПСН', desc: 'Политика обработки персональных данных для сайта ПСН.' },
   { dir: 'soglasie', title: 'Согласие на обработку персональных данных — ПСН', desc: 'Условия согласия на обработку персональных данных при использовании сайта ПСН.' },
 ]) {
   const fragment = readFileSync(join(root, 'src/legal', `${doc.dir}.html`), 'utf8');
@@ -445,7 +445,7 @@ for (const doc of [
     active: '',
     image: 'psn-flatbed.webp',
     leadHref: '../#lead',
-    body: `<div class="legal-page"><div class="wrap"><nav class="crumbs" aria-label="Хлебные крошки"><a href="../">Главная</a><i></i><a href="../usloviya/">Покупателю</a><i></i><span>${doc.dir === 'politika' ? 'Политика ПДн' : 'Согласие ПДн'}</span></nav><div class="legal-meta"><span>ПСН · Прицепы специального назначения</span><span>Оператор: ${CONTACTS.operator}</span><span>Редакция для сайта ПСН</span></div><article class="legal-card legal-body">${fragment}</article></div></div>`,
+    body: `<div class="legal-page"><div class="wrap"><nav class="crumbs" aria-label="Хлебные крошки"><a href="../">Главная</a><i></i><a href="../usloviya/">Покупателю</a><i></i><span>${doc.dir === 'politika' ? 'Политика ПДн' : 'Согласие ПДн'}</span></nav><div class="legal-meta"><span>ПСН · Прицепы специального назначения</span><span>Редакция для сайта ПСН</span></div><article class="legal-card legal-body">${fragment}</article></div></div>`,
   });
   write(`${doc.dir}/index.html`, html);
 }
