@@ -1,4 +1,4 @@
-// Локальный статический сервер: npm run serve -> http://127.0.0.1:8130/
+// Локальный статический сервер ПСН: pnpm run serve -> http://127.0.0.1:8130/
 import http from 'node:http';
 import { readFile, stat } from 'node:fs/promises';
 import path from 'node:path';
@@ -54,5 +54,5 @@ const server = http.createServer(async (req, res) => {
 });
 
 server.listen(port, '127.0.0.1', () => {
-  console.log(`FCampers Прокат: http://127.0.0.1:${port}/`);
+  console.log(`ПСН — сайт и 3D-витрина: http://127.0.0.1:${port}/`);
 });
