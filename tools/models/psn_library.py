@@ -362,3 +362,25 @@ def add_square_louver(name: str, x: float, y_out: float, z: float, *, outward=-1
 
 def finish_and_export(slug: str, outdir: Path):
     return export_model(slug, outdir)
+
+
+def add_module_frame(prefix, length, width, bottom, top_ref, M):
+    """Единое алюминиевое обрамление модуля в стиле собачьего ИСТОК 3791Г2.
+
+    Четыре П-образных вертикальных угла с тёмными верхними и светлыми нижними
+    колпачками, верхний и нижний кант по периметру. Размеры профиля одинаковы
+    для всех прицепов; top_ref позволяет спрятать верхний кант под свесом
+    крыши, не опуская сам профиль ниже нужного уровня.
+    """
+    zc = (bottom + top_ref) / 2
+    for sx in (-1, 1):
+        for sy in (-1, 1):
+            box(f"{prefix}_u_profile_vertical_{sx}_{sy}", (58, 58, top_ref - bottom - 8), (sx * (length / 2 - 7), sy * (width / 2 - 7), zc), M["Galvanised_Light"], bevel=12, segments=4)
+            box(f"{prefix}_u_profile_top_cap_{sx}_{sy}", (86, 86, 83), (sx * (length / 2 - 8), sy * (width / 2 - 8), top_ref - 23), M["Galvanised_Frame"], bevel=18, segments=4)
+            box(f"{prefix}_u_profile_bottom_cap_{sx}_{sy}", (76, 76, 62), (sx * (length / 2 - 9), sy * (width / 2 - 9), bottom + 25), M["Galvanised_Light"], bevel=15, segments=4)
+    for sx in (-1, 1):
+        box(f"{prefix}_roof_perimeter_x_{sx}", (46, width - 112, 35), (sx * (length / 2 - 9), 0, top_ref - 13), M["Galvanised_Light"], bevel=13, segments=4)
+        box(f"{prefix}_sill_perimeter_x_{sx}", (42, width - 108, 36), (sx * (length / 2 - 10), 0, bottom + 16), M["Galvanised_Light"], bevel=12, segments=4)
+    for sy in (-1, 1):
+        box(f"{prefix}_roof_perimeter_y_{sy}", (length - 114, 46, 35), (0, sy * (width / 2 - 9), top_ref - 13), M["Galvanised_Light"], bevel=13, segments=4)
+        box(f"{prefix}_sill_perimeter_y_{sy}", (length - 110, 42, 36), (0, sy * (width / 2 - 10), bottom + 16), M["Galvanised_Light"], bevel=12, segments=4)

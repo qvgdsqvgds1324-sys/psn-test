@@ -125,18 +125,8 @@ def build_dog_v2(M):
 
     L.box("Dog_body", (Lb, W, H), (0, 0, zc), M["White_Enamel"], bevel=35, segments=6)
 
-    # ---- ISTOK-style wrap-around aluminium profiles: U-shaped corners + roof/sill perimeter rails
-    for sx in (-1, 1):
-        for sy in (-1, 1):
-            L.box(f"Dog_u_profile_vertical_{sx}_{sy}", (58, 58, H - 8), (sx * (Lb / 2 - 7), sy * (W / 2 - 7), zc), M["Galvanised_Light"], bevel=12, segments=4)
-            L.box(f"Dog_u_profile_top_cap_{sx}_{sy}", (86, 86, 83), (sx * (Lb / 2 - 8), sy * (W / 2 - 8), top - 23), M["Galvanised_Frame"], bevel=18, segments=4)
-            L.box(f"Dog_u_profile_bottom_cap_{sx}_{sy}", (76, 76, 62), (sx * (Lb / 2 - 9), sy * (W / 2 - 9), Z0 + 25), M["Galvanised_Light"], bevel=15, segments=4)
-    for sx in (-1, 1):
-        L.box(f"Dog_roof_perimeter_x_{sx}", (46, W - 112, 35), (sx * (Lb / 2 - 9), 0, top - 13), M["Galvanised_Light"], bevel=13, segments=4)
-        L.box(f"Dog_sill_perimeter_x_{sx}", (42, W - 108, 36), (sx * (Lb / 2 - 10), 0, Z0 + 16), M["Galvanised_Light"], bevel=12, segments=4)
-    for sy in (-1, 1):
-        L.box(f"Dog_roof_perimeter_y_{sy}", (Lb - 114, 46, 35), (0, sy * (W / 2 - 9), top - 13), M["Galvanised_Light"], bevel=13, segments=4)
-        L.box(f"Dog_sill_perimeter_y_{sy}", (Lb - 110, 42, 36), (0, sy * (W / 2 - 10), Z0 + 16), M["Galvanised_Light"], bevel=12, segments=4)
+    # ---- ISTOK-style wrap-around aluminium profiles: shared U-corner + perimeter helper used by every model
+    L.add_module_frame("Dog", Lb, W, Z0, top, M)
 
     # ---- two large side doors (both sides, front part), almost full module height, exactly two hinges each
     dw, dh, dx, dz = 620.0, 890.0, 740.0, zc
@@ -279,7 +269,8 @@ def build_dog_v2(M):
         L.box(f"Dog_side_marker_{side}", (43, 15, 28), (-930.0, side * (W / 2 + 3.0), 785.0), M["Amber_Lamp"], bevel=8, segments=2)
         L.torus(f"Dog_tiedown_{side}", 32.0, 7.0, (-715.0, side * (W / 2 + 24.0), 784.0), M["Galvanised_Frame"], axis="X", major_seg=28, minor_seg=8)
 
-    # ---- sit the coach 72 mm lower on its chassis: the module now overlaps the top of each arch by 20 mm.
+    # ---- sit the coach 108 mm lower on its chassis: the module bottom (592 mm) sinks 56 mm into each arch (top 648 mm),
+    # i.e. exactly halfway down the 112 mm crown above the tyre.
     # Running gear, frame, drawbar, rear props, bumper and the frame-mounted chest keep their ground positions.
     dog_ground_fixed = (
         "Dog_wheel_", "Dog_mudguard_", "Dog_fender_amber_", "Dog_axle", "Dog_drawbar", "Dog_coupling", "Dog_jockey",
@@ -289,4 +280,4 @@ def build_dog_v2(M):
     )
     for obj in L.OBJS:
         if obj.name.startswith("Dog_") and not obj.name.startswith(dog_ground_fixed):
-            obj.location.z -= 72.0 * 0.001  # Blender object locations are in metres; all modelling constants above are millimetres.
+            obj.location.z -= 108.0 * 0.001  # Blender object locations are in metres; all modelling constants above are millimetres.

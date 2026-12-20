@@ -49,6 +49,8 @@ def build_flatbed(M):
     # deck cassette and chequer-plate load floor
     L.box("Flat_deck_cassette", (Lb - 6, W - 8, 112), (0, 0, 698), M["Galvanised_Frame"], bevel=22, segments=4)
     L.box("Flat_load_floor", (Lb - 84, W - 78, 20), (0, 0, 764), M["Diamond_Deck"], bevel=7, segments=3)
+    # Единое П-образное обрамление как у собачьего фургона: углы, колпачки и кант вокруг грузовой платформы.
+    L.add_module_frame("Flat", Lb, W, 642.0, 1155.0, M)
     # long ribbed dropsides both sides
     for sign in (-1, 1):
         ys = sign * (W / 2 - 16)
@@ -108,7 +110,7 @@ def build_flatbed(M):
         L.add_tail_light(f"Flat_tail_{i}", -Lb / 2 - 55, yy, 628, w=82, h=110, depth=25)
     # little manufacturer-style plate on the rear cross member
     L.box("Flat_vin_plate", (7, 160, 54), (-Lb / 2 - 57, 0, 574), M["Galvanised_Light"], bevel=3, segments=2)
-    # Опускаем грузовую платформу с бортами на 24 мм: кассета низа (618 мм) заходит в арку (верх 682 мм).
+    # Грузовая платформа с бортами уже опущена на 24 мм и заходит в арку на 64 мм — больше половины 112-мм короны.
     # Рама, колёса, дышло, запаска на дышле, задний бампер и фонари остаются на своих местах.
     lower_upper("Flat_", ["Flat_chassis_", "Flat_axle", "Flat_wheel_", "Flat_mudguard_", "Flat_drawbar", "Flat_coupling", "Flat_jockey", "Flat_spare_", "Flat_rear_bumper", "Flat_tail_", "Flat_vin_plate"], 24.0)
 
@@ -121,6 +123,8 @@ def build_foldhouse(M):
     # Finger-jointed birch plywood enclosure, slightly overhanging roof cap and edge battens.
     L.box("Fold_house_box", (Lb, W, H), (0, 0, zc), M["Plywood_Face"], bevel=23, segments=4)
     L.box("Fold_house_roof", (Lb + 64, W + 64, 88), (0, 0, Z0 + H + 12), M["Plywood_Face"], bevel=32, segments=5)
+    # Единый алюминиевый каркас ПСН поверх фанерного модуля: углы и кант уходят под свес крыши, как у собачьего фургона.
+    L.add_module_frame("Fold", Lb, W, Z0, Z0 + H - 32.0, M)
     # perimeter battens and panel seams on the camera-facing flank
     yf = -W / 2 - 4
     for sign, xx in (("l", -Lb / 2 + 36), ("r", Lb / 2 - 36)):
@@ -187,8 +191,8 @@ def build_foldhouse(M):
     L.box("Fold_rear_bumper", (82, 1700, 74), (-1290.0, 0, 562), M["Galvanised_Frame"], bevel=19, segments=3)
     for i, yy in enumerate((-700.0, 700.0)):
         L.add_tail_light(f"Fold_tail_{i}", -1328.0, yy, 625, w=80, h=108, depth=24)
-    # Деревянный модуль опущен на 52 мм: его нижняя кромка (658 мм) утоплена в верх чёрных арок (682 мм) на 24 мм.
-    lower_upper("Fold_", ["Fold_chassis_", "Fold_axle", "Fold_wheel_", "Fold_mudguard_", "Fold_drawbar", "Fold_coupling", "Fold_jockey", "Fold_rear_bumper", "Fold_tail_"], 52.0)
+    # Деревянный модуль опущен на 84 мм: нижняя кромка 626 мм утоплена в верх арок (682 мм) на 56 мм — ровно половина короны.
+    lower_upper("Fold_", ["Fold_chassis_", "Fold_axle", "Fold_wheel_", "Fold_mudguard_", "Fold_drawbar", "Fold_coupling", "Fold_jockey", "Fold_rear_bumper", "Fold_tail_"], 84.0)
 
 
 # ============================================================================ 04 — special-service warming house
@@ -199,17 +203,8 @@ def build_special(M):
     top = Z0 + H
     L.box("Service_main_shell", (Lb, W, H), (0, 0, zc), M["Warm_White"], bevel=30, segments=5)
     L.box("Service_roof_cap", (Lb + 88, W + 88, 92), (0, 0, top + 18), M["White_Enamel"], bevel=43, segments=6)
-    # bright aluminium corner extrusions and base/skjirt trims
-    for sx in (-1, 1):
-        for sy in (-1, 1):
-            L.box(f"Service_corner_{sx}_{sy}", (56, 56, H + 8), (sx * (Lb / 2 - 5), sy * (W / 2 - 5), zc), M["Brushed_Alu"], bevel=12, segments=3)
-            L.box(f"Service_corner_cap_{sx}_{sy}", (72, 72, 58), (sx * (Lb / 2 - 8), sy * (W / 2 - 8), top - 14), M["Galvanised_Light"], bevel=16, segments=3)
-    for sy in (-1, 1):
-        L.box(f"Service_bottom_trim_{sy}", (Lb - 60, 22, 54), (0, sy * (W / 2 + 4), Z0 + 30), M["Galvanised_Light"], bevel=10, segments=3)
-        L.box(f"Service_roof_trim_{sy}", (Lb + 20, 30, 42), (0, sy * (W / 2 + 3), top - 38), M["Galvanised_Light"], bevel=14, segments=3)
-    for sx in (-1, 1):
-        L.box(f"Service_bottom_trim_x_{sx}", (22, W - 82, 54), (sx * (Lb / 2 + 4), 0, Z0 + 30), M["Galvanised_Light"], bevel=10, segments=3)
-        L.box(f"Service_roof_trim_x_{sx}", (30, W + 20, 42), (sx * (Lb / 2 + 3), 0, top - 38), M["Galvanised_Light"], bevel=14, segments=3)
+    # Единое П-образное обрамление ПСН: тот же профиль, что на собачьем фургоне; верхний кант под свесом крыши.
+    L.add_module_frame("Service", Lb, W, Z0, top - 38.0, M)
     # continuous orange–navy–orange livery band wrapped around all four walls
     bands = (("orange_low", 1085.0, 42.0, "Orange_Livery"), ("navy_mid", 1128.0, 44.0, "Navy_Livery"), ("orange_high", 1171.0, 42.0, "Orange_Livery"))
     for sy in (-1, 1):
@@ -270,7 +265,7 @@ def build_special(M):
     L.box("Service_rear_underrun_inlay", (17, 1140, 28), (-Lb / 2 - 72, 0, 543), M["Brushed_Alu"], bevel=8, segments=3)
     for i, yy in enumerate((-726.0, 726.0)):
         L.add_tail_light(f"Service_tail_{i}", -Lb / 2 - 56, yy, 640.0, w=86.0, h=116.0, depth=27.0)
-    # Модуль опущен ещё на 24 мм и сидит в арках: нижняя кромка 596 мм, верх арок 712 мм.
+    # Модуль уже опущен на 24 мм и сидит глубоко в арках: нижняя кромка 596 мм, верх арок 712 мм, нахлёст 116 мм.
     lower_upper("Service_", ["Service_chassis_", "Service_axle", "Service_wheel_", "Service_mudguard_", "Service_drawbar", "Service_coupling", "Service_jockey", "Service_rear_underrun", "Service_tail_"], 24.0)
 
 
@@ -295,6 +290,8 @@ def build_moto(M):
     L.box("Moto_front_liner", (14, W - 150, H - 160), (Lb / 2 - 52, 0, zc), M["Moto_Interior"], bevel=8, segments=2)
     L.box("Moto_roof_shell", (Lb + 48, W + 48, 124), (0, 0, top + 10), M["White_Enamel"], bevel=50, segments=6)
     L.box("Moto_roof_liner", (Lb - 150, W - 150, 18), (0, 0, top - 43), M["Moto_Interior"], bevel=8, segments=2)
+    # Единое П-образное обрамление, как у собачьего фургона; верхний кант проходит непосредственно под свесом крыши.
+    L.add_module_frame("Moto", Lb, W, Z0, top - 58.0, M)
     # dark top/bottom aluminium seals around the open rear portal
     for sy in (-1, 1):
         L.box(f"Moto_rear_post_{sy}", (77, 73, H + 2), (-Lb / 2 + 8, sy * (W / 2 - 35), zc), M["Galvanised_Frame"], bevel=16, segments=4)
@@ -359,10 +356,12 @@ def build_moto(M):
     L.box("Moto_rear_bumper", (86, 1580, 78), (-Lb / 2 - 10, 0, 572), M["Chassis"], bevel=22, segments=3)
     for i, yy in enumerate((-728.0, 728.0)):
         L.add_tail_light(f"Moto_tail_{i}", -Lb / 2 - 58, yy, 639.0, w=82.0, h=114.0, depth=25.0)
-    # lowered checker-plate ramp: top hinge at sill height, free end resting on the studio ground
-    theta = math.asin((Z0 - 20.0) / 1780.0)
+    # lowered checker-plate ramp: built directly in its final position (not shifted with the coach), free end on the ground
+    MOTO_DROP = 48.0
+    MZ = Z0 - MOTO_DROP
+    theta = math.asin((MZ - 20.0) / 1780.0)
     Lr = 1780.0
-    hinge_x, hinge_z = -Lb / 2 - 20.0, Z0 + 6.0
+    hinge_x, hinge_z = -Lb / 2 - 20.0, MZ + 21.0
     cxr = hinge_x - math.cos(theta) * Lr / 2
     czr = hinge_z - math.sin(theta) * Lr / 2
     L.box("Moto_ramp_plate", (Lr, 1690, 46), (cxr, 0, czr), M["Diamond_Plate"], bevel=10, segments=3, rot=(0.0, -theta, 0.0))
@@ -378,9 +377,9 @@ def build_moto(M):
         L.box(f"Moto_ramp_grip_{i}", (104, 175, 8), (bx, yy, bz), M["Gasket_Black"], bevel=20, segments=4, rot=(0.0, -theta, 0.0))
     for i, hx in enumerate((-714.0, -357.0, 0.0, 357.0, 714.0)):
         L.cyl(f"Moto_ramp_hinge_{i}", 23.0, 168.0, (hinge_x - 2.0, hx * 1.0, hinge_z - 2.0), M["Brushed_Alu"], axis="Y", vertices=28, bevel=6.0, segments=3)
-    # Фургон и пол опущены на 18 мм: нижняя кромка 686 мм заходит в арки (верх 712 мм) на 26 мм.
-    # Колёса, оси, рама, дышло, бампер и фонари остаются на грунте; аппарель по-прежнему у земли.
-    lower_upper("Moto_", ["Moto_chassis_", "Moto_axle", "Moto_wheel_", "Moto_mudguard_", "Moto_drawbar", "Moto_coupling", "Moto_jockey", "Moto_rear_bumper", "Moto_tail_"], 18.0)
+    # Фургон и пол опущены на 48 мм: нижняя кромка 656 мм заходит в арки (верх 712 мм) на 56 мм — ровно половина короны.
+    # Аппарель уже построена в финальной позиции у земли; колёса, оси, рама, дышло, бампер и фонари не сдвигаются.
+    lower_upper("Moto_", ["Moto_chassis_", "Moto_axle", "Moto_wheel_", "Moto_mudguard_", "Moto_drawbar", "Moto_coupling", "Moto_jockey", "Moto_rear_bumper", "Moto_tail_", "Moto_ramp_"], MOTO_DROP)
 
 
 BUILDERS = {
