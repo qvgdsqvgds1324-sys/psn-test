@@ -94,7 +94,7 @@ def main():
     # 4–8. Опоры, крылья, углы, люк.
     check("две задние выносные опоры с пятками", sum(n.startswith("Dog_rear_support_") and n.endswith("_foot") for n in names) == 2)
     check("два настоящих изогнутых крылья колёс", sum(n.startswith("Dog_mudguard_") for n in names) == 2)
-    check("истоковские П-образные углы и кант по периметру", sum(n.startswith("Dog_u_profile_vertical_") for n in names) == 4 and sum(n.startswith("Dog_u_profile_top_cap_") for n in names) == 4 and sum(n.startswith("Dog_roof_perimeter_") for n in names) == 4)
+    check("П-образные углы и кант по периметру", sum(n.startswith("Dog_u_profile_vertical_") for n in names) == 4 and sum(n.startswith("Dog_u_profile_top_cap_") for n in names) == 4 and sum(n.startswith("Dog_roof_perimeter_") for n in names) == 4)
     check("люк сверху", all(any(n == k for n in names) for k in ("Dog_roof_hatch_gasket", "Dog_roof_hatch_lid", "Dog_roof_hatch_inset")))
 
     print(f"\nPASS {len(passed)} geometry checks")

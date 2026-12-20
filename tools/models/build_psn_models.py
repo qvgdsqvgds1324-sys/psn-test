@@ -5,7 +5,7 @@ Run with the Blender bridge from the repository root:
     cad run tools/models/build_psn_models.py
 Optional selection while iterating:  --only psn-dog,psn-flatbed
 
-The dog trailer is rebuilt in dog_trailer.py as ISTOK 3791G2 using the supplied
+The dog trailer is rebuilt in dog_trailer.py as variant 3791G2 using the supplied
 price-list envelope and the customer's corrections. The other four are visual
 concepts: their dimensions are estimated from photographs, not surveyed.
 """
@@ -383,7 +383,7 @@ def build_moto(M):
 
 
 BUILDERS = {
-    # Исправленная версия ИСТОК 3791Г2 по правкам из чата ПСН (см. dog_trailer.py).
+    # Исправленная версия 3791Г2 по правкам из чата ПСН (см. dog_trailer.py).
     "psn-dog": build_dog_v2,
     "psn-flatbed": build_flatbed,
     "psn-foldhouse": build_foldhouse,

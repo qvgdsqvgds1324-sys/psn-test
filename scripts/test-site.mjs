@@ -119,7 +119,7 @@ try {
   ok('прицеп для собак: показаны все 5 исполнений из прайса', (await page.locator('.variant').count()) === 5 && (await page.locator('.variant h3').allTextContents()).join('|') === '1 отсек|2 отсека|3 отсека|4 отсека|4 отсека · 2 оси');
   const variantText = await page.locator('.variants-grid').textContent();
   ok('прицеп для собак: модели, артикулы и цены всех исполнений совпадают с прайсом',
-    ['ИСТОК 3791Г1', '3791G1 СБ-1', 'от 275 000 ₽', '3791G1 СБ-2', 'от 302 000 ₽', '3791G1 СБ-3', 'от 382 000 ₽', 'ИСТОК 3791Г2', '3791G2 СБ-4', 'от 453 000 ₽', 'ИСТОК 3792Г2', '3792G2 СБ-4', 'от 527 000 ₽'].every((x) => variantText.includes(x)));
+    ['3791Г1', '3791G1 СБ-1', 'от 275 000 ₽', '3791G1 СБ-2', 'от 302 000 ₽', '3791G1 СБ-3', 'от 382 000 ₽', '3791Г2', '3791G2 СБ-4', 'от 453 000 ₽', '3792Г2', '3792G2 СБ-4', 'от 527 000 ₽'].every((x) => variantText.includes(x)));
   const variantsCopy = await page.locator('.variants').textContent();
   ok('прицеп для собак: прайсовые размеры, масса, подвеска и число решёток опубликованы', ['2500 × 1300 × 1025', '2440 × 1240 × 900', '745 кг', 'Одноосная торсионная', 'Двухосная торсионная', '4 шт.'].every((x) => variantsCopy.includes(x)));
   ok('в линейке выделено показанное в 3D исполнение и указан источник данных', (await page.locator('.variant--featured').getAttribute('data-variant')) === '4s' && (await page.locator('.variant--featured .variant__flag').textContent()).includes('Показано в 3D') && variantsCopy.includes('прайс из чата ПСН'));
@@ -128,6 +128,9 @@ try {
   await page.evaluate(() => window.scrollTo({ top: document.querySelector('.variants').getBoundingClientRect().top + window.scrollY - 74, behavior: 'instant' }));
   await page.waitForTimeout(450);
   await shot('product-dog-variants-desktop.png');
+  const dogHasNoBrand = !/\u0438\u0441\u0442\u043e\u043a/i.test(await page.locator('body').innerText()) && !/\u0438\u0441\u0442\u043e\u043a/i.test(await page.content());
+  await go('/');
+  ok('название стороннего производителя отсутствует на публичных страницах', dogHasNoBrand && !/\u0438\u0441\u0442\u043e\u043a/i.test(await page.locator('body').innerText()) && !/\u0438\u0441\u0442\u043e\u043a/i.test(await page.content()));
   await go('/katalog/');
   ok('в каталоге у семейства собачьих прицепов цена «от 275 000 ₽» и бейдж «5 исполнений»', (await page.locator('.pcard[data-model="psn-dog"]').textContent()).includes('от 275 000 ₽') && (await page.locator('.pcard[data-model="psn-dog"]').textContent()).includes('5 исполнений'));
 

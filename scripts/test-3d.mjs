@@ -137,13 +137,13 @@ try {
     const title = await page.locator('.details__title').textContent();
     ok(`→ ${id}: loads, updates copy and renderer`, s.id === id && title === model.title && s.stats.triangles > 20000 && s.hash === '#' + id, `${s.stats.triangles} tris, ${Math.round(Number(s.stats.triangles))} faces`);
     if (id === 'psn-dog') {
-      ok('dog trailer is still corrected ИСТОК 3791Г2 with its revised arch-and-module geometry', s.stats.triangles >= 60000 && s.stats.meshes >= 20, `${s.stats.triangles} triangles; ${s.stats.meshes} material groups`);
+      ok('dog trailer is still corrected 3791Г2 with its revised arch-and-module geometry', s.stats.triangles >= 60000 && s.stats.meshes >= 20, `${s.stats.triangles} triangles; ${s.stats.meshes} material groups`);
       const dogSpecs = await page.evaluate(() => ({
         subtitle: document.querySelector('.details__subtitle')?.textContent || '',
         intro: document.querySelector('.details__intro')?.textContent || '',
         specText: [...document.querySelectorAll('.details .spec-row')].map((el) => el.textContent).join(' | '),
       }));
-      ok('dog viewer copy explains the corrected design and price-list dimensions', dogSpecs.subtitle.includes('ИСТОК 3791Г2 · 4 отсека') && ['2500×1300×1025', '2440×1240×900', '60% высоты модуля', 'крышка наклонная', 'П-образные углы', 'крылья, задние опоры и люк'].every((x) => dogSpecs.intro.includes(x)) && dogSpecs.specText.includes('745 кг') && dogSpecs.specText.includes('4 решётчатые двери'));
+      ok('dog viewer copy explains the corrected design and price-list dimensions', dogSpecs.subtitle.includes('3791Г2 · 4 отсека') && ['2500×1300×1025', '2440×1240×900', '60% высоты модуля', 'крышка наклонная', 'П-образные углы', 'крылья, задние опоры и люк'].every((x) => dogSpecs.intro.includes(x)) && dogSpecs.specText.includes('745 кг') && dogSpecs.specText.includes('4 решётчатые двери'));
     }
     if (id === 'aqua08') {
       ok('returning to AQUA resets the doors, hides other-model controls and shows its own button again', s.aqua.ready && s.aqua.open === 0 && s.aqua.stepsVisible === 0 && s.stats.triangles === 341080 && !(await page.locator('#aqua-doors').isHidden()) && !(await page.locator('#aqua-doors').getAttribute('aria-pressed') === 'true'));

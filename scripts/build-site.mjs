@@ -304,7 +304,7 @@ for (const m of MODELS) {
 <section class="section variants" id="variants" aria-labelledby="variants-title">
   <div class="wrap">
     <div class="section-head">
-      <div><span class="eyebrow">Линейка ИСТОК · цены из прайса</span><h2 id="variants-title">Пять исполнений<br>для собак</h2></div>
+      <div><span class="eyebrow">Линейка для собак · цены из прайса</span><h2 id="variants-title">Пять исполнений<br>для собак</h2></div>
       <p class="section-head__aside">Один семейный фургон — разные вместимость и шасси. В 3D показано исполнение <strong>4 отсека, одна ось</strong>; в прайсе указаны ещё четыре исполнения.</p>
     </div>
     <div class="variants-grid">

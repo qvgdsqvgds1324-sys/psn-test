@@ -1,4 +1,4 @@
-"""Прицеп для собак — исправленная версия ИСТОК 3791Г2 по правкам из чата ПСН.
+"""Прицеп для собак — исправленная версия 3791Г2 по правкам из чата ПСН.
 
 Ориентиры: официальные габариты из прайса (4 отсека, одна ось):
 наружные 2500 × 1300 × 1025 мм, внутренние 2440 × 1240 × 900 мм.
@@ -117,7 +117,7 @@ def _rear_support(name, x, y):
 
 
 def build_dog_v2(M):
-    """ИСТОК 3791Г2 (4 отсека, одноосный) with all eight corrections from the PSN chat."""
+    """3791Г2 (4 отсека, одноосный) with all eight corrections from the PSN chat."""
     # ---- official outer module envelope: 2500 × 1300 × 1025 mm
     W, Lb, Z0, H = 1300.0, 2500.0, 700.0, 1025.0
     top, zc = Z0 + H, Z0 + H / 2
@@ -125,7 +125,7 @@ def build_dog_v2(M):
 
     L.box("Dog_body", (Lb, W, H), (0, 0, zc), M["White_Enamel"], bevel=35, segments=6)
 
-    # ---- ISTOK-style wrap-around aluminium profiles: shared U-corner + perimeter helper used by every model
+    # ---- эталонное П-образное обрамление: общий helper угловых профилей и канта для всех моделей
     L.add_module_frame("Dog", Lb, W, Z0, top, M)
 
     # ---- two large side doors (both sides, front part), almost full module height, exactly two hinges each
