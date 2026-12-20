@@ -134,9 +134,13 @@ try {
   await go('/katalog/psn-service/');
   await shot('product-service-desktop.png');
   await go('/katalog/aqua08/');
-  ok('AQUA 08 links out to its own interactive showroom', (await page.locator('.product-actions a.btn--ghost').getAttribute('href')) === 'https://qvgdsqvgds1324-sys.github.io/aqua08-toilet-trailer/');
+  ok('AQUA 08 ведёт в общую витрину ПСН и скачивается локально', (await page.locator('.product-actions a.btn--ghost').getAttribute('href')) === '../../3d/#aqua08' && (await page.locator('.product-actions__sub a').first().getAttribute('href')) === '../../assets/models/aqua08.glb');
   ok('AQUA 08 page makes clear it is a presentation concept', (await page.locator('.disclaimer').innerText()).includes('презентационный концепт'));
   await shot('product-aqua-desktop.png');
+  await page.locator('.product-actions a.btn--ghost').click();
+  await page.waitForFunction(() => window.__PSN_VIEWER__?.state.loaded && window.__PSN_VIEWER__.state.id === 'aqua08', null, { timeout: 30000 });
+  const aquaOnSite = await page.evaluate(() => ({ triangles: window.__PSN_VIEWER__.state.stats.triangles, rig: window.__PSN_VIEWER__.state.aqua?.ready, doors: window.__PSN_VIEWER__.state.aqua?.doors, buttonVisible: !document.querySelector('#aqua-doors').hidden }));
+  ok('AQUA 08 действительно открывается на сайте: 341 080 треугольников и интерактивный риг на 8 дверей', page.url().endsWith('/3d/#aqua08') && aquaOnSite.triangles > 300000 && aquaOnSite.rig && aquaOnSite.doors === 8 && aquaOnSite.buttonVisible, JSON.stringify(aquaOnSite));
   await go('/katalog/psn-moto/');
   await page.locator('.product-actions a.btn--ghost').click();
   await page.waitForFunction(() => window.__PSN_VIEWER__?.state.loaded && window.__PSN_VIEWER__.state.id === 'psn-moto', null, { timeout: 30000 });

@@ -20,7 +20,7 @@ if str(HERE) not in sys.path:
     sys.path.insert(0, str(HERE))
 
 import psn_library as L
-from dog_trailer import build_dog_v2
+from dog_trailer import add_wheel_arch, build_dog_v2
 
 RAW = L.ROOT / "tools" / "models" / "raw"
 
@@ -30,6 +30,13 @@ def bolts_row(name, xs, y, z, side, *, radius=9.0, material=None):
     zs = z if isinstance(z, (list, tuple)) else [z] * len(xs)
     for i, x in enumerate(xs):
         L.cyl(f"{name}_{i}", radius, 10.0, (x, y, zs[i]), material or M["Brushed_Alu"], axis="Y", vertices=16, bevel=2.0, segments=2)
+
+
+def lower_upper(prefix, excluded, drop_mm):
+    """Lower only the coach/module of the current model; running gear keeps contact with the ground."""
+    for obj in L.OBJS:
+        if obj.name.startswith(prefix) and not obj.name.startswith(tuple(excluded)):
+            obj.location.z -= drop_mm * 0.001  # object locations in Blender are metres, design constants are millimetres
 
 
 # 01 — прицеп для собак: см. отдельный модуль dog_trailer.py (build_dog_v2).
@@ -55,8 +62,8 @@ def build_flatbed(M):
         for i, lx in enumerate((-950.0, 950.0)):
             L.box(f"Flat_side_latch_{sign}_{i}", (62, 18, 65), (lx, sign * (W / 2 + 15), 1085), M["Brushed_Alu"], bevel=10, segments=3)
             L.box(f"Flat_side_latch_slot_{sign}_{i}", (34, 20, 16), (lx, sign * (W / 2 + 23), 1090), M["Gasket_Black"], bevel=5, segments=2)
-        # galvanised wheel arch under the drop side
-        L.add_fender(f"Flat_fender_{sign}", -230.0, sign * 730.0, sign, radius=285.0, width=170.0, extra=46.0, height=55.0, material=M["Galvanised_Frame"])
+        # единый стиль ПСН: чёрная изогнутая арка-оболочка, наружный борт выступает за кузов
+        add_wheel_arch(f"Flat_mudguard_{sign}", -230.0, sign * (730.0 + (244.0 - 170.0) / 2.0), 285.0, M["Gasket_Black"])
     # front and tail boards with corner posts and bright cappings
     for tag, xx in (("front", Lb / 2 - 16), ("rear", -Lb / 2 + 16)):
         L.box(f"Flat_{tag}_board", (32, W - 72, 382), (xx, 0, 951), M["Galvanised_Light"], bevel=13, segments=4)
@@ -101,6 +108,9 @@ def build_flatbed(M):
         L.add_tail_light(f"Flat_tail_{i}", -Lb / 2 - 55, yy, 628, w=82, h=110, depth=25)
     # little manufacturer-style plate on the rear cross member
     L.box("Flat_vin_plate", (7, 160, 54), (-Lb / 2 - 57, 0, 574), M["Galvanised_Light"], bevel=3, segments=2)
+    # Опускаем грузовую платформу с бортами на 24 мм: кассета низа (618 мм) заходит в арку (верх 682 мм).
+    # Рама, колёса, дышло, запаска на дышле, задний бампер и фонари остаются на своих местах.
+    lower_upper("Flat_", ["Flat_chassis_", "Flat_axle", "Flat_wheel_", "Flat_mudguard_", "Flat_drawbar", "Flat_coupling", "Flat_jockey", "Flat_spare_", "Flat_rear_bumper", "Flat_tail_", "Flat_vin_plate"], 24.0)
 
 
 # ============================================================================ 03 — plywood fold-out house
@@ -169,6 +179,7 @@ def build_foldhouse(M):
     L.cyl("Fold_axle", 43, 1860, (AX, 0, 285), M["Chassis"], axis="Y", vertices=36, bevel=8, segments=2)
     for side in (-1, 1):
         L.add_wheel(f"Fold_wheel_{side}", AX, side * 910.0, side, radius=285.0, width=170.0, rim_ratio=0.6)
+        add_wheel_arch(f"Fold_mudguard_{side}", AX, side * (910.0 + (244.0 - 170.0) / 2.0), 285.0, M["Gasket_Black"])
         L.box(f"Fold_side_marker_{side}", (68, 13, 34), (990.0, side * (W / 2 + 4), 842), M["Amber_Lamp"], bevel=9, segments=3)
     L.add_drawbar("Fold_drawbar", Lb / 2 - 70, 2490.0, 470.0, z=545.0, beam_w=64.0, beam_h=82.0)
     L.add_coupling("Fold_coupling", 2490.0, z=577.0, scale=0.96)
@@ -176,6 +187,8 @@ def build_foldhouse(M):
     L.box("Fold_rear_bumper", (82, 1700, 74), (-1290.0, 0, 562), M["Galvanised_Frame"], bevel=19, segments=3)
     for i, yy in enumerate((-700.0, 700.0)):
         L.add_tail_light(f"Fold_tail_{i}", -1328.0, yy, 625, w=80, h=108, depth=24)
+    # Деревянный модуль опущен на 52 мм: его нижняя кромка (658 мм) утоплена в верх чёрных арок (682 мм) на 24 мм.
+    lower_upper("Fold_", ["Fold_chassis_", "Fold_axle", "Fold_wheel_", "Fold_mudguard_", "Fold_drawbar", "Fold_coupling", "Fold_jockey", "Fold_rear_bumper", "Fold_tail_"], 52.0)
 
 
 # ============================================================================ 04 — special-service warming house
@@ -248,7 +261,7 @@ def build_special(M):
     L.cyl("Service_axle", 48, 1930, (AX, 0, 300), M["Chassis"], axis="Y", vertices=38, bevel=9, segments=2)
     for side in (-1, 1):
         L.add_wheel(f"Service_wheel_{side}", AX, side * 945.0, side, radius=300.0, width=172.0, rim_ratio=0.6)
-        L.add_fender(f"Service_fender_{side}", AX, side * 945.0, side, radius=300.0, width=172.0, extra=48.0, height=58.0, material=M["Chassis"])
+        add_wheel_arch(f"Service_mudguard_{side}", AX, side * (945.0 + (244.0 - 172.0) / 2.0), 300.0, M["Gasket_Black"])
         L.box(f"Service_side_marker_{side}", (75, 15, 35), (1380.0, side * (W / 2 + 13), 805), M["Amber_Lamp"], bevel=10, segments=3)
     L.add_drawbar("Service_drawbar", Lb / 2 - 55, 2525.0, 505.0, z=535.0, beam_w=67.0, beam_h=86.0)
     L.add_coupling("Service_coupling", 2525.0, z=568.0, scale=1.02)
@@ -257,6 +270,8 @@ def build_special(M):
     L.box("Service_rear_underrun_inlay", (17, 1140, 28), (-Lb / 2 - 72, 0, 543), M["Brushed_Alu"], bevel=8, segments=3)
     for i, yy in enumerate((-726.0, 726.0)):
         L.add_tail_light(f"Service_tail_{i}", -Lb / 2 - 56, yy, 640.0, w=86.0, h=116.0, depth=27.0)
+    # Модуль опущен ещё на 24 мм и сидит в арках: нижняя кромка 596 мм, верх арок 712 мм.
+    lower_upper("Service_", ["Service_chassis_", "Service_axle", "Service_wheel_", "Service_mudguard_", "Service_drawbar", "Service_coupling", "Service_jockey", "Service_rear_underrun", "Service_tail_"], 24.0)
 
 
 # ============================================================================ 05 — motorcycle / cargo ramp trailer
@@ -335,7 +350,7 @@ def build_moto(M):
     L.cyl("Moto_axle", 47, 1690, (AX, 0, 300), M["Chassis"], axis="Y", vertices=38, bevel=9, segments=2)
     for side in (-1, 1):
         L.add_wheel(f"Moto_wheel_{side}", AX, side * 835.0, side, radius=300.0, width=172.0, rim_ratio=0.6)
-        L.add_fender(f"Moto_fender_{side}", AX, side * 835.0, side, radius=300.0, width=172.0, extra=48.0, height=58.0, material=M["Galvanised_Frame"])
+        add_wheel_arch(f"Moto_mudguard_{side}", AX, side * (835.0 + (244.0 - 172.0) / 2.0), 300.0, M["Gasket_Black"])
     # bright A-frame drawbar, coupling and jockey wheel
     L.add_drawbar("Moto_drawbar", Lb / 2 - 30, 2740.0, 500.0, z=540.0, beam_w=68.0, beam_h=86.0)
     L.add_coupling("Moto_coupling", 2740.0, z=574.0, scale=1.02)
@@ -363,6 +378,9 @@ def build_moto(M):
         L.box(f"Moto_ramp_grip_{i}", (104, 175, 8), (bx, yy, bz), M["Gasket_Black"], bevel=20, segments=4, rot=(0.0, -theta, 0.0))
     for i, hx in enumerate((-714.0, -357.0, 0.0, 357.0, 714.0)):
         L.cyl(f"Moto_ramp_hinge_{i}", 23.0, 168.0, (hinge_x - 2.0, hx * 1.0, hinge_z - 2.0), M["Brushed_Alu"], axis="Y", vertices=28, bevel=6.0, segments=3)
+    # Фургон и пол опущены на 18 мм: нижняя кромка 686 мм заходит в арки (верх 712 мм) на 26 мм.
+    # Колёса, оси, рама, дышло, бампер и фонари остаются на грунте; аппарель по-прежнему у земли.
+    lower_upper("Moto_", ["Moto_chassis_", "Moto_axle", "Moto_wheel_", "Moto_mudguard_", "Moto_drawbar", "Moto_coupling", "Moto_jockey", "Moto_rear_bumper", "Moto_tail_"], 18.0)
 
 
 BUILDERS = {

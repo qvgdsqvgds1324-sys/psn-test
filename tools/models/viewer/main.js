@@ -3,7 +3,8 @@ import { OrbitControls } from "three/addons/controls/OrbitControls.js";
 import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
 import { MeshoptDecoder } from "three/addons/libs/meshopt_decoder.module.js";
 import { RoomEnvironment } from "three/addons/environments/RoomEnvironment.js";
-import { AQUA, MODELS } from "./data.js";
+import { AquaRig } from "./aqua-rig.js";
+import { AQUA, VIEWER_MODELS } from "./data.js";
 
 const ASSET_BASE = new URL("../models/", import.meta.url);
 const assetURL = (name) => new URL(name, ASSET_BASE).href;
@@ -23,6 +24,7 @@ const autoButton = $("#auto-toggle");
 const resetButton = $("#reset-view");
 const stageNumber = $("#stage-number");
 const stageKind = $("#stage-kind");
+const stageBadge = $("#stage-badge");
 const toast = $("#viewer-toast");
 
 let renderer;
@@ -38,6 +40,14 @@ let autoEnabled = !reducedMotion;
 let isLoaded = false;
 let toastTimer = 0;
 let currentStats = { meshes: 0, triangles: 0, materials: 0 };
+let lastFrameTime = 0;
+const aquaRig = new AquaRig(canvas);
+aquaRig.onUserAction = () => {
+  if (!autoEnabled) return;
+  autoEnabled = false;
+  if (controls) controls.autoRotate = false;
+  syncAutoButton();
+};
 
 function showToast(text) {
   if (!toast) return;
@@ -48,32 +58,19 @@ function showToast(text) {
 }
 
 function renderStaticCollections() {
-  tabs.innerHTML = MODELS.map((m) => `
+  tabs.innerHTML = VIEWER_MODELS.map((m) => `
     <button class="model-tab" type="button" data-model="${m.id}" aria-label="Открыть модель: ${esc(m.title)}">
       <span class="model-tab__num">${m.no}</span>
       <span class="model-tab__copy"><span class="model-tab__name">${esc(m.title)}</span><span class="model-tab__meta">${esc(m.kicker.toLowerCase())}</span></span>
       <span class="model-tab__arrow" aria-hidden="true">↗</span>
     </button>`).join("");
 
-  const aqua = `
-    <article class="collection-card collection-card--aqua reveal">
-      <a class="collection-card__media" href="${AQUA.href}" target="_blank" rel="noopener" aria-label="Открыть 3D-витрину AQUA 08">
-        <img src="${esc(assetURL("posters/" + AQUA.poster))}" alt="AQUA 08 — туалетный прицеп, 3D-превью" loading="lazy" width="1600" height="1000">
-        <span class="collection-card__status">${esc(AQUA.tag)}</span>
-        <span class="collection-card__view">Открыть 3D ↗</span>
-      </a>
-      <div class="collection-card__body">
-        <div class="collection-card__index"><span>${AQUA.no}</span><span class="rule"></span><span>${esc(AQUA.kicker)}</span></div>
-        <h3><a href="${AQUA.href}" target="_blank" rel="noopener">${esc(AQUA.title)}</a></h3>
-        <p>${esc(AQUA.short)}</p>
-        <a class="text-link" href="${AQUA.href}" target="_blank" rel="noopener">Смотреть витрину <span aria-hidden="true">↗</span></a>
-      </div>
-    </article>`;
-  const cards = MODELS.map((m) => `
+  // Один формат для всех шести карточек: AQUA 08 — первая, её модель и постер теперь локальные.
+  gallery.innerHTML = VIEWER_MODELS.map((m) => `
     <article class="collection-card reveal" data-card="${m.id}">
       <button class="collection-card__media" type="button" data-model="${m.id}" aria-label="Рассмотреть ${esc(m.title)} в 3D">
-        <img src="${esc(assetURL("posters/" + m.poster))}" alt="${esc(m.title)} — 3D-модель по фотографиям из чата ПСН" loading="lazy" width="960" height="720">
-        <span class="collection-card__status">Новая модель</span>
+        <img src="${esc(assetURL("posters/" + m.poster))}" alt="${esc(m.title)} — ${m.id === "aqua08" ? "интерактивная 3D-модель" : "3D-модель по фотографиям из чата ПСН"}" loading="lazy" width="960" height="720">
+        <span class="collection-card__status">${m.id === "aqua08" ? "Флагман коллекции" : "Новая модель"}</span>
         <span class="collection-card__view">Вращать 3D <span aria-hidden="true">↗</span></span>
       </button>
       <div class="collection-card__body">
@@ -83,7 +80,6 @@ function renderStaticCollections() {
         <button class="text-link" type="button" data-model="${m.id}">Открыть в просмотре <span aria-hidden="true">→</span></button>
       </div>
     </article>`).join("");
-  gallery.innerHTML = aqua + cards;
 }
 
 function revealCards() {
@@ -103,12 +99,20 @@ function revealCards() {
 }
 
 function updateDetails(m) {
-  document.title = `${m.title} — 3D-модель ПСН по фотографиям`;
+  const isAqua = m.id === "aqua08";
+  document.title = isAqua ? `${m.title} — интерактивная 3D-модель ПСН` : `${m.title} — 3D-модель ПСН по фотографиям`;
   const meta = $('meta[name="description"]');
-  if (meta) meta.setAttribute("content", `${m.title}: интерактивная 3D-модель прицепа ПСН, воссозданная по фотографиям из чата. ${m.subtitle}.`);
-  stageNumber.textContent = `${m.no} / 06`;
+  if (meta) meta.setAttribute("content", `${m.title}: интерактивная 3D-модель прицепа ПСН. ${m.subtitle}. ${isAqua ? "Вращение, открывающиеся двери и выдвижные лестницы." : "Визуальная реконструкция по фотографиям из чата ПСН."}`);
+  stageNumber.textContent = `${m.no} / ${String(VIEWER_MODELS.length).padStart(2, "0")}`;
   stageKind.textContent = m.title;
+  if (stageBadge) stageBadge.innerHTML = `<span></span>${isAqua ? "3D-проект AQUA 08" : "3D по фотографиям"}`;
   canvas.setAttribute("aria-label", `Интерактивная 3D-модель: ${m.title}. Потяните мышью или пальцем, чтобы вращать.`);
+  const sectionHeading = isAqua ? "Характеристики проекта" : m.id === "psn-dog" ? "Характеристики модели" : "Что читается по фото";
+  const disclaimer = isAqua
+    ? "Художественный презентационный концепт. Размеры и состав — из эскизного предложения; не рабочая документация. Двери и лестницы интерактивны."
+    : m.id === "psn-dog"
+      ? "Габариты, масса и оснащение 3791Г2 — по прайсу; визуальные детали — по фото и комментариям. Не рабочая документация."
+      : "Визуальная реконструкция по фотографиям. Не рабочая документация и не официальная спецификация.";
   details.innerHTML = `
     <div class="details__sticky">
       <div class="details__eyebrow"><span class="details__num">${m.no}</span><span>${esc(m.kicker)}</span></div>
@@ -116,7 +120,7 @@ function updateDetails(m) {
       <p class="details__subtitle">${esc(m.subtitle)}</p>
       <p class="details__intro">${esc(m.intro)}</p>
       <div class="details__tags" aria-label="Ключевые особенности">${m.tags.map((t) => `<span>${esc(t)}</span>`).join("")}</div>
-      <div class="spec-heading"><span>${m.id === "psn-dog" ? "Характеристики модели" : "Что читается по фото"}</span><span class="spec-heading__line"></span></div>
+      <div class="spec-heading"><span>${sectionHeading}</span><span class="spec-heading__line"></span></div>
       <dl class="spec-list">
         ${m.specs.map(([k, v]) => `<div class="spec-row"><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join("")}
       </dl>
@@ -127,7 +131,7 @@ function updateDetails(m) {
           Скачать GLB
         </a>
       </div>
-      <p class="details__disclaimer">${m.id === "psn-dog" ? "Габариты, масса и оснащение 3791Г2 — по прайсу; визуальные детали — по фото и комментариям. Не рабочая документация." : "Визуальная реконструкция по фотографиям. Не рабочая документация и не официальная спецификация."}</p>
+      <p class="details__disclaimer">${disclaimer}</p>
     </div>`;
 }
 
@@ -261,13 +265,14 @@ const loader = new GLTFLoader();
 loader.setMeshoptDecoder(MeshoptDecoder);
 
 function selectModel(id, { hash = true, scroll = false } = {}) {
-  const model = MODELS.find((m) => m.id === id);
+  const model = VIEWER_MODELS.find((m) => m.id === id);
   if (!model) return;
   if (id === currentModel?.id && isLoaded) return;
   const request = ++currentRequest;
   currentModel = model;
   isLoaded = false;
   controls.autoRotate = false;
+  aquaRig.reset();
   updateDetails(model);
   setActive(id);
   loading.classList.remove("is-hidden");
@@ -284,6 +289,8 @@ function selectModel(id, { hash = true, scroll = false } = {}) {
       if (request !== currentRequest) return;
       disposeRoot();
       currentRoot = gltf.scene;
+      aquaRig.camera = camera;
+      aquaRig.setup(currentRoot, model.id);
       scene.add(currentRoot);
       currentRoot.updateMatrixWorld(true);
       const original = new THREE.Box3().setFromObject(currentRoot);
@@ -359,10 +366,10 @@ function bindUI() {
   document.addEventListener("keydown", (event) => {
     if (event.key !== "ArrowLeft" && event.key !== "ArrowRight") return;
     if (event.altKey || event.ctrlKey || event.metaKey) return;
-    const index = MODELS.findIndex((m) => m.id === currentModel?.id);
+    const index = VIEWER_MODELS.findIndex((m) => m.id === currentModel?.id);
     if (index < 0) return;
-    const next = event.key === "ArrowRight" ? (index + 1) % MODELS.length : (index - 1 + MODELS.length) % MODELS.length;
-    selectModel(MODELS[next].id);
+    const next = event.key === "ArrowRight" ? (index + 1) % VIEWER_MODELS.length : (index - 1 + VIEWER_MODELS.length) % VIEWER_MODELS.length;
+    selectModel(VIEWER_MODELS[next].id);
   });
   new ResizeObserver(() => {
     if (!renderer) return;
@@ -375,16 +382,19 @@ function bindUI() {
   }).observe(stage);
 }
 
-function animate() {
+function animate(time = 0) {
   requestAnimationFrame(animate);
   if (!renderer) return;
+  const dt = lastFrameTime ? Math.min(0.05, Math.max(0, (time - lastFrameTime) / 1000)) : 0;
+  lastFrameTime = time;
   controls.update();
+  aquaRig.update(dt);
   renderer.render(scene, camera);
 }
 
 function publicAPI() {
   window.__PSN_VIEWER__ = {
-    models: MODELS.map((m) => ({ id: m.id, title: m.title, file: assetURL(m.file) })),
+    models: VIEWER_MODELS.map((m) => ({ id: m.id, title: m.title, file: assetURL(m.file) })),
     aqua: AQUA,
     get state() {
       return {
@@ -398,6 +408,7 @@ function publicAPI() {
         title: document.title,
         hash: location.hash,
         stats: currentStats,
+        aqua: currentModel?.id === "aqua08" ? aquaRig.snapshot() : null,
       };
     },
     select: (id) => selectModel(id),
@@ -408,6 +419,8 @@ function publicAPI() {
       syncAutoButton();
     },
     stop: () => { controls.autoRotate = false; },
+    toggleAquaDoors: (open) => aquaRig.setAll(Boolean(open)),
+    toggleAquaDoor: (key, force = null) => aquaRig.toggleDoor(key, force),
   };
 }
 
@@ -420,7 +433,7 @@ function boot() {
   publicAPI();
   animate();
   const initial = location.hash.replace(/^#/, "");
-  selectModel(MODELS.some((m) => m.id === initial) ? initial : MODELS[0].id, { hash: !initial || !MODELS.some((m) => m.id === initial) });
+  selectModel(VIEWER_MODELS.some((m) => m.id === initial) ? initial : VIEWER_MODELS[0].id, { hash: !initial || !VIEWER_MODELS.some((m) => m.id === initial) });
   requestAnimationFrame(() => document.body.classList.add("is-ready"));
 }
 

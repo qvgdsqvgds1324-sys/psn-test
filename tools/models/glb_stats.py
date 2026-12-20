@@ -8,7 +8,7 @@ ROOT = Path(__file__).resolve().parents[2]
 MODELS = ROOT / "assets" / "models"
 
 print("file\tbytes\tsha1\ttriangles\tvertices\tmaterials\ttextures\tmeshes\tnodes")
-for f in sorted(MODELS.glob("psn-*.glb")):
+for f in sorted(MODELS.glob("*.glb")):
     b = f.read_bytes()
     n = struct.unpack_from("<I", b, 12)[0]
     j = json.loads(b[20:20 + n])

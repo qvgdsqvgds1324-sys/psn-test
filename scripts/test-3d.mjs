@@ -53,21 +53,16 @@ try {
 
   console.log('DESKTOP /3d/');
   await page.goto(`${base}/3d/`, { waitUntil: 'networkidle' });
-  await waitModel('psn-dog');
+  await waitModel('aqua08');
   let s = await state();
-  ok('collection exposes five new photo models', s.stats && (await page.evaluate(() => window.__PSN_VIEWER__.models.length)) === 5);
-  ok('first interactive model is the dog trailer', s.id === 'psn-dog' && s.title.includes('Прицеп для собак'));
+  ok('unified collection exposes six interactive models', s.stats && (await page.evaluate(() => window.__PSN_VIEWER__.models.map((m) => m.id))).join('|') === 'aqua08|psn-dog|psn-flatbed|psn-foldhouse|psn-service|psn-moto');
+  ok('first interactive model is AQUA 08, local and no longer an external link', s.id === 'aqua08' && s.title.includes('AQUA 08') && s.hash === '#aqua08');
   ok('WebGL renders geometry, not a poster', s.stats.triangles > 20000 && s.stats.meshes > 5, `${s.stats.triangles} triangles in ${s.stats.meshes} material groups`);
-  ok('dog trailer is rebuilt as corrected ИСТОК 3791Г2 with revised geometry', s.stats.triangles >= 60000 && s.stats.meshes >= 20, `${s.stats.triangles} triangles; ${s.stats.meshes} material groups`);
-  const dogSpecs = await page.evaluate(() => ({
-    subtitle: document.querySelector('.details__subtitle')?.textContent || '',
-    intro: document.querySelector('.details__intro')?.textContent || '',
-    specText: [...document.querySelectorAll('#details-panel .spec-row, .details .spec-row')].map((el) => el.textContent).join(' | '),
-  }));
-  ok('dog viewer copy explains the corrected design and price-list dimensions', dogSpecs.subtitle.includes('ИСТОК 3791Г2 · 4 отсека') && ['2500×1300×1025', '2440×1240×900', '60% высоты модуля', '60% высоты модуля', 'крышка наклонная', 'П-образные углы', 'крылья, задние опоры и люк'].every((x) => dogSpecs.intro.includes(x)) && dogSpecs.specText.includes('745 кг') && dogSpecs.specText.includes('4 решётчатые двери'), `${s.stats.triangles} треугольников`);
+  ok('AQUA 08 has all eight interactive doors, ladders retracted and its own control in the common viewer', s.stats.triangles === 341080 && s.stats.meshes === 138 && s.aqua?.ready && s.aqua.doors === 8 && s.aqua.open === 0 && s.aqua.target === 0 && s.aqua.stepsVisible === 0 && !(await page.locator('#aqua-doors').isHidden()), `${s.stats.triangles} треугольников; ${s.aqua?.doors} дверей`);
+  const aquaCopy = await page.evaluate(() => ({ badge: document.querySelector('#stage-badge').textContent, intro: document.querySelector('.details__intro').textContent, note: document.querySelector('.details__disclaimer').textContent, btn: document.querySelector('#aqua-doors-label').textContent }));
+  ok('AQUA 08 uses the same PSN details panel and light studio format', aquaCopy.badge.includes('AQUA 08') && aquaCopy.intro.includes('Кнопка «Открыть двери»') && aquaCopy.note.includes('Художественный презентационный концепт') && aquaCopy.btn === 'Открыть двери');
   ok('auto-rotation is on by default', s.autoRotate === true);
   ok('stage canvas covers a proper desktop viewport', (await page.locator('#model-canvas').boundingBox()).width > 700);
-  ok('URL hash links directly to the model', s.hash === '#psn-dog');
   await shot('desktop-hero.png');
 
   const beforeAuto = (await state()).camera;
@@ -111,9 +106,29 @@ try {
   await page.waitForTimeout(350);
   await shot('desktop-showroom.png');
 
+  console.log('AQUA 08 INTERACTIVE RIG');
+  await page.locator('#aqua-doors').click();
+  await page.waitForFunction(() => { const a = window.__PSN_VIEWER__?.state.aqua; return a?.open === 8 && a.stepsVisible === 8 && a.target === 8 && a.items.every((door) => door.progress === 1); }, null, { timeout: 8000 });
+  s = await state();
+  ok('AQUA button opens all eight cabins, extends eight ladders and switches auto-orbit off', s.aqua.open === 8 && s.aqua.target === 8 && s.aqua.stepsVisible === 8 && s.aqua.ajar && s.autoEnabled === false && (await page.locator('#aqua-doors-label').textContent()) === 'Закрыть двери' && (await page.locator('#aqua-doors').getAttribute('aria-pressed')) === 'true');
+  ok('ladder hinges unfold after the trays slide out', s.aqua.items.every((door) => door.stepsVisible && Math.abs(door.ladderFoldDeg) < 1), JSON.stringify(s.aqua.items.slice(0, 2)));
+  await page.waitForTimeout(300);
+  await shot('desktop-aqua-open.png');
+  await page.locator('#aqua-doors').click();
+  await page.waitForFunction(() => { const a = window.__PSN_VIEWER__?.state.aqua; return a?.open === 0 && a.stepsVisible === 0 && a.ajar === false; }, null, { timeout: 8000 });
+  s = await state();
+  ok('AQUA button closes all eight cabins and hides all ladders again', s.aqua.open === 0 && s.aqua.target === 0 && s.aqua.stepsVisible === 0 && (await page.locator('#aqua-doors-label').textContent()) === 'Открыть двери');
+  await page.evaluate(() => window.__PSN_VIEWER__.toggleAquaDoor('A_01', true));
+  await page.waitForFunction(() => { const a = window.__PSN_VIEWER__.state.aqua; return a?.open === 1 && a?.stepsVisible === 1 && a.items.find((door) => door.key === 'A_01')?.progress === 1; }, null, { timeout: 5000 });
+  s = await state();
+  ok('one cabin can be opened independently without deploying the other seven ladders', s.aqua.open === 1 && s.aqua.target === 1 && s.aqua.stepsVisible === 1 && s.aqua.items.find((door) => door.key === 'A_01')?.progress === 1 && s.aqua.items.filter((door) => door.target === 1).length === 1);
+  await page.evaluate(() => window.__PSN_VIEWER__.toggleAquaDoors(false));
+  await page.waitForFunction(() => { const a = window.__PSN_VIEWER__?.state.aqua; return a?.open === 0 && a.stepsVisible === 0 && !a.ajar; }, null, { timeout: 8000 });
+  ok('after closing AQUA the rig returns to its road-going pose', (await state()).aqua.ajar === false);
+
   console.log('MODEL SWITCHING');
   const models = await page.evaluate(() => window.__PSN_VIEWER__.models);
-  const expected = ['psn-flatbed', 'psn-foldhouse', 'psn-service', 'psn-moto', 'psn-dog'];
+  const expected = ['psn-dog', 'psn-flatbed', 'psn-foldhouse', 'psn-service', 'psn-moto', 'aqua08'];
   for (const id of expected) {
     await page.keyboard.press('ArrowRight');
     await waitModel(id);
@@ -121,9 +136,21 @@ try {
     const model = models.find((m) => m.id === id);
     const title = await page.locator('.details__title').textContent();
     ok(`→ ${id}: loads, updates copy and renderer`, s.id === id && title === model.title && s.stats.triangles > 20000 && s.hash === '#' + id, `${s.stats.triangles} tris, ${Math.round(Number(s.stats.triangles))} faces`);
+    if (id === 'psn-dog') {
+      ok('dog trailer is still corrected ИСТОК 3791Г2 with its revised arch-and-module geometry', s.stats.triangles >= 60000 && s.stats.meshes >= 20, `${s.stats.triangles} triangles; ${s.stats.meshes} material groups`);
+      const dogSpecs = await page.evaluate(() => ({
+        subtitle: document.querySelector('.details__subtitle')?.textContent || '',
+        intro: document.querySelector('.details__intro')?.textContent || '',
+        specText: [...document.querySelectorAll('.details .spec-row')].map((el) => el.textContent).join(' | '),
+      }));
+      ok('dog viewer copy explains the corrected design and price-list dimensions', dogSpecs.subtitle.includes('ИСТОК 3791Г2 · 4 отсека') && ['2500×1300×1025', '2440×1240×900', '60% высоты модуля', 'крышка наклонная', 'П-образные углы', 'крылья, задние опоры и люк'].every((x) => dogSpecs.intro.includes(x)) && dogSpecs.specText.includes('745 кг') && dogSpecs.specText.includes('4 решётчатые двери'));
+    }
+    if (id === 'aqua08') {
+      ok('returning to AQUA resets the doors, hides other-model controls and shows its own button again', s.aqua.ready && s.aqua.open === 0 && s.aqua.stepsVisible === 0 && s.stats.triangles === 341080 && !(await page.locator('#aqua-doors').isHidden()) && !(await page.locator('#aqua-doors').getAttribute('aria-pressed') === 'true'));
+    }
   }
-  ok('every GLB was requested successfully', ['psn-dog.glb', 'psn-flatbed.glb', 'psn-foldhouse.glb', 'psn-service.glb', 'psn-moto.glb'].every((name) => glbResponses.get(name) === 200));
-  ok('the loop returns to the first dog-trailer model', (await page.locator('.details__title').textContent()).includes('собак'));
+  ok('every GLB, including local AQUA 08, was requested successfully', ['aqua08.glb', 'psn-dog.glb', 'psn-flatbed.glb', 'psn-foldhouse.glb', 'psn-service.glb', 'psn-moto.glb'].every((name) => glbResponses.get(name) === 200));
+  ok('the loop returns to the first model — AQUA 08', (await page.locator('.details__title').textContent()).includes('AQUA 08'));
 
   // Tabs switch without needing keyboard.
   await page.locator('.model-tab[data-model="psn-moto"]').click();
@@ -139,13 +166,16 @@ try {
 
   console.log('COLLECTION + ENTRY POINTS');
   const firstCard = await page.locator('#collection-grid .collection-card').first().evaluate((el) => ({
-    aqua: el.classList.contains('collection-card--aqua'),
     title: el.querySelector('h3')?.textContent.trim(),
-    href: el.querySelector('a')?.href,
+    id: el.dataset.card,
+    status: el.querySelector('.collection-card__status')?.textContent.trim(),
+    opensModel: el.querySelector('button[data-model="aqua08"]') !== null,
+    localPoster: el.querySelector('img')?.getAttribute('src'),
+    externalLinks: [...el.querySelectorAll('a[href^="http"]')].length,
     poster: el.querySelector('img')?.complete && el.querySelector('img')?.naturalWidth > 0,
   }));
-  ok('AQUA 08 remains the very first collection card', firstCard.aqua && firstCard.title === 'AQUA 08' && firstCard.href.includes('aqua08-toilet-trailer'));
-  ok('collection has six cards in total', (await page.locator('#collection-grid .collection-card').count()) === 6);
+  ok('AQUA 08 is the first card in the same local format as the others', firstCard.id === 'aqua08' && firstCard.title === 'AQUA 08' && firstCard.status === 'Флагман коллекции' && firstCard.opensModel && firstCard.localPoster.includes('/assets/models/posters/aqua08.webp') && firstCard.externalLinks === 0 && firstCard.poster, JSON.stringify(firstCard));
+  ok('collection has six uniform cards in one local viewer', (await page.locator('#collection-grid .collection-card').count()) === 6 && (await page.locator('#collection-grid .collection-card--aqua').count()) === 0 && (await page.locator('#collection-grid .collection-card a[href^="http"]').count()) === 0 && (await page.locator('.model-tab').count()) === 6);
   await page.locator('#collection').scrollIntoViewIfNeeded();
   await page.waitForTimeout(900);
   const postersOk = await page.locator('#collection-grid img').evaluateAll((imgs) => imgs.every((im) => im.complete && im.naturalWidth > 0));
@@ -184,7 +214,7 @@ try {
     overflow: document.documentElement.scrollWidth > innerWidth + 1,
     canvas: document.querySelector('#model-canvas').getBoundingClientRect().toJSON(),
     tabsScrollable: document.querySelector('#model-tabs').scrollWidth > document.querySelector('#model-tabs').clientWidth,
-    controlsVisible: [...document.querySelectorAll('.stage__tools .tool')].every((el) => el.getBoundingClientRect().width > 0),
+    controlsVisible: [...document.querySelectorAll('.stage__tools .tool:not([hidden])')].every((el) => el.getBoundingClientRect().width > 0),
   }));
   ok('deep link opens the requested model on mobile', s.id === 'psn-service' && s.loaded);
   ok('mobile page has no horizontal overflow', !mobileLayout.overflow);
@@ -198,16 +228,27 @@ try {
   await shot('mobile-hero.png');
   await page.locator('#auto-toggle').tap();
   ok('touch toggle works on mobile', (await state()).autoRotate === false);
+  await page.evaluate(() => window.__PSN_VIEWER__.select('aqua08'));
+  await waitModel('aqua08');
+  await page.evaluate(() => window.scrollTo({ top: document.querySelector('#showroom').offsetTop - 14, behavior: 'instant' }));
+  await page.waitForTimeout(500);
+  const mobileAquaButton = await page.locator('#aqua-doors').boundingBox();
+  ok('AQUA 08 and its door control are visible on mobile in the common stage', mobileAquaButton && mobileAquaButton.width > 90 && mobileAquaButton.height >= 30 && !(await page.evaluate(() => document.documentElement.scrollWidth > innerWidth + 1)));
+  await page.locator('#aqua-doors').tap();
+  await page.waitForFunction(() => { const a = window.__PSN_VIEWER__?.state.aqua; return a?.open === 8 && a.stepsVisible === 8; }, null, { timeout: 8000 });
+  s = await state();
+  ok('touch tap opens all AQUA cabins and ladders on mobile', s.aqua.open === 8 && s.aqua.stepsVisible === 8 && s.autoEnabled === false && (await page.locator('#aqua-doors-label').textContent()) === 'Закрыть двери');
+  await shot('mobile-aqua-open.png');
   await mobileContext.close();
 
   console.log('REDUCED MOTION + FALLBACK LINK');
   const calmer = await browser.newContext({ viewport: { width: 1100, height: 850 }, reducedMotion: 'reduce' });
   page = await calmer.newPage();
   await page.goto(`${base}/3d/#unknown-model`, { waitUntil: 'networkidle' });
-  await waitModel('psn-dog');
+  await waitModel('aqua08');
   s = await state();
   ok('prefers-reduced-motion starts with auto-rotate off', s.autoEnabled === false && s.autoRotate === false);
-  ok('an unknown hash falls back to the first model', s.id === 'psn-dog' && s.hash === '#psn-dog');
+  ok('an unknown hash falls back to the first model — AQUA 08', s.id === 'aqua08' && s.hash === '#aqua08');
   await calmer.close();
 
   ok('no browser console or runtime errors', errors.length === 0, errors.join(' | '));

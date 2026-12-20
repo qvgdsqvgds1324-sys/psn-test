@@ -95,7 +95,7 @@ function footer(prefix = './') {
   <div class="wrap foot-top">
     <div class="foot-brand">
       <a class="brand" href="${prefix}" aria-label="ПСН — на главную"><span class="brand__mark" aria-hidden="true">ПСН</span><span class="brand__name">Прицепы<br>специального назначения</span></a>
-      <p>Шесть моделей для перевозки, сервиса и мобильных задач. Пять новых 3D-моделей собраны по фотографиям из чата ПСН, AQUA 08 открывает коллекцию.</p>
+      <p>Шесть моделей для перевозки, сервиса и мобильных задач — в одной интерактивной 3D-витрине. AQUA 08 открывает коллекцию, пять прицепов собраны по фотографиям из чата ПСН.</p>
     </div>
     <div class="foot-col"><h3>Каталог</h3><div class="foot-col__list">${MODELS.map((m) => `<a href="${prefix}katalog/${m.slug}/">${esc(m.title)}</a>`).join('')}</div></div>
     <div class="foot-col"><h3>Покупателю</h3><div class="foot-col__list"><a href="${prefix}3d/">3D-витрина</a><a href="${prefix}#how">Как купить</a><a href="${prefix}usloviya/">Оплата и доставка</a><a href="${prefix}#faq">Вопросы и ответы</a><a href="${prefix}politika/">Политика ПДн</a><a href="${prefix}soglasie/">Согласие на обработку ПДн</a></div></div>
@@ -213,9 +213,9 @@ const home = page({
     <div class="band3d__copy">
       <span class="eyebrow">3D-витрина · онлайн без регистрации</span>
       <h2 id="band3d-title">Не просто фото.<br><span>Объём.</span></h2>
-      <p>Пять новых моделей собраны по фотографиям из чата ПСН: форма, оснащение, двери и фурнитура. Вращайте прицепы мышью или пальцем, приближайте детали и скачивайте GLB. Флагман AQUA 08 открывается в собственной витрине — с интерактивными дверями и выдвижными лестницами.</p>
-      <ul class="band3d__list"><li>5 новых моделей по фото</li><li>Вращение и масштаб</li><li>Скачивание GLB</li><li>AQUA 08 с дверями и лестницами</li></ul>
-      <div class="band3d__cta"><a class="btn btn--primary btn--lg" href="3d/">Открыть 3D-витрину <span aria-hidden="true">→</span></a><a class="btn btn--light btn--lg" href="${bySlug.aqua08.external3d}" target="_blank" rel="noopener">AQUA 08 ↗</a></div>
+      <p>Все шесть моделей теперь в одной витрине ПСН. Вращайте прицепы мышью или пальцем, приближайте фурнитуру и скачивайте GLB. AQUA 08 открывается с интерактивными дверями и выдвижными лестницами, пять прицепов по фотографиям — рядом и в том же светлом формате.</p>
+      <ul class="band3d__list"><li>6 моделей в одной витрине</li><li>Вращение и масштаб</li><li>Скачивание GLB</li><li>AQUA 08 с дверями и лестницами</li></ul>
+      <div class="band3d__cta"><a class="btn btn--primary btn--lg" href="3d/">Открыть 3D-витрину <span aria-hidden="true">→</span></a><a class="btn btn--light btn--lg" href="3d/#aqua08">AQUA 08 с дверями <span aria-hidden="true">→</span></a></div>
     </div>
     <div class="band3d__visual">
       <a class="band3d__frame" href="3d/#psn-moto" aria-label="Открыть 3D-модель прицепа для мотоциклов"><img src="assets/models/posters/psn-moto.webp" alt="Прицеп для мотоциклов ПСН с опущенной аппарелью — кадр из интерактивной 3D-витрины" width="960" height="720" loading="lazy"></a>
@@ -346,7 +346,7 @@ for (const m of MODELS) {
           <img src="${prefix}assets/models/posters/${m.poster}" alt="${esc(m.title)} — 3D-постер прицепа ПСН" width="960" height="720" fetchpriority="high">
           <span class="product-poster__badge"><span aria-hidden="true">◆</span> 3D-модель</span><span class="product-poster__view">${external ? '3D-витрина AQUA 08 ↗' : 'Вращать в 3D ↗'}</span>
         </a>
-        <div class="product-gallery__caption"><span>Визуальная реконструкция · постер из 3D-витрины</span><span>${external ? 'Интерактив: двери и лестницы' : 'Орбита 360° · GLB для скачивания'}</span></div>
+        <div class="product-gallery__caption"><span>${m.id === 'aqua08' ? 'Презентационный концепт · постер из общей витрины' : 'Визуальная реконструкция · постер из 3D-витрины'}</span><span>${m.id === 'aqua08' ? 'Орбита 360° · интерактивные двери и лестницы' : 'Орбита 360° · GLB для скачивания'}</span></div>
       </div>
     </div>
   </div>

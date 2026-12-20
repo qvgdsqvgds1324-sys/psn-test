@@ -8,7 +8,8 @@ RAW = ROOT / "tools" / "models" / "raw" / "posters"
 OUT = ROOT / "assets" / "models" / "posters"
 OUT.mkdir(parents=True, exist_ok=True)
 
-for src in sorted(RAW.glob("psn-*.png")):
+# Пять фото-моделей и первый прицеп AQUA 08 — теперь все постеры снимаются с общей витрины ПСН.
+for src in sorted([*RAW.glob("psn-*.png"), *([RAW / "aqua08.png"] if (RAW / "aqua08.png").exists() else [])]):
     im = Image.open(src).convert("RGB")
     if im.size != (960, 720):
         raise SystemExit(f"Unexpected poster size for {src.name}: {im.size}")

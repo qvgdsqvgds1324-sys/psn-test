@@ -46,9 +46,13 @@ def _custom_mesh(name, verts_mm, faces, material, *, bevel=6.0, segments=2, smoo
     return obj
 
 
-def _wheel_arch(name, cx, yc, radius, material, *, inner_extra=44.0, outer_extra=112.0, width=244.0,
-                start_deg=-12.0, end_deg=192.0, steps=38):
-    """Swept thermoplastic wheel arch — a real curved mudguard, not a flat slab."""
+def add_wheel_arch(name, cx, yc, radius, material, *, inner_extra=44.0, outer_extra=112.0, width=244.0,
+                   start_deg=-12.0, end_deg=192.0, steps=38):
+    """Shared swept wheel arch for every PSN trailer — a curved shell, not a flat slab.
+
+    The dog trailer is the style reference: the same section (inner 44 mm, outer 112 mm,
+    244 mm wide) and the same sweep are reused for all axle radii and all body colours.
+    """
     ri, ro = radius + inner_extra, radius + outer_extra
     verts = []
     for i in range(steps + 1):
@@ -262,7 +266,7 @@ def build_dog_v2(M):
     for side in (-1, 1):
         yw = side * 615.0
         L.add_wheel(f"Dog_wheel_{side}", AXLE, yw, side, radius=268.0, width=170.0, rim_ratio=0.61)
-        _wheel_arch(f"Dog_mudguard_{side}", AXLE, side * 650.0, 268.0, M["Gasket_Black"], inner_extra=44.0, outer_extra=112.0, width=244.0)
+        add_wheel_arch(f"Dog_mudguard_{side}", AXLE, side * 650.0, 268.0, M["Gasket_Black"], inner_extra=44.0, outer_extra=112.0, width=244.0)
         ang = math.radians(63.0)
         L.box(f"Dog_fender_amber_{side}", (58, 16, 38), (AXLE + (268 + 112) * math.cos(ang), side * 772.0, 268 + (268 + 112) * math.sin(ang)), M["Amber_Lamp"], bevel=9, segments=3)
 
@@ -274,3 +278,15 @@ def build_dog_v2(M):
     for side in (-1, 1):
         L.box(f"Dog_side_marker_{side}", (43, 15, 28), (-930.0, side * (W / 2 + 3.0), 785.0), M["Amber_Lamp"], bevel=8, segments=2)
         L.torus(f"Dog_tiedown_{side}", 32.0, 7.0, (-715.0, side * (W / 2 + 24.0), 784.0), M["Galvanised_Frame"], axis="X", major_seg=28, minor_seg=8)
+
+    # ---- sit the coach 72 mm lower on its chassis: the module now overlaps the top of each arch by 20 mm.
+    # Running gear, frame, drawbar, rear props, bumper and the frame-mounted chest keep their ground positions.
+    dog_ground_fixed = (
+        "Dog_wheel_", "Dog_mudguard_", "Dog_fender_amber_", "Dog_axle", "Dog_drawbar", "Dog_coupling", "Dog_jockey",
+        "Dog_frame_", "Dog_chest_cradle_", "Dog_chest_wedge_", "Dog_chest_latch_", "Dog_chest_lock_", "Dog_chest_gasket",
+        "Dog_plate_chest", "Dog_plate_lid", "Dog_lid_handle", "Dog_rear_support_",
+        "Dog_tail_", "Dog_rear_underrun", "Dog_rear_plate_",
+    )
+    for obj in L.OBJS:
+        if obj.name.startswith("Dog_") and not obj.name.startswith(dog_ground_fixed):
+            obj.location.z -= 72.0 * 0.001  # Blender object locations are in metres; all modelling constants above are millimetres.

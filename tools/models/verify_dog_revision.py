@@ -55,6 +55,9 @@ def main():
     body = bounds(doc, "Dog_body")
     size = [round(b - a, 4) for a, b in body]
     check("модуль 2500 × 1300 × 1025 мм по прайсу", all(abs(a - b) < 0.002 for a, b in zip(size, (2.5, 1.025, 1.3))), str(size))
+    arch = bounds(doc, "Dog_mudguard_-1")
+    tuck = (arch[1][1] - body[1][0]) * 1000
+    check("модуль опущен на 72 мм и на 20 мм утоплен в собачьи арки", abs(body[1][0] * 1000 - 628) < 0.1 and abs(tuck - 20) < 0.1, f"низ модуля 628 мм, верх арки 648 мм, нахлёст {tuck:.1f} мм")
 
     # 1. Рундук: стоит на раме, 60% высоты модуля, крышка наклонена.
     base, lid = bounds(doc, "Dog_plate_chest"), bounds(doc, "Dog_plate_lid")
