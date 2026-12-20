@@ -58,6 +58,13 @@ try {
   ok('collection exposes five new photo models', s.stats && (await page.evaluate(() => window.__PSN_VIEWER__.models.length)) === 5);
   ok('first interactive model is the dog trailer', s.id === 'psn-dog' && s.title.includes('Прицеп для собак'));
   ok('WebGL renders geometry, not a poster', s.stats.triangles > 20000 && s.stats.meshes > 5, `${s.stats.triangles} triangles in ${s.stats.meshes} material groups`);
+  ok('dog trailer is rebuilt as corrected ИСТОК 3791Г2 with revised geometry', s.stats.triangles >= 60000 && s.stats.meshes >= 20, `${s.stats.triangles} triangles; ${s.stats.meshes} material groups`);
+  const dogSpecs = await page.evaluate(() => ({
+    subtitle: document.querySelector('.details__subtitle')?.textContent || '',
+    intro: document.querySelector('.details__intro')?.textContent || '',
+    specText: [...document.querySelectorAll('#details-panel .spec-row, .details .spec-row')].map((el) => el.textContent).join(' | '),
+  }));
+  ok('dog viewer copy explains the corrected design and price-list dimensions', dogSpecs.subtitle.includes('ИСТОК 3791Г2 · 4 отсека') && ['2500×1300×1025', '2440×1240×900', '60% высоты модуля', '60% высоты модуля', 'крышка наклонная', 'П-образные углы', 'крылья, задние опоры и люк'].every((x) => dogSpecs.intro.includes(x)) && dogSpecs.specText.includes('745 кг') && dogSpecs.specText.includes('4 решётчатые двери'), `${s.stats.triangles} треугольников`);
   ok('auto-rotation is on by default', s.autoRotate === true);
   ok('stage canvas covers a proper desktop viewport', (await page.locator('#model-canvas').boundingBox()).width > 700);
   ok('URL hash links directly to the model', s.hash === '#psn-dog');

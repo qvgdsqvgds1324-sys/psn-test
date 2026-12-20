@@ -382,6 +382,28 @@ p { margin: 0; }
 @media (max-width: 989px) { .product-hero__grid { grid-template-columns: 1fr; } .product-gallery { order: -1; max-width: 760px; } .product-price__meta { text-align: left; max-width: none; } }
 @media (max-width: 620px) { .product-hero { padding-top: 22px; } .product-copy h1 { font-size: 46px; } .product-actions .btn { flex: 1 1 auto; } .product-poster__badge { top: 10px; left: 10px; } .product-poster__view { right: 10px; bottom: 10px; } .spec-row { grid-template-columns: 1fr; gap: 4px; padding: 12px 0; } .spec-heading { font-size: 31px; } .product-view-cta__actions { width: 100%; } .product-view-cta__actions .btn { flex: 1 1 auto; } .related .cards { grid-template-columns: 1fr; } }
 
+/* линейка исполнений (прицеп для собак ИСТОК) */
+.variants { padding-top: clamp(44px,4.8vw,70px); padding-bottom: clamp(44px,4.8vw,70px); border-top: 1px solid var(--line-soft); }
+.variants-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; align-items: stretch; }
+.variant { position: relative; display: flex; flex-direction: column; min-width: 0; padding: 22px 19px 20px; border: 1px solid var(--line); background: var(--paper); transition: border-color .18s, box-shadow .18s, transform .18s; }
+.variant:hover { border-color: var(--ink); transform: translateY(-2px); }
+.variant--featured { border: 2px solid var(--ink); box-shadow: 6px 6px 0 var(--accent); }
+.variant__flag { position: absolute; top: -2px; right: -2px; display: inline-flex; align-items: center; min-height: 25px; padding: 4px 8px 3px; background: var(--accent); border: 1px solid var(--ink); font-size: 8.5px; line-height: 1.2; font-weight: 800; letter-spacing: .075em; text-transform: uppercase; }
+.variant__kicker { font-size: 9px; line-height: 1.4; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); }
+.variant h3 { margin: 7px 0 0; font-family: var(--display); font-size: clamp(27px,2.35vw,34px); font-weight: 500; line-height: 1.05; text-transform: uppercase; letter-spacing: -.004em; }
+.variant--featured h3 { padding-right: 45px; }
+.variant__article { margin: 7px 0 0; color: var(--muted); font-size: 10.5px; font-weight: 650; line-height: 1.45; }
+.variant__specs { margin: 16px 0 0; border-top: 1px solid var(--ink); }
+.variant__specs > div { padding: 9px 0 8px; border-bottom: 1px solid var(--line-soft); }
+.variant__specs dt { color: var(--muted); font-size: 8.5px; line-height: 1.4; font-weight: 700; letter-spacing: .025em; }
+.variant__specs dd { margin: 3px 0 0; color: var(--ink); font-size: 12px; line-height: 1.48; font-weight: 650; }
+.variant__price { margin-top: auto; padding-top: 17px; display: flex; flex-direction: column; gap: 2px; }
+.variant__price span { color: var(--muted); font-size: 8.5px; line-height: 1.4; font-weight: 750; letter-spacing: .065em; text-transform: uppercase; }
+.variant__price strong { font-family: var(--display); font-size: clamp(27px,2.35vw,34px); line-height: 1.1; font-weight: 500; white-space: nowrap; }
+.variants-note { max-width: 1110px; margin-top: 22px; color: var(--muted); font-size: 11.5px; line-height: 1.68; }
+.variants-note a { color: var(--ink); font-weight: 750; text-decoration: underline; text-decoration-color: var(--accent); text-decoration-thickness: 2px; text-underline-offset: 3px; }
+@media (max-width: 620px) { .variants-grid { grid-template-columns: 1fr; } .variant { padding: 20px 18px 19px; } .variant h3 { font-size: 32px; } .variant__price strong { font-size: 34px; } }
+
 /* условия и юридические документы */
 .terms-grid { display: grid; grid-template-columns: minmax(0,1fr) minmax(260px,.33fr); gap: clamp(30px,5vw,73px); align-items: start; }
 .terms { min-width: 0; }

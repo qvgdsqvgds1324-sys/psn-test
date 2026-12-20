@@ -116,7 +116,7 @@ function updateDetails(m) {
       <p class="details__subtitle">${esc(m.subtitle)}</p>
       <p class="details__intro">${esc(m.intro)}</p>
       <div class="details__tags" aria-label="Ключевые особенности">${m.tags.map((t) => `<span>${esc(t)}</span>`).join("")}</div>
-      <div class="spec-heading"><span>Что читается по фото</span><span class="spec-heading__line"></span></div>
+      <div class="spec-heading"><span>${m.id === "psn-dog" ? "Характеристики модели" : "Что читается по фото"}</span><span class="spec-heading__line"></span></div>
       <dl class="spec-list">
         ${m.specs.map(([k, v]) => `<div class="spec-row"><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join("")}
       </dl>
@@ -127,7 +127,7 @@ function updateDetails(m) {
           Скачать GLB
         </a>
       </div>
-      <p class="details__disclaimer">Визуальная реконструкция по фотографиям. Не рабочая документация и не официальная спецификация.</p>
+      <p class="details__disclaimer">${m.id === "psn-dog" ? "Габариты, масса и оснащение 3791Г2 — по прайсу; визуальные детали — по фото и комментариям. Не рабочая документация." : "Визуальная реконструкция по фотографиям. Не рабочая документация и не официальная спецификация."}</p>
     </div>`;
 }
 

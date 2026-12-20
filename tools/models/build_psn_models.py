@@ -5,8 +5,9 @@ Run with the Blender bridge from the repository root:
     cad run tools/models/build_psn_models.py
 Optional selection while iterating:  --only psn-dog,psn-flatbed
 
-The reconstructions are deliberately marked as visual concepts: dimensions are
-estimated from photographs and common European trailer practice, not surveyed.
+The dog trailer is rebuilt in dog_trailer.py as ISTOK 3791G2 using the supplied
+price-list envelope and the customer's corrections. The other four are visual
+concepts: their dimensions are estimated from photographs, not surveyed.
 """
 from __future__ import annotations
 
@@ -19,6 +20,7 @@ if str(HERE) not in sys.path:
     sys.path.insert(0, str(HERE))
 
 import psn_library as L
+from dog_trailer import build_dog_v2
 
 RAW = L.ROOT / "tools" / "models" / "raw"
 
@@ -30,88 +32,9 @@ def bolts_row(name, xs, y, z, side, *, radius=9.0, material=None):
         L.cyl(f"{name}_{i}", radius, 10.0, (x, y, zs[i]), material or M["Brushed_Alu"], axis="Y", vertices=16, bevel=2.0, segments=2)
 
 
-# ============================================================================ 01 — dog trailer
-def build_dog(M):
-    """Small single-axle white dog transporter, round louvres, side/rear grilles and checkerplate box."""
-    W, Lb, Z0, H = 1500.0, 2300.0, 650.0, 1500.0
-    # body: softly radiused insulated white box with a slim roof crown
-    L.box("Dog_body", (Lb, W, H), (0, 0, Z0 + H / 2), M["White_Enamel"], bevel=54, segments=6)
-    L.box("Dog_roof_cap", (Lb + 20, W + 18, 76), (0, 0, Z0 + H - 24), M["White_Enamel"], bevel=36, segments=5)
-    # low aluminium skid line / drip rail around the lower body
-    L.box("Dog_sill_trim", (Lb + 14, W + 16, 44), (0, 0, Z0 + 16), M["White_Trim"], bevel=15, segments=4)
-    # side service door with deep rubber seal, chromed dogs and a round vent
-    dx, dz = 735.0, 1435.0
-    L.box("Dog_door_gasket", (554, 24, 932), (dx, -W / 2 - 7, dz), M["Gasket_Black"], bevel=24, segments=4)
-    L.box("Dog_door_leaf", (486, 34, 852), (dx, -W / 2 - 26, dz), M["White_Enamel"], bevel=29, segments=5)
-    for i, hz in enumerate((1080, 1435, 1790)):
-        L.box(f"Dog_door_hinge_plate_{i}", (72, 18, 135), (dx + 262, -W / 2 - 35, hz), M["Brushed_Alu"], bevel=11, segments=3)
-        L.cyl(f"Dog_door_hinge_barrel_{i}", 19, 150, (dx + 290, -W / 2 - 44, hz), M["Chrome"], axis="Z", vertices=28, bevel=5, segments=2)
-    L.box("Dog_door_lock_base", (82, 28, 104), (dx - 195, -W / 2 - 47, 1375), M["Chrome"], bevel=13, segments=3)
-    L.box("Dog_door_lock_inset", (56, 16, 72), (dx - 195, -W / 2 - 62, 1375), M["Gasket_Black"], bevel=10, segments=3)
-    L.box("Dog_door_lock_paddle", (37, 15, 45), (dx - 195, -W / 2 - 71, 1380), M["Brushed_Alu"], bevel=9, segments=3)
-    L.add_round_louver("Dog_door_vent", dx + 5, -W / 2 - 43, 1605, outward=-1, radius=59, material=M["White_Trim"])
-    # round ventilation grilles on both flanks (as on the photos: two on the long wall + one in the door)
-    for sign in (-1, 1):
-        ys = sign * W / 2
-        for i, (vx, vz, rr) in enumerate(((-435.0, 1608.0, 70.0), (130.0, 1608.0, 70.0))):
-            L.add_round_louver(f"Dog_wall_vent_{sign}_{i}", vx, ys, vz, outward=sign, radius=rr, material=M["Galvanised_Light"])
-    # a few tiny flush rivets around the side door frame and roof edge (local craft cue)
-    bolts_row("Dog_door_rivet_left", [dx - 306] * 5, -W / 2 - 19, [1050, 1220, 1435, 1650, 1820], -1, radius=5.4, material=M["Galvanised_Frame"])
-    # rear double doors, surrounded by a black rubber seal, with vertical-bar ventilation panels
-    xr = -Lb / 2
-    L.box("Dog_rear_gasket", (26, 1444, 1428), (xr - 9, 0, 1398), M["Gasket_Black"], bevel=18, segments=4)
-    for i, yc in enumerate((-351.0, 351.0)):
-        L.box(f"Dog_rear_leaf_{i}", (30, 674, 1356), (xr - 27, yc, 1398), M["White_Trim"], bevel=17, segments=4)
-        # smoked louvre well and bright vertical bars
-        L.box(f"Dog_rear_grille_well_{i}", (12, 486, 724), (xr - 45, yc, 1535), M["Vent_Inset"], bevel=16, segments=3)
-        for b in range(7):
-            yy = yc - 207 + b * 69
-            L.box(f"Dog_rear_grille_bar_{i}_{b}", (20, 33, 664), (xr - 55, yy, 1535), M["Brushed_Alu"], bevel=12, segments=3)
-        for hz in (845, 1950):
-            L.box(f"Dog_rear_hinge_{i}_{hz}", (34, 82, 62), (xr - 44, yc + (300 if i == 0 else -300), hz), M["Chrome"], bevel=15, segments=3)
-        L.box(f"Dog_rear_bottom_panel_{i}", (4, 500, 214), (xr - 44, yc, 985), M["Galvanised_Light"], bevel=8, segments=3)
-        L.cyl(f"Dog_rear_cam_{i}", 12, 18, (xr - 56, yc - (245 if i == 0 else -245), 1120), M["Chrome"], axis="X", vertices=20, bevel=4)
-    L.box("Dog_rear_handle", (42, 82, 178), (xr - 73, 0.0, 1330), M["Brushed_Alu"], bevel=16, segments=3)
-    L.cyl("Dog_rear_lock", 19, 20, (xr - 88, 0.0, 1280), M["Gasket_Black"], axis="X", vertices=24, bevel=4)
-    L.box("Dog_rear_marker", (26, 112, 30), (xr - 51, 0.0, 2135), M["Red_Lamp"], bevel=10, segments=3)
-    # chassis: ladder frame, cross members and galvanised A-frame
-    for i, yy in enumerate((-390.0, 390.0)):
-        L.box(f"Dog_frame_longeron_{i}", (2280, 66, 88), (-40, yy, 567), M["Galvanised_Frame"], bevel=16, segments=3)
-    for i, xx in enumerate((-980, -520, 20, 520, 980)):
-        L.box(f"Dog_frame_cross_{i}", (64, 820, 68), (xx, 0, 553), M["Galvanised_Frame"], bevel=14, segments=3)
-    AXLE = -165.0
-    L.cyl("Dog_axle", 44, 1390, (AXLE, 0, 270), M["Chassis"], axis="Y", vertices=36, bevel=8, segments=2)
-    L.add_drawbar("Dog_drawbar", 1060, 2420, 380, z=520, beam_w=58, beam_h=76)
-    L.add_coupling("Dog_coupling", 2420, z=548, scale=0.93)
-    L.add_jockey("Dog_jockey", 2190, -292, z_top=1020, wheel_radius=80, wheel_width=44, shaft_r=18, clamp_z=545)
-    # the characteristic lockable checker-plate nose chest, with separate lid and latches
-    L.box("Dog_plate_chest", (640, 790, 520), (1515, -125, 1035), M["Diamond_Plate"], bevel=30, segments=4)
-    L.box("Dog_plate_lid", (692, 842, 46), (1515, -125, 1318), M["Diamond_Plate"], bevel=20, segments=4)
-    L.box("Dog_lid_gasket_line", (674, 824, 12), (1515, -125, 1292), M["Gasket_Black"], bevel=5, segments=2)
-    L.box("Dog_chest_latch_base", (70, 30, 94), (1505, -539, 1215), M["Galvanised_Frame"], bevel=12, segments=3)
-    L.box("Dog_chest_latch_lever", (47, 24, 108), (1505, -552, 1192), M["Chrome"], bevel=13, segments=3)
-    L.cyl("Dog_chest_lock", 19, 20, (1505, -566, 1232), M["Gasket_Black"], axis="Y", vertices=24, bevel=4)
-    L.box("Dog_lid_handle", (210, 36, 21), (1690, -125, 1350), M["Gasket_Black"], bevel=9, segments=3)
-    # wheels, pressed steel rims and rounded black mudguards
-    for side in (-1, 1):
-        yw = side * 690.0
-        L.add_wheel(f"Dog_wheel_{side}", AXLE, yw, side, radius=268.0, width=170.0, rim_ratio=0.61)
-        L.add_fender(f"Dog_fender_{side}", AXLE, yw, side, radius=268.0, width=170.0, extra=50.0, height=62.0)
-        L.box(f"Dog_fender_amber_{side}", (54, 18, 38), (AXLE + 126, side * 813.0, 580), M["Amber_Lamp"], bevel=9, segments=3)
-    # practical small details: rear underrun bar, lamps, reflectors, tiedown hooks
-    L.box("Dog_rear_underrun", (74, 1280, 65), (xr - 20, 0, 602), M["Galvanised_Frame"], bevel=19, segments=3)
-    for i, yy in enumerate((-617.0, 617.0)):
-        L.add_tail_light(f"Dog_tail_{i}", xr - 55, yy, 652, w=88, h=136, depth=28)
-    for side in (-1, 1):
-        L.box(f"Dog_side_marker_{side}", (42, 15, 28), (-850, side * (W / 2 + 3), 800), M["Amber_Lamp"], bevel=8, segments=2)
-        L.torus(f"Dog_tiedown_{side}", 35, 7.5, (-610, side * (W / 2 + 20), 758), M["Galvanised_Frame"], axis="X", major_seg=28, minor_seg=8)
-    # tiny welded data plate on the near corner keeps the scale believable
-    L.box("Dog_data_plate", (146, 5, 70), (-1032, -W / 2 - 2, 1850), M["Galvanised_Light"], bevel=3, segments=2)
-    for i in range(4):
-        L.cyl(f"Dog_data_rivet_{i}", 4.0, 5, (-1087 + i * 36, -W / 2 - 6, 1867), M["Chassis"], axis="Y", vertices=12)
+# 01 — прицеп для собак: см. отдельный модуль dog_trailer.py (build_dog_v2).
 
 
- 
 # ============================================================================ 02 — dropside flatbed
 def build_flatbed(M):
     """Single-axle galvanised dropside flatbed with ribbed aluminium boards and spare wheel."""
@@ -443,7 +366,8 @@ def build_moto(M):
 
 
 BUILDERS = {
-    "psn-dog": build_dog,
+    # Исправленная версия ИСТОК 3791Г2 по правкам из чата ПСН (см. dog_trailer.py).
+    "psn-dog": build_dog_v2,
     "psn-flatbed": build_flatbed,
     "psn-foldhouse": build_foldhouse,
     "psn-service": build_special,

@@ -110,8 +110,26 @@ try {
     }
     const externalOk = m.external3d ? cta === m.external3d : cta === `../../3d/#${m.viewerId}`;
     ok(`${m.slug}: title, content, related, 3D link${m.glb ? ' and GLB' : ''}`, r.status() === 200 && title === m.title && cards === 3 && specs === m.specs.length && uses >= 3 && selected === m.slug && glbOk && externalOk, `${title}; ${specs} specs; ${uses} use cases`);
-    ok(`${m.slug}: price is «Цена по запросу», disclaimer present`, (await page.locator('.product-price').textContent()).includes('Цена по запросу') && (await page.locator('.disclaimer').count()) === 1);
+    const priceText = await page.locator('.product-price').textContent();
+    const priceOk = m.priceFrom ? priceText.includes(`от ${String(m.priceFrom).replace(/\B(?=(\d{3})+(?!\d))/g, ' ')} ₽`) : priceText.includes('Цена по запросу');
+    ok(`${m.slug}: ${m.priceFrom ? 'цена из прайса' : 'цена по запросу'}, disclaimer present`, priceOk && (await page.locator('.disclaimer').count()) === 1);
   }
+
+  await go('/katalog/psn-dog/');
+  ok('прицеп для собак: показаны все 5 исполнений из прайса', (await page.locator('.variant').count()) === 5 && (await page.locator('.variant h3').allTextContents()).join('|') === '1 отсек|2 отсека|3 отсека|4 отсека|4 отсека · 2 оси');
+  const variantText = await page.locator('.variants-grid').textContent();
+  ok('прицеп для собак: модели, артикулы и цены всех исполнений совпадают с прайсом',
+    ['ИСТОК 3791Г1', '3791G1 СБ-1', 'от 275 000 ₽', '3791G1 СБ-2', 'от 302 000 ₽', '3791G1 СБ-3', 'от 382 000 ₽', 'ИСТОК 3791Г2', '3791G2 СБ-4', 'от 453 000 ₽', 'ИСТОК 3792Г2', '3792G2 СБ-4', 'от 527 000 ₽'].every((x) => variantText.includes(x)));
+  const variantsCopy = await page.locator('.variants').textContent();
+  ok('прицеп для собак: прайсовые размеры, масса, подвеска и число решёток опубликованы', ['2500 × 1300 × 1025', '2440 × 1240 × 900', '745 кг', 'Одноосная торсионная', 'Двухосная торсионная', '4 шт.'].every((x) => variantsCopy.includes(x)));
+  ok('в линейке выделено показанное в 3D исполнение и указан источник данных', (await page.locator('.variant--featured').getAttribute('data-variant')) === '4s' && (await page.locator('.variant--featured .variant__flag').textContent()).includes('Показано в 3D') && variantsCopy.includes('прайс из чата ПСН'));
+  await page.waitForTimeout(450);
+  await shot('product-dog-desktop.png');
+  await page.evaluate(() => window.scrollTo({ top: document.querySelector('.variants').getBoundingClientRect().top + window.scrollY - 74, behavior: 'instant' }));
+  await page.waitForTimeout(450);
+  await shot('product-dog-variants-desktop.png');
+  await go('/katalog/');
+  ok('в каталоге у семейства собачьих прицепов цена «от 275 000 ₽» и бейдж «5 исполнений»', (await page.locator('.pcard[data-model="psn-dog"]').textContent()).includes('от 275 000 ₽') && (await page.locator('.pcard[data-model="psn-dog"]').textContent()).includes('5 исполнений'));
 
   await go('/katalog/psn-service/');
   await shot('product-service-desktop.png');
@@ -207,6 +225,13 @@ try {
   const mobileWidths = await page.evaluate(() => ({ poster: document.querySelector('.product-poster').getBoundingClientRect().width, input: document.querySelector('#leadName').getBoundingClientRect().width, h1: document.querySelector('h1').getBoundingClientRect().width }));
   ok('mobile product page fits viewport and form fields remain usable', sw[0] <= sw[1] + 1 && mobileWidths.poster > 330 && mobileWidths.poster <= 390 && mobileWidths.input > 230 && mobileWidths.h1 <= 360, JSON.stringify(mobileWidths));
   await shot('product-service-mobile.png');
+  await go('/katalog/psn-dog/');
+  sw = await pageScrollWidth();
+  const mobileVariants = await page.evaluate(() => ({ cards: document.querySelectorAll('.variant').length, width: Math.max(...[...document.querySelectorAll('.variant')].map((el) => el.getBoundingClientRect().width)), viewport: innerWidth }));
+  ok('mobile dog page: все 5 исполнений помещаются без горизонтальной прокрутки', sw[0] <= sw[1] + 1 && mobileVariants.cards === 5 && mobileVariants.width <= mobileVariants.viewport, JSON.stringify(mobileVariants));
+  await page.evaluate(() => window.scrollTo({ top: document.querySelector('.variants').getBoundingClientRect().top + window.scrollY - 74, behavior: 'instant' }));
+  await page.waitForTimeout(450);
+  await shot('product-dog-variants-mobile.png');
   await go('/usloviya/');
   sw = await pageScrollWidth();
   ok('mobile terms page fits viewport', sw[0] <= sw[1] + 1);
