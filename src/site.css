@@ -386,6 +386,27 @@ p { margin: 0; }
 .variants { padding-top: clamp(44px,4.8vw,70px); padding-bottom: clamp(44px,4.8vw,70px); border-top: 1px solid var(--line-soft); }
 .variants-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; align-items: stretch; }
 .variants-grid--two { grid-template-columns: repeat(2, minmax(0, 430px)); }
+
+/* Мини-видео сборки быстро-сборного модуля ПВР */
+.assembly-feature { background: #15191a; color: #f4f1e8; }
+.assembly-feature .eyebrow { color: var(--ink); }
+.assembly-feature__head { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(260px, .65fr); gap: 30px 60px; align-items: end; margin-bottom: 34px; }
+.assembly-feature h2 { margin: 18px 0 0; max-width: 780px; color: #f4f1e8; font-family: "Oswald", sans-serif; font-size: clamp(36px, 4.2vw, 64px); font-weight: 600; line-height: .98; letter-spacing: -.035em; text-transform: uppercase; }
+.assembly-feature h2 span { color: #ffc400; }
+.assembly-feature__head aside { margin: 0; color: #b9beb6; font-size: 15px; line-height: 1.62; }
+.assembly-feature__grid { display: grid; grid-template-columns: minmax(0, 1.55fr) minmax(300px, .8fr); gap: clamp(24px, 3.4vw, 52px); align-items: start; }
+.assembly-video { border: 1px solid rgba(255,255,255,.2); background: #e9ebe6; box-shadow: 0 26px 60px rgba(0,0,0,.32); }
+.assembly-video video { display: block; width: 100%; height: auto; aspect-ratio: 16/9; background: #e9ebe6; }
+.assembly-video__foot { display: flex; justify-content: space-between; align-items: center; gap: 18px; padding: 14px 17px; border-top: 1px solid rgba(255,255,255,.13); color: #b9beb6; font-size: 12px; line-height: 1.45; }
+.assembly-video__foot a { flex: 0 0 auto; color: #ffc400; font-weight: 800; text-decoration: none; border-bottom: 1px solid rgba(255,196,0,.45); }
+.assembly-steps { border-top: 1px solid rgba(255,255,255,.22); }
+.assembly-steps h3 { margin: 18px 0 16px; color: #f4f1e8; font-family: "Oswald", sans-serif; font-weight: 500; letter-spacing: .02em; text-transform: uppercase; font-size: 21px; }
+.assembly-steps ol { list-style: none; counter-reset: asm; margin: 0 0 22px; padding: 0; }
+.assembly-steps li { counter-increment: asm; display: grid; grid-template-columns: 37px 1fr; column-gap: 13px; align-items: baseline; padding: 12px 0; border-top: 1px solid rgba(255,255,255,.105); color: #d5d8d0; font-size: 14px; line-height: 1.48; }
+.assembly-steps li::before { content: "0" counter(asm); grid-row: 1 / span 2; color: #ffc400; font-weight: 800; font-variant-numeric: tabular-nums; font-size: 15px; letter-spacing: .03em; }
+.assembly-steps__meta { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 4px; }
+.assembly-steps__meta span { padding: 7px 10px; border: 1px solid rgba(255,255,255,.23); color: #f5f2e8; font-size: 12px; font-weight: 700; letter-spacing: .02em; }
+@media (max-width: 900px) { .assembly-feature__head, .assembly-feature__grid { grid-template-columns: 1fr; } .assembly-feature__head { gap: 18px; } .assembly-video__foot { flex-wrap: wrap; align-items: flex-start; } }
 .variant { position: relative; display: flex; flex-direction: column; min-width: 0; padding: 22px 19px 20px; border: 1px solid var(--line); background: var(--paper); transition: border-color .18s, box-shadow .18s, transform .18s; }
 .variant:hover { border-color: var(--ink); transform: translateY(-2px); }
 .variant--featured { border: 2px solid var(--ink); box-shadow: 6px 6px 0 var(--accent); }

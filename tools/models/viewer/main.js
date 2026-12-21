@@ -65,7 +65,7 @@ function renderStaticCollections() {
       <span class="model-tab__arrow" aria-hidden="true">↗</span>
     </button>`).join("");
 
-  // Один формат для всех шести карточек: AQUA 08 — первая, её модель и постер теперь локальные.
+// Один формат для всех пяти карточек: AQUA 08 — первая, её модель и постер локальные.
   gallery.innerHTML = VIEWER_MODELS.map((m) => `
     <article class="collection-card reveal" data-card="${m.id}">
       <button class="collection-card__media" type="button" data-model="${m.id}" aria-label="Рассмотреть ${esc(m.title)} в 3D">
@@ -100,23 +100,25 @@ function revealCards() {
 
 function updateDetails(m) {
   const isAqua = m.id === "aqua08";
-  document.title = isAqua ? `${m.title} — интерактивная 3D-модель ПСН` : `${m.title} — 3D-модель ПСН по фотографиям`;
+  document.title = isAqua ? `${m.title} — интерактивная 3D-модель ПСН` : m.id === "psn-foldhouse" ? `${m.title} — 3D-модель ПСН по видео и схеме сборки` : `${m.title} — 3D-модель ПСН по фотографиям`;
   const meta = $('meta[name="description"]');
-  if (meta) meta.setAttribute("content", `${m.title}: интерактивная 3D-модель прицепа ПСН. ${m.subtitle}. ${isAqua ? "Вращение, открывающиеся двери и выдвижные лестницы." : "Визуальная реконструкция по фотографиям из чата ПСН."}`);
+  if (meta) meta.setAttribute("content", `${m.title}: интерактивная 3D-модель ПСН. ${m.subtitle}. ${isAqua ? "Вращение, открывающиеся двери и выдвижные лестницы." : "Визуальная реконструкция по фотографиям и материалам из чата ПСН."}`);
   stageNumber.textContent = `${m.no} / ${String(VIEWER_MODELS.length).padStart(2, "0")}`;
   stageKind.textContent = m.title;
   if (stageBadge) stageBadge.innerHTML = `<span></span>${isAqua ? "3D-проект AQUA 08" : "3D по фотографиям"}`;
   canvas.setAttribute("aria-label", `Интерактивная 3D-модель: ${m.title}. Потяните мышью или пальцем, чтобы вращать.`);
-  const sectionHeading = isAqua ? "Характеристики проекта" : ["psn-dog", "psn-flatbed", "psn-moto"].includes(m.id) ? "Характеристики модели" : "Что читается по фото";
+  const sectionHeading = isAqua ? "Характеристики проекта" : ["psn-dog", "psn-flatbed", "psn-moto", "psn-foldhouse"].includes(m.id) ? "Характеристики модели" : "Что читается по фото";
   const disclaimer = isAqua
     ? "Художественный презентационный концепт. Размеры и состав — из эскизного предложения; не рабочая документация. Двери и лестницы интерактивны."
     : m.id === "psn-dog"
       ? "Габариты, масса и оснащение 3791Г2 — по прайсу; визуальные детали — по фото и комментариям. Не рабочая документация."
       : m.id === "psn-flatbed"
-        ? "В 3D — основной вариант 3791В2 без крышки по прайсу: алюминиевые борта, защёлки, без запасного колеса. Не рабочая документация."
+        ? "В 3D — 3791В3 с поднятым колпаком по фото из прайса: борта 400 мм, четыре угловые защёлки, без запасного колеса. Не рабочая документация."
         : m.id === "psn-moto"
           ? "В 3D — базовый 3791М2 по цене от 444 000 ₽: одноосный, 2500×1620×1725 мм снаружи. Аппарель опущена; запасного колеса в модели нет. Габариты, масса и оснащение — по прайсу; не рабочий чертёж."
-        : "Визуальная реконструкция по фотографиям. Не рабочая документация и не официальная спецификация.";
+          : m.id === "psn-foldhouse"
+            ? "В 3D — собранный изотермический модуль ПВР 3×2×2 м по видео и схеме: шесть сэндвич-панелей, дверь с окном, замки по швам. Это визуальная реконструкция, а не рабочая документация."
+          : "Визуальная реконструкция по фотографиям. Не рабочая документация и не официальная спецификация.";
   details.innerHTML = `
     <div class="details__sticky">
       <div class="details__eyebrow"><span class="details__num">${m.no}</span><span>${esc(m.kicker)}</span></div>

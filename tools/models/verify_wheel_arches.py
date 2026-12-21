@@ -1,4 +1,4 @@
-"""Проверка единых арок и посадки модулей на всех пяти PSN-прицепах.
+"""Проверка арок и посадки на трёх прицепах ПСН: dog, covered flatbed и moto.
 
 Читает исходные Blender-экспорты tools/models/raw/psn-*.glb без сторонних библиотек.
 Запуск из корня репозитория: python tools/models/verify_wheel_arches.py
@@ -15,8 +15,6 @@ RAW = Path(__file__).resolve().parent / "raw"
 TRAILERS = [
     ("psn-dog", "Dog_body", "Dog_mudguard_1", "Dog_wheel_-1_tyre", 592.0, 244.0, 20),
     ("psn-flatbed", "Flat_side_board_1", "Flat_mudguard_1", "Flat_wheel_-1_tyre", 626.0, 160.0, 0),
-    ("psn-foldhouse", "Fold_house_box", "Fold_mudguard_1", "Fold_wheel_-1_tyre", 626.0, 244.0, 20),
-    ("psn-service", "Service_main_shell", "Service_mudguard_1", "Service_wheel_-1_tyre", 596.0, 244.0, 20),
     ("psn-moto", "Moto_body_shell", "Moto_mudguard_1", "Moto_wheel_-1_tyre", 664.0, 244.0, 0),
 ]
 
@@ -34,7 +32,7 @@ def main():
     for slug, body_name, arch_name, tyre_name, expected_bottom, expected_width, expected_frame in TRAILERS:
         doc = load_glb(RAW / f"{slug}.glb")
         names = [n.get("name", "") for n in doc["nodes"]]
-        # У всех пяти общий суффикс _mudguard_; оболочки названы по-разному.
+        # У всех трёх общий суффикс _mudguard_; оболочки названы по-разному.
         arches = [n for n in doc["nodes"] if "_mudguard_" in n.get("name", "")]
         assert len(arches) == 2, (slug, [n["name"] for n in arches])
         mats, topo = [], []
@@ -62,7 +60,7 @@ def main():
         else:
             check(f"{slug}: обрамление модуля как у собачьего фургона — 4 П-образных угла, 8 колпачков и 8 кантов", len(frame_names) == 20 and sum("_u_profile_vertical_" in n for n in frame_names) == 4 and sum("_top_cap_" in n or "_bottom_cap_" in n for n in frame_names) == 8 and sum("roof_perimeter_" in n or "sill_perimeter_" in n for n in frame_names) == 8, f"{len(frame_names)} деталей")
 
-    check("все десять арок — одна схема оболочки (1008 вершин / 1372 треугольника после правки рёбер)", len(topologies) == 1, str(next(iter(topologies))))
+    check("все шесть арок — одна схема оболочки (1008 вершин / 1372 треугольника после правки рёбер)", len(topologies) == 1, str(next(iter(topologies))))
     moto = load_glb(RAW / "psn-moto.glb")
     ramp_lip, ramp_plate = bounds(moto, "Moto_ramp_end_lip"), bounds(moto, "Moto_ramp_plate")
     moto_names = [n.get("name", "") for n in moto["nodes"]]

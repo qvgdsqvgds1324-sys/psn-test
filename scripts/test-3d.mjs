@@ -55,7 +55,7 @@ try {
   await page.goto(`${base}/3d/`, { waitUntil: 'networkidle' });
   await waitModel('aqua08');
   let s = await state();
-  ok('unified collection exposes six interactive models', s.stats && (await page.evaluate(() => window.__PSN_VIEWER__.models.map((m) => m.id))).join('|') === 'aqua08|psn-dog|psn-flatbed|psn-foldhouse|psn-service|psn-moto');
+  ok('unified collection exposes five interactive models', s.stats && (await page.evaluate(() => window.__PSN_VIEWER__.models.map((m) => m.id))).join('|') === 'aqua08|psn-dog|psn-flatbed|psn-foldhouse|psn-moto');
   ok('first interactive model is AQUA 08, local and no longer an external link', s.id === 'aqua08' && s.title.includes('AQUA 08') && s.hash === '#aqua08');
   ok('WebGL renders geometry, not a poster', s.stats.triangles > 20000 && s.stats.meshes > 5, `${s.stats.triangles} triangles in ${s.stats.meshes} material groups`);
   ok('AQUA 08 has all eight interactive doors, ladders retracted and its own control in the common viewer', s.stats.triangles === 341080 && s.stats.meshes === 138 && s.aqua?.ready && s.aqua.doors === 8 && s.aqua.open === 0 && s.aqua.target === 0 && s.aqua.stepsVisible === 0 && !(await page.locator('#aqua-doors').isHidden()), `${s.stats.triangles} треугольников; ${s.aqua?.doors} дверей`);
@@ -128,14 +128,14 @@ try {
 
   console.log('MODEL SWITCHING');
   const models = await page.evaluate(() => window.__PSN_VIEWER__.models);
-  const expected = ['psn-dog', 'psn-flatbed', 'psn-foldhouse', 'psn-service', 'psn-moto', 'aqua08'];
+  const expected = ['psn-dog', 'psn-flatbed', 'psn-foldhouse', 'psn-moto', 'aqua08'];
   for (const id of expected) {
     await page.keyboard.press('ArrowRight');
     await waitModel(id);
     s = await state();
     const model = models.find((m) => m.id === id);
     const title = await page.locator('.details__title').textContent();
-    ok(`→ ${id}: loads, updates copy and renderer`, s.id === id && title === model.title && s.stats.triangles > 20000 && s.hash === '#' + id, `${s.stats.triangles} tris, ${Math.round(Number(s.stats.triangles))} faces`);
+    ok(`→ ${id}: loads, updates copy and renderer`, s.id === id && title === model.title && s.stats.triangles > 10000 && s.hash === '#' + id, `${s.stats.triangles} tris, ${Math.round(Number(s.stats.triangles))} faces`);
     if (id === 'psn-dog') {
       ok('dog trailer is still corrected 3791Г2 with its revised arch-and-module geometry', s.stats.triangles >= 60000 && s.stats.meshes >= 20, `${s.stats.triangles} triangles; ${s.stats.meshes} material groups`);
       const dogSpecs = await page.evaluate(() => ({
@@ -151,7 +151,17 @@ try {
         specText: [...document.querySelectorAll('.details .spec-row')].map((el) => el.textContent).join(' | '),
         note: document.querySelector('.details__disclaimer')?.textContent || '',
       }));
-      ok('flatbed is rebuilt as price-list 3791В2: aluminum 400 mm sides, latches, no spare wheel', s.stats.triangles === 37788 && s.stats.meshes === 16 && ['3791В2', 'без запасного колеса', 'защёлками бортов', '400 мм', 'ламинированная фанера 12 мм'].every((x) => flatSpecs.intro.includes(x)) && flatSpecs.specText.includes('2300×1320×400') && flatSpecs.specText.includes('745 кг') && flatSpecs.note.includes('без запасного колеса'));
+      ok('flatbed is rebuilt as covered 3791В3: raised hardtop, 400 mm sides, four corner latches, no spare wheel', s.stats.triangles === 38196 && s.stats.meshes === 19 && ['3791В3', 'подъёмным колпаком', 'два газовых подъёмника', 'Четыре угловые защёлки держат борта', 'Запасного колеса нет', 'ламинированная фанера 12 мм'].every((x) => flatSpecs.intro.includes(x)) && flatSpecs.specText.includes('2600×1600×400') && flatSpecs.specText.includes('745 кг') && flatSpecs.specText.includes('4 угловые защёлки') && flatSpecs.note.includes('четыре угловые защёлки'));
+    }
+    if (id === 'psn-foldhouse') {
+      const moduleSpecs = await page.evaluate(() => ({
+        title: document.querySelector('.details__title')?.textContent || '',
+        subtitle: document.querySelector('.details__subtitle')?.textContent || '',
+        intro: document.querySelector('.details__intro')?.textContent || '',
+        specText: [...document.querySelectorAll('.details .spec-row')].map((el) => el.textContent).join(' | '),
+        note: document.querySelector('.details__disclaimer')?.textContent || '',
+      }));
+      ok('foldhouse slot is rebuilt as assembled insulated PVR module according to video and scheme', s.stats.triangles === 11932 && s.stats.meshes === 16 && moduleSpecs.title === 'Быстро-сборный модуль' && ['3,0×2,0×2,0 м', 'одна карточка вместо прежних', 'Шесть цельных сэндвич-панелей', 'собирают четыре человека', 'без инструмента'].every((x) => moduleSpecs.intro.includes(x)) && moduleSpecs.subtitle.includes('3000×2000×2000') && moduleSpecs.specText.includes('2940×1940×1890') && moduleSpecs.specText.includes('3–5 минут') && moduleSpecs.note.includes('по видео и схеме') && !moduleSpecs.intro.includes('патрубок'));
     }
     if (id === 'psn-moto') {
       const motoSpecs = await page.evaluate(() => ({
@@ -166,7 +176,7 @@ try {
       ok('returning to AQUA resets the doors, hides other-model controls and shows its own button again', s.aqua.ready && s.aqua.open === 0 && s.aqua.stepsVisible === 0 && s.stats.triangles === 341080 && !(await page.locator('#aqua-doors').isHidden()) && !(await page.locator('#aqua-doors').getAttribute('aria-pressed') === 'true'));
     }
   }
-  ok('every GLB, including local AQUA 08, was requested successfully', ['aqua08.glb', 'psn-dog.glb', 'psn-flatbed.glb', 'psn-foldhouse.glb', 'psn-service.glb', 'psn-moto.glb'].every((name) => glbResponses.get(name) === 200));
+  ok('every GLB, including local AQUA 08, was requested successfully', ['aqua08.glb', 'psn-dog.glb', 'psn-flatbed.glb', 'psn-foldhouse.glb', 'psn-moto.glb'].every((name) => glbResponses.get(name) === 200));
   ok('the loop returns to the first model — AQUA 08', (await page.locator('.details__title').textContent()).includes('AQUA 08'));
 
   // Tabs switch without needing keyboard.
@@ -192,22 +202,22 @@ try {
     poster: el.querySelector('img')?.complete && el.querySelector('img')?.naturalWidth > 0,
   }));
   ok('AQUA 08 is the first card in the same local format as the others', firstCard.id === 'aqua08' && firstCard.title === 'AQUA 08' && firstCard.status === 'Флагман коллекции' && firstCard.opensModel && firstCard.localPoster.includes('/assets/models/posters/aqua08.webp') && firstCard.externalLinks === 0 && firstCard.poster, JSON.stringify(firstCard));
-  ok('collection has six uniform cards in one local viewer', (await page.locator('#collection-grid .collection-card').count()) === 6 && (await page.locator('#collection-grid .collection-card--aqua').count()) === 0 && (await page.locator('#collection-grid .collection-card a[href^="http"]').count()) === 0 && (await page.locator('.model-tab').count()) === 6);
+  ok('collection has five uniform cards in one local viewer', (await page.locator('#collection-grid .collection-card').count()) === 5 && (await page.locator('#collection-grid .collection-card--aqua').count()) === 0 && (await page.locator('#collection-grid .collection-card a[href^="http"]').count()) === 0 && (await page.locator('.model-tab').count()) === 5);
   await page.locator('#collection').scrollIntoViewIfNeeded();
   await page.waitForTimeout(900);
   const postersOk = await page.locator('#collection-grid img').evaluateAll((imgs) => imgs.every((im) => im.complete && im.naturalWidth > 0));
-  ok('all six preview posters load', postersOk);
+  ok('all five preview posters load', postersOk);
   await shot('desktop-collection.png');
-  await page.locator('#collection-grid [data-model="psn-service"]').first().click();
-  await waitModel('psn-service');
-  ok('collection preview opens the model in the viewer', (await state()).id === 'psn-service');
+  await page.locator('#collection-grid [data-model="psn-foldhouse"]').first().click();
+  await waitModel('psn-foldhouse');
+  ok('collection preview opens the rebuilt module in the viewer', (await state()).id === 'psn-foldhouse');
   await page.waitForTimeout(950);
   ok('opening from collection scrolls back to showroom', await page.locator('#showroom').evaluate((el) => Math.abs(el.getBoundingClientRect().top) < 150));
 
   await page.goto(`${base}/`, { waitUntil: 'networkidle' });
   const rootCheck = await page.evaluate(() => ({
     links: [...document.querySelectorAll('a')].filter((a) => a.href === location.origin + new URL('./3d/', location.href).pathname).length,
-    promo: Boolean(document.querySelector('.band3d')) && document.querySelectorAll('#models .pcard').length === 6,
+    promo: Boolean(document.querySelector('.band3d')) && document.querySelectorAll('#models .pcard').length === 5,
     overflow: document.documentElement.scrollWidth > innerWidth + 1,
   }));
   ok('PSN homepage now promotes the 3D collection', rootCheck.promo && rootCheck.links >= 3, `${rootCheck.links} showroom links`);
@@ -224,8 +234,8 @@ try {
   page = await mobileContext.newPage();
   page.on('pageerror', (error) => errors.push('MOBILE PAGEERROR ' + error.message));
   page.on('console', (msg) => { if (msg.type() === 'error') errors.push('MOBILE ' + msg.text()); });
-  await page.goto(`${base}/3d/#psn-service`, { waitUntil: 'networkidle' });
-  await waitModel('psn-service');
+  await page.goto(`${base}/3d/#psn-foldhouse`, { waitUntil: 'networkidle' });
+  await waitModel('psn-foldhouse');
   s = await state();
   const mobileLayout = await page.evaluate(() => ({
     overflow: document.documentElement.scrollWidth > innerWidth + 1,
@@ -233,7 +243,7 @@ try {
     tabsScrollable: document.querySelector('#model-tabs').scrollWidth > document.querySelector('#model-tabs').clientWidth,
     controlsVisible: [...document.querySelectorAll('.stage__tools .tool:not([hidden])')].every((el) => el.getBoundingClientRect().width > 0),
   }));
-  ok('deep link opens the requested model on mobile', s.id === 'psn-service' && s.loaded);
+  ok('deep link opens the rebuilt module on mobile', s.id === 'psn-foldhouse' && s.loaded);
   ok('mobile page has no horizontal overflow', !mobileLayout.overflow);
   ok('mobile stage and controls fit the viewport', mobileLayout.canvas.width <= 390 && mobileLayout.canvas.height > 400 && mobileLayout.controlsVisible, `${Math.round(mobileLayout.canvas.width)}×${Math.round(mobileLayout.canvas.height)}`);
   ok('mobile model tabs use their own horizontal scroller', mobileLayout.tabsScrollable);

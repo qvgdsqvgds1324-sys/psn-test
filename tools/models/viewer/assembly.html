@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Сборка изотермического модуля ПВР — мини-видео ПСН</title>
+  <style>
+    * { box-sizing: border-box; }
+    html, body { margin: 0; width: 100%; height: 100%; overflow: hidden; background: #e9ebe6; font-family: "Segoe UI", Arial, sans-serif; color: #151719; }
+    body { position: relative; min-width: 1080px; min-height: 680px; }
+    #backdrop { position: absolute; inset: 0; background: radial-gradient(ellipse at 56% 43%, #fbfaf4 0%, #eeeee8 48%, #dddfd9 100%); }
+    #backdrop::after { content: ""; position: absolute; inset: 0; background-image: linear-gradient(rgba(36,48,47,.035) 1px, transparent 1px), linear-gradient(90deg, rgba(36,48,47,.035) 1px, transparent 1px); background-size: 48px 48px; mask-image: linear-gradient(to bottom, #000 0%, transparent 78%); }
+    #anim-canvas { position: absolute; inset: 0; width: 1280px; height: 720px; display: block; }
+    header { position: absolute; top: 34px; left: 44px; right: 44px; display: flex; justify-content: space-between; align-items: center; z-index: 3; }
+    .brand { display: flex; align-items: center; gap: 17px; }
+    .brand__mark { display: grid; place-items: center; width: 68px; height: 68px; background: #ffc400; color: #111; font-weight: 900; font-size: 27px; letter-spacing: -.04em; }
+    .brand__text { font-size: 15px; line-height: 1.27; font-weight: 800; letter-spacing: .045em; }
+    .brand__text small { display: block; color: #626762; font-size: 12px; font-weight: 700; letter-spacing: .12em; margin-bottom: 4px; }
+    .chip { display: inline-flex; align-items: center; gap: 10px; border: 1px solid rgba(21,23,25,.24); border-radius: 999px; padding: 11px 19px; background: rgba(250,250,246,.78); font-size: 13px; font-weight: 800; letter-spacing: .065em; backdrop-filter: blur(8px); }
+    .chip::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: #ffc400; box-shadow: 0 0 0 3px rgba(255,196,0,.23); }
+    #step-card { position: absolute; z-index: 4; left: 44px; bottom: 46px; width: 580px; min-height: 158px; display: flex; gap: 21px; align-items: flex-start; background: rgba(251,250,244,.93); border: 1px solid rgba(21,23,25,.11); box-shadow: 0 18px 50px rgba(33,43,38,.13); padding: 23px 27px 22px 24px; border-radius: 2px; backdrop-filter: blur(10px); }
+    #step-card::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 6px; background: #ffc400; }
+    #step-no { font-size: 59px; line-height: 1; font-weight: 900; letter-spacing: -.055em; color: #151719; min-width: 84px; }
+    .step-copy { padding-top: 1px; }
+    #phase-count { display: block; font-size: 11px; letter-spacing: .155em; color: #5c625d; font-weight: 800; margin-bottom: 9px; }
+    #step-title { margin: 0 0 7px; font-size: 28px; line-height: 1.05; font-weight: 850; letter-spacing: -.025em; }
+    #step-detail { margin: 0; color: #4d534f; font-size: 16px; line-height: 1.42; max-width: 470px; }
+    #progress { position: absolute; z-index: 4; right: 46px; bottom: 58px; display: flex; align-items: center; gap: 9px; }
+    .progress-seg { height: 5px; width: 34px; border-radius: 10px; background: rgba(21,23,25,.17); transition: background .15s, width .15s; }
+    .progress-seg.is-done { background: #757d76; }
+    .progress-seg.is-current { background: #151719; width: 52px; }
+    #ready-badge { position: absolute; z-index: 4; right: 55px; top: 151px; transform: translateY(-8px); opacity: 0; transition: opacity .3s, transform .3s; display: flex; align-items: center; gap: 10px; padding: 12px 18px 12px 14px; background: #ffc400; color: #111; border-radius: 1px; font-size: 13px; font-weight: 900; letter-spacing: .09em; box-shadow: 0 8px 24px rgba(100,75,0,.13); }
+    #ready-badge.is-visible { opacity: 1; transform: none; }
+    #ready-badge svg { width: 18px; height: 18px; }
+    .footer-note { position: absolute; z-index: 3; right: 49px; bottom: 34px; font-size: 11px; color: #666c67; letter-spacing: .095em; font-weight: 700; }
+    @media (max-width: 1100px), (max-height: 700px) { body { transform: scale(calc(100vw / 1280)); transform-origin: top left; min-width: 1280px; min-height: 720px; width: 1280px; height: 720px; } #anim-canvas { inset: 0; } }
+  </style>
+</head>
+<body>
+  <div id="backdrop"></div>
+  <canvas id="anim-canvas" width="1280" height="720" aria-label="Анимация сборки изотермического модуля ПВР"></canvas>
+  <header>
+    <div class="brand"><span class="brand__mark">ПСН</span><span class="brand__text"><small>ИЗОТЕРМИЧЕСКИЙ МОДУЛЬ ПВР</small>СБОРКА ПО СХЕМЕ</span></div>
+    <div class="chip">3×2×2 М · БЕЗ ИНСТРУМЕНТА</div>
+  </header>
+  <div id="ready-badge"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m4 12 5 5L20 6" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></svg> МОДУЛЬ СОБРАН</div>
+  <section id="step-card" aria-live="polite">
+    <div id="step-no">01</div>
+    <div class="step-copy"><span id="phase-count">ШАГ 01 ИЗ 06</span><h2 id="step-title">Пол — на ровную площадку</h2><p id="step-detail">Разложите панели и установите пол на выровненное основание.</p></div>
+  </section>
+  <div id="progress" aria-hidden="true"><i class="progress-seg is-current"></i><i class="progress-seg"></i><i class="progress-seg"></i><i class="progress-seg"></i><i class="progress-seg"></i><i class="progress-seg"></i></div>
+  <div class="footer-note">ПВР · СБОРКА 3–5 МИН · 4 ЧЕЛОВЕКА</div>
+  <script type="module" src="../../../assets/build/module-assembly.js"></script>
+</body>
+</html>

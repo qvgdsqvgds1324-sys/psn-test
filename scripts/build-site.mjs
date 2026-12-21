@@ -1,4 +1,4 @@
-// Сборка публичного сайта ПСН: главная, каталог, шесть карточек, условия и правовые страницы.
+// Сборка публичного сайта ПСН: главная, каталог, пять карточек, условия и правовые страницы.
 // Контент — src/site-data.mjs и src/legal/*.html. Запуск: node scripts/build-site.mjs
 import { createHash } from 'node:crypto';
 import { existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
@@ -28,7 +28,7 @@ const write = (rel, html) => {
 const allSlugs = new Set(MODELS.map((m) => m.slug));
 const bySlug = Object.fromEntries(MODELS.map((m) => [m.slug, m]));
 
-function head({ title, description, path = '', prefix = './', image = 'psn-service.webp', noindex = false }) {
+function head({ title, description, path = '', prefix = './', image = 'psn-foldhouse.webp', noindex = false }) {
   return `<!doctype html>
 <html lang="ru">
 <head>
@@ -95,7 +95,7 @@ function footer(prefix = './') {
   <div class="wrap foot-top">
     <div class="foot-brand">
       <a class="brand" href="${prefix}" aria-label="ПСН — на главную"><span class="brand__mark" aria-hidden="true">ПСН</span><span class="brand__name">Прицепы<br>специального назначения</span></a>
-      <p>Шесть моделей для перевозки, сервиса и мобильных задач — в одной интерактивной 3D-витрине. AQUA 08 открывает коллекцию, пять прицепов собраны по фотографиям из чата ПСН.</p>
+      <p>Пять моделей для перевозки, сервиса и мобильных задач — в одной интерактивной 3D-витрине. AQUA 08 открывает коллекцию; прицепы и быстро-сборный модуль собраны по материалам из чата ПСН.</p>
     </div>
     <div class="foot-col"><h3>Каталог</h3><div class="foot-col__list">${MODELS.map((m) => `<a href="${prefix}katalog/${m.slug}/">${esc(m.title)}</a>`).join('')}</div></div>
     <div class="foot-col"><h3>Покупателю</h3><div class="foot-col__list"><a href="${prefix}3d/">3D-витрина</a><a href="${prefix}#how">Как купить</a><a href="${prefix}usloviya/">Оплата и доставка</a><a href="${prefix}#faq">Вопросы и ответы</a><a href="${prefix}politika/">Политика ПДн</a><a href="${prefix}soglasie/">Согласие на обработку ПДн</a></div></div>
@@ -171,11 +171,11 @@ function leadBand(prefix = './', selected = '') {
 /* ================================================================ главная */
 const home = page({
   title: 'ПСН — прицепы специального назначения: продажа, подбор и 3D-модели',
-  description: 'Прицепы специального назначения ПСН: туалетный модуль AQUA 08, прицеп для собак, бортовой прицеп, раскладной дом, дом для спецслужб и прицеп для мотоциклов. Шесть интерактивных 3D-моделей, подбор исполнения, смета и доставка по России.',
+  description: 'ПСН: туалетный модуль AQUA 08, прицеп для собак, бортовой прицеп с подъёмным колпаком, быстро-сборный модуль для ПВР и спецслужб, прицеп для мотоциклов. Пять интерактивных 3D-моделей, подбор исполнения, смета и доставка по России.',
   path: '',
   prefix: './',
   active: 'home',
-  image: 'psn-service.webp',
+  image: 'psn-foldhouse.webp',
   leadHref: '#lead',
   body: `
 <section class="hero" aria-labelledby="hero-title">
@@ -183,25 +183,25 @@ const home = page({
     <div class="hero__copy">
       <span class="eyebrow">ПСН · продажа и подбор прицепов</span>
       <h1 id="hero-title">Прицеп, который<br>не подведёт</h1>
-      <p class="lead">Шесть моделей для работы и специальных задач: от перевозки собак и мототехники до мобильного жилья, пунктов обогрева и флагманского санитарного модуля AQUA 08. Рассмотрите каждую в 3D и соберите исполнение под свою задачу.</p>
+      <p class="lead">Пять моделей для работы и специальных задач: от перевозки собак и мототехники до быстро-сборного изотермического модуля для ПВР и спецслужб и флагманского санитарного модуля AQUA 08. Рассмотрите каждую в 3D и соберите исполнение под свою задачу.</p>
       <div class="hero__cta"><a class="btn btn--primary btn--lg" href="#models">Подобрать прицеп →</a><a class="btn btn--ghost btn--lg" href="3d/">Смотреть в 3D ↗</a></div>
-      <div class="hero__hints"><span>5 новых 3D-моделей по фото</span><span>Вращение 360°</span><span>Скачивание GLB</span></div>
+      <div class="hero__hints"><span>4 обновлённые 3D-модели</span><span>Вращение 360°</span><span>Скачивание GLB</span></div>
     </div>
     <div class="hero__visual">
-      <a class="hero__pic" href="katalog/psn-service/" aria-label="Дом для спец служб — открыть карточку модели">
-        <img src="assets/models/posters/psn-service.webp" alt="Дом для спец служб ПСН — белый мобильный пункт обогрева с оранжево-синей ливреей, 3D-модель" width="960" height="720" fetchpriority="high">
-        <span class="hero__label"><span aria-hidden="true">◆</span> В фокусе · дом для спец служб</span>
+      <a class="hero__pic" href="katalog/psn-foldhouse/" aria-label="Быстро-сборный модуль для ПВР и спецслужб — открыть карточку модели">
+        <img src="assets/models/posters/psn-foldhouse.webp" alt="Быстро-сборный изотермический модуль ПСН 3×2×2 метра с деревянной отделкой, дверью и замками — 3D-модель" width="960" height="720" fetchpriority="high">
+        <span class="hero__label"><span aria-hidden="true">◆</span> В фокусе · быстро-сборный модуль</span>
       </a>
-      <div class="hero__caption"><span>Интерактивный 3D-постер. В коллекции — ещё пять прицепов.</span><a href="3d/">Открыть витрину ↗</a></div>
+      <div class="hero__caption"><span>Интерактивный 3D-постер. В коллекции — ещё четыре модели.</span><a href="3d/">Открыть витрину ↗</a></div>
     </div>
   </div>
-  <div class="wrap"><div class="hero__facts facts" aria-label="Коллекция в цифрах"><div class="fact"><b>06</b><span>моделей в каталоге</span></div><div class="fact"><b>3D</b><span>объёмный просмотр онлайн</span></div><div class="fact"><b>05</b><span>новых моделей по фотографиям</span></div><div class="fact"><b>ПО РФ</b><span>доставка и отправка транспортом</span></div></div></div>
+  <div class="wrap"><div class="hero__facts facts" aria-label="Коллекция в цифрах"><div class="fact"><b>05</b><span>моделей в каталоге</span></div><div class="fact"><b>3D</b><span>объёмный просмотр онлайн</span></div><div class="fact"><b>04</b><span>обновлённые 3D-модели</span></div><div class="fact"><b>ПО РФ</b><span>доставка и отправка транспортом</span></div></div></div>
 </section>
 
 <section class="section" id="models" aria-labelledby="models-title">
   <div class="wrap">
     <div class="section-head">
-      <div><span class="eyebrow">Каталог · 6 моделей</span><h2 id="models-title">Модели, которые<br>решают задачу</h2></div>
+      <div><span class="eyebrow">Каталог · 5 моделей</span><h2 id="models-title">Модели, которые<br>решают задачу</h2></div>
       <a class="btn btn--ghost" href="katalog/">Весь каталог <span aria-hidden="true">→</span></a>
     </div>
     <div class="cards">${MODELS.map((m) => modelCard(m, '')).join('\n')}</div>
@@ -213,13 +213,13 @@ const home = page({
     <div class="band3d__copy">
       <span class="eyebrow">3D-витрина · онлайн без регистрации</span>
       <h2 id="band3d-title">Не просто фото.<br><span>Объём.</span></h2>
-      <p>Все шесть моделей теперь в одной витрине ПСН. Вращайте прицепы мышью или пальцем, приближайте фурнитуру и скачивайте GLB. AQUA 08 открывается с интерактивными дверями и выдвижными лестницами, пять прицепов по фотографиям — рядом и в том же светлом формате.</p>
-      <ul class="band3d__list"><li>6 моделей в одной витрине</li><li>Вращение и масштаб</li><li>Скачивание GLB</li><li>AQUA 08 с дверями и лестницами</li></ul>
+      <p>Все пять моделей теперь в одной витрине ПСН. Вращайте прицепы и модуль мышью или пальцем, приближайте фурнитуру и скачивайте GLB. AQUA 08 открывается с интерактивными дверями и выдвижными лестницами, остальные модели — рядом и в том же светлом формате.</p>
+      <ul class="band3d__list"><li>5 моделей в одной витрине</li><li>Вращение и масштаб</li><li>Скачивание GLB</li><li>AQUA 08 с дверями и лестницами</li></ul>
       <div class="band3d__cta"><a class="btn btn--primary btn--lg" href="3d/">Открыть 3D-витрину <span aria-hidden="true">→</span></a><a class="btn btn--light btn--lg" href="3d/#aqua08">AQUA 08 с дверями <span aria-hidden="true">→</span></a></div>
     </div>
     <div class="band3d__visual">
       <a class="band3d__frame" href="3d/#psn-moto" aria-label="Открыть 3D-модель прицепа для мотоциклов"><img src="assets/models/posters/psn-moto.webp" alt="Прицеп для мотоциклов ПСН с опущенной аппарелью — кадр из интерактивной 3D-витрины" width="960" height="720" loading="lazy"></a>
-      <div class="band3d__flag"><b>5 МОДЕЛЕЙ</b><span>По фотографиям из чата ПСН</span></div>
+      <div class="band3d__flag"><b>5 МОДЕЛЕЙ</b><span>В общей витрине ПСН</span></div>
     </div>
   </div>
 </section>
@@ -251,8 +251,8 @@ write('index.html', home);
 
 /* ================================================================ каталог */
 const catalog = page({
-  title: 'Каталог прицепов ПСН — шесть моделей с интерактивным 3D',
-  description: 'Каталог ПСН: AQUA 08, прицеп для собак, бортовой прицеп, раскладной дом, дом для спецслужб и прицеп для мотоциклов. Сравнивайте назначение и оснащение, смотрите 3D и запрашивайте смету.',
+  title: 'Каталог ПСН — пять моделей с интерактивным 3D',
+  description: 'Каталог ПСН: AQUA 08, прицеп для собак, бортовой прицеп, быстро-сборный изотермический модуль для ПВР и спецслужб, прицеп для мотоциклов. Сравнивайте назначение и оснащение, смотрите 3D и запрашивайте смету.',
   path: 'katalog/',
   prefix: '../',
   active: 'catalog',
@@ -261,7 +261,7 @@ const catalog = page({
 <section class="page-hero">
   <div class="wrap">
     <nav class="crumbs" aria-label="Хлебные крошки"><a href="../">Главная</a><i></i><span>Каталог</span></nav>
-    <div class="page-hero__row"><div><span class="eyebrow">Каталог ПСН · 06 моделей</span><h1>Техника под задачу</h1><p class="lead">От компактного фургона для питомцев до санитарного модуля на восемь кабин. Выберите направление, сравните оснащение и откройте любую модель в объёме — у каждой есть 3D-витрина.</p></div><div class="page-hero__stats" aria-label="Каталог в цифрах"><div><b>06</b><span>моделей</span></div><div><b>05</b><span>по фотографиям</span></div><div><b>3D</b><span>у каждой</span></div></div></div>
+    <div class="page-hero__row"><div><span class="eyebrow">Каталог ПСН · 05 моделей</span><h1>Техника под задачу</h1><p class="lead">От компактного фургона для питомцев до санитарного модуля на восемь кабин. Выберите направление, сравните оснащение и откройте любую модель в объёме — у каждой есть 3D-витрина.</p></div><div class="page-hero__stats" aria-label="Каталог в цифрах"><div><b>05</b><span>моделей</span></div><div><b>05</b><span>по фотографиям</span></div><div><b>3D</b><span>у каждой</span></div></div></div>
   </div>
 </section>
 <section class="section">
@@ -280,12 +280,11 @@ write('katalog/index.html', catalog);
 
 /* ================================================================ карточки моделей */
 const RELATED = {
-  aqua08: ['psn-service', 'psn-foldhouse', 'psn-dog'],
-  'psn-dog': ['psn-moto', 'psn-flatbed', 'psn-service'],
+  aqua08: ['psn-foldhouse', 'psn-dog', 'psn-moto'],
+  'psn-dog': ['psn-moto', 'psn-flatbed', 'psn-foldhouse'],
   'psn-flatbed': ['psn-moto', 'psn-dog', 'psn-foldhouse'],
-  'psn-foldhouse': ['aqua08', 'psn-service', 'psn-dog'],
-  'psn-service': ['aqua08', 'psn-foldhouse', 'psn-moto'],
-  'psn-moto': ['psn-flatbed', 'psn-dog', 'psn-service'],
+  'psn-foldhouse': ['aqua08', 'psn-dog', 'psn-moto'],
+  'psn-moto': ['psn-flatbed', 'psn-dog', 'psn-foldhouse'],
 };
 
 for (const m of MODELS) {
@@ -335,6 +334,36 @@ for (const m of MODELS) {
     <p class="variants-note">${vc.note}</p>
   </div>
 </section>` : '';
+  const assemblyBlock = m.slug === 'psn-foldhouse' ? `
+<section class="section assembly-feature" id="assembly" aria-labelledby="assembly-title">
+  <div class="wrap">
+    <div class="assembly-feature__head">
+      <div><span class="eyebrow">Мини-видео · сборка по схеме</span><h2 id="assembly-title">От панелей<br>до дома <span>за минуты.</span></h2></div>
+      <aside>Анимация показывает реальный порядок сборки изотермического модуля ПВР. Панели встают по очереди и защёлкиваются по швам — без инструмента и дополнительного крепежа.</aside>
+    </div>
+    <div class="assembly-feature__grid">
+      <div class="assembly-video">
+        <video controls muted loop playsinline preload="metadata" poster="../../assets/video/module-assembly-poster.webp" width="1280" height="720" aria-label="Мини-видео: сборка изотермического модуля ПВР 3×2×2 метра по схеме">
+          <source src="../../assets/video/module-assembly.mp4" type="video/mp4">
+          Ваш браузер не поддерживает встроенное видео. <a href="../../assets/video/module-assembly.mp4">Скачать ролик MP4</a>.
+        </video>
+        <div class="assembly-video__foot"><span>13 секунд · 1280×720 · без звука, можно смотреть по кругу</span><a href="../../assets/video/module-assembly.mp4" download>Скачать мини-видео MP4 ↓</a></div>
+      </div>
+      <div class="assembly-steps">
+        <h3>Шесть шагов схемы</h3>
+        <ol>
+          <li>Разложите панели и установите пол на выровненное основание.</li>
+          <li>Поднимите боковую и торцевую стену, скрепите замками-защёлками.</li>
+          <li>Установите вторую боковую стену тем же способом.</li>
+          <li>Поставьте вторую торцевую стену — с дверью, окном и вентиляцией.</li>
+          <li>Установите панель крыши и зафиксируйте контур.</li>
+          <li>По необходимости разложите на полу тёплые маты из пенополистирола.</li>
+        </ol>
+        <div class="assembly-steps__meta"><span>3–5 минут по схеме</span><span>4 человека</span><span>без инструмента</span></div>
+      </div>
+    </div>
+  </div>
+</section>` : '';
   const body = `
 <div class="product-hero">
   <div class="wrap">
@@ -362,6 +391,8 @@ for (const m of MODELS) {
 </div>
 
 ${variantsBlock}
+
+${assemblyBlock}
 
 <section class="section section--alt product-info" id="details" aria-labelledby="details-title">
   <div class="wrap">
@@ -499,6 +530,8 @@ for (const old of ['psn-tech', 'psn-van', 'psn-master', 'psn-ref']) {
   const html = `<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="robots" content="noindex,nofollow"><meta http-equiv="refresh" content="0; url=../"><title>Модель переехала в новый каталог ПСН</title><script>location.replace('../');</script></head><body><p>Каталог ПСН обновился. <a href="../">Открыть актуальные модели →</a></p></body></html>`;
   write(`katalog/${old}/index.html`, html);
 }
+// Прежняя отдельная карточка объединена с быстро-сборным модулем.
+write('katalog/psn-service/index.html', `<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="robots" content="noindex,nofollow"><meta http-equiv="refresh" content="0; url=../psn-foldhouse/"><title>Карточка переехала</title><script>location.replace('../psn-foldhouse/');</script></head><body><p>Дом для спецслужб теперь в <a href="../psn-foldhouse/">общей карточке быстро-сборного модуля →</a></p></body></html>`);
 write('robots.txt', `User-agent: *\nAllow: /\nSitemap: ${CONTACTS.site}sitemap.xml`);
 const urls = [
   ['', '1.0', 'weekly'],
