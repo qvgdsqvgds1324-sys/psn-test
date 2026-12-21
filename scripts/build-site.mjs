@@ -300,30 +300,39 @@ for (const m of MODELS) {
   const related = RELATED[m.slug].map((id) => modelCard(bySlug[id], '../../')).join('\n');
   const priceLabel = m.priceFrom ? `от ${money(m.priceFrom)} ₽` : 'Цена по запросу';
   const priceMeta = m.priceFrom ? 'Цена из прайса за показанное исполнение. Актуальность, наличие и итоговую комплектацию подтверждает менеджер.' : 'Зависит от комплектации и условий поставки. Подготовим смету после уточнения задачи.';
+  const vc = m.variantsCopy ?? {
+    eyebrow: "Линейка для собак · цены из прайса",
+    title: "Пять исполнений<br>для собак",
+    aside: "Один семейный фургон — разные вместимость и шасси. В 3D показано исполнение <strong>4 отсека, одна ось</strong>; в прайсе указаны ещё четыре исполнения.",
+    note: "Во всех пяти исполнениях: полная масса 745 кг, торсионная подвеска «Танко» или аналог, без тормоза-наката, сцепное устройство KNOTT или аналог под шар Ø 50 мм, сэндвич-панели 30 мм с утеплителем ППС, утеплённый пол с фанерой 9 мм снаружи, оцинкованная фурнитура. Источник — прайс из чата ПСН (позиции 19–23). Цены указаны «от» за базовое исполнение и не являются публичной офертой. <a href=\"#details\">Оснащение модели в 3D ↓</a>",
+  };
+  const variantRows = (v) => v.rows
+    ? v.rows.map(([k, val]) => `<div><dt>${esc(k)}</dt><dd>${esc(val)}</dd></div>`).join('\n          ')
+    : `<div><dt>Наружные / внутренние, мм</dt><dd>${esc(v.outer)} / ${esc(v.inner)}</dd></div>
+          <div><dt>Подвеска</dt><dd>${esc(v.axles)}</dd></div>
+          <div><dt>Решётчатые двери внутри</dt><dd>${esc(v.grilles)}</dd></div>
+          <div><dt>Вентиляционные решётки</dt><dd>${esc(v.vents)}</dd></div>
+          ${v.sideDoors ? `<div><dt>Боковые двери</dt><dd>${esc(v.sideDoors)}</dd></div>` : ''}`;
   const variantsBlock = m.variants ? `
 <section class="section variants" id="variants" aria-labelledby="variants-title">
   <div class="wrap">
     <div class="section-head">
-      <div><span class="eyebrow">Линейка для собак · цены из прайса</span><h2 id="variants-title">Пять исполнений<br>для собак</h2></div>
-      <p class="section-head__aside">Один семейный фургон — разные вместимость и шасси. В 3D показано исполнение <strong>4 отсека, одна ось</strong>; в прайсе указаны ещё четыре исполнения.</p>
+      <div><span class="eyebrow">${vc.eyebrow}</span><h2 id="variants-title">${vc.title}</h2></div>
+      <p class="section-head__aside">${vc.aside}</p>
     </div>
-    <div class="variants-grid">
+    <div class="variants-grid${m.variants.length === 2 ? ' variants-grid--two' : ''}">
       ${m.variants.map((v) => `<article class="variant${v.featured ? ' variant--featured' : ''}" data-variant="${v.key}">
         ${v.featured ? '<span class="variant__flag">Показано в 3D</span>' : ''}
         <span class="variant__kicker">${esc(v.model)}</span>
         <h3>${esc(v.title)}</h3>
         <p class="variant__article">Артикул ${esc(v.article)}</p>
         <dl class="variant__specs">
-          <div><dt>Наружные / внутренние, мм</dt><dd>${esc(v.outer)} / ${esc(v.inner)}</dd></div>
-          <div><dt>Подвеска</dt><dd>${esc(v.axles)}</dd></div>
-          <div><dt>Решётчатые двери внутри</dt><dd>${esc(v.grilles)}</dd></div>
-          <div><dt>Вентиляционные решётки</dt><dd>${esc(v.vents)}</dd></div>
-          ${v.sideDoors ? `<div><dt>Боковые двери</dt><dd>${esc(v.sideDoors)}</dd></div>` : ''}
+          ${variantRows(v)}
         </dl>
         <div class="variant__price"><span>Цена по прайсу</span><strong>от ${money(v.price)} ₽</strong></div>
       </article>`).join('\n      ')}
     </div>
-    <p class="variants-note">Во всех пяти исполнениях: полная масса 745 кг, торсионная подвеска «Танко» или аналог, без тормоза-наката, сцепное устройство KNOTT или аналог под шар Ø 50 мм, сэндвич-панели 30 мм с утеплителем ППС, утеплённый пол с фанерой 9 мм снаружи, оцинкованная фурнитура. Источник — прайс из чата ПСН (позиции 19–23). Цены указаны «от» за базовое исполнение и не являются публичной офертой. <a href="#details">Оснащение модели в 3D ↓</a></p>
+    <p class="variants-note">${vc.note}</p>
   </div>
 </section>` : '';
   const body = `

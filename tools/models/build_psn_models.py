@@ -21,6 +21,8 @@ if str(HERE) not in sys.path:
 
 import psn_library as L
 from dog_trailer import add_wheel_arch, build_dog_v2
+from flatbed_trailer import build_flatbed_v2
+from moto_trailer import build_moto_v2
 
 RAW = L.ROOT / "tools" / "models" / "raw"
 
@@ -42,77 +44,7 @@ def lower_upper(prefix, excluded, drop_mm):
 # 01 — прицеп для собак: см. отдельный модуль dog_trailer.py (build_dog_v2).
 
 
-# ============================================================================ 02 — dropside flatbed
-def build_flatbed(M):
-    """Single-axle galvanised dropside flatbed with ribbed aluminium boards and spare wheel."""
-    W, Lb = 1560.0, 3100.0
-    # deck cassette and chequer-plate load floor
-    L.box("Flat_deck_cassette", (Lb - 6, W - 8, 112), (0, 0, 698), M["Galvanised_Frame"], bevel=22, segments=4)
-    L.box("Flat_load_floor", (Lb - 84, W - 78, 20), (0, 0, 764), M["Diamond_Deck"], bevel=7, segments=3)
-    # Единое П-образное обрамление как у собачьего фургона: углы, колпачки и кант вокруг грузовой платформы.
-    L.add_module_frame("Flat", Lb, W, 642.0, 1155.0, M)
-    # long ribbed dropsides both sides
-    for sign in (-1, 1):
-        ys = sign * (W / 2 - 16)
-        L.box(f"Flat_side_board_{sign}", (Lb - 54, 32, 382), (0, ys, 951), M["Galvanised_Light"], bevel=13, segments=4)
-        for i, rz in enumerate((875.0, 1025.0)):
-            L.box(f"Flat_side_rib_{sign}_{i}", (Lb - 160, 12, 58), (0, sign * (W / 2 + 3), rz), M["Galvanised_Light"], bevel=15, segments=4)
-        # rolled top tube and lower hinge line
-        L.box(f"Flat_side_top_rail_{sign}", (Lb - 6, 38, 34), (0, sign * (W / 2 - 6), 1142), M["Brushed_Alu"], bevel=15, segments=4)
-        for i, hx in enumerate((-1210.0, -610.0, 0.0, 610.0, 1210.0)):
-            L.cyl(f"Flat_side_hinge_{sign}_{i}", 15, 76, (hx, sign * (W / 2 + 2), 783), M["Galvanised_Frame"], axis="X", vertices=20, bevel=4, segments=2)
-        for i, lx in enumerate((-950.0, 950.0)):
-            L.box(f"Flat_side_latch_{sign}_{i}", (62, 18, 65), (lx, sign * (W / 2 + 15), 1085), M["Brushed_Alu"], bevel=10, segments=3)
-            L.box(f"Flat_side_latch_slot_{sign}_{i}", (34, 20, 16), (lx, sign * (W / 2 + 23), 1090), M["Gasket_Black"], bevel=5, segments=2)
-        # единый стиль ПСН: чёрная изогнутая арка-оболочка, наружный борт выступает за кузов
-        add_wheel_arch(f"Flat_mudguard_{sign}", -230.0, sign * (730.0 + (244.0 - 170.0) / 2.0), 285.0, M["Gasket_Black"])
-    # front and tail boards with corner posts and bright cappings
-    for tag, xx in (("front", Lb / 2 - 16), ("rear", -Lb / 2 + 16)):
-        L.box(f"Flat_{tag}_board", (32, W - 72, 382), (xx, 0, 951), M["Galvanised_Light"], bevel=13, segments=4)
-        L.box(f"Flat_{tag}_top_rail", (38, W - 10, 34), (xx + (17 if xx > 0 else -17), 0, 1142), M["Brushed_Alu"], bevel=15, segments=4)
-        for i, rz in enumerate((875.0, 1025.0)):
-            L.box(f"Flat_{tag}_rib_{i}", (12, W - 150, 58), (xx + (19 if xx > 0 else -19), 0, rz), M["Galvanised_Light"], bevel=15, segments=4)
-        for sign in (-1, 1):
-            L.box(f"Flat_corner_post_{tag}_{sign}", (48, 50, 405), (xx + (12 if xx > 0 else -12), sign * (W / 2 - 30), 952), M["Galvanised_Frame"], bevel=12, segments=3)
-            L.cyl(f"Flat_corner_latch_{tag}_{sign}", 14, 58, (xx + (23 if xx > 0 else -23), sign * (W / 2 - 32), 1108), M["Brushed_Alu"], axis="X", vertices=20, bevel=4, segments=2)
-    # tie-down loops on the deck side rail
-    for sign in (-1, 1):
-        for i, hx in enumerate((-800.0, 0.0, 800.0)):
-            L.torus(f"Flat_tiedown_{sign}_{i}", 26, 6.5, (hx, sign * (W / 2 - 38), 1147), M["Brushed_Alu"], axis="Y", major_seg=26, minor_seg=8)
-    # ladder chassis and running gear
-    for i, yy in enumerate((-480.0, 480.0)):
-        L.box(f"Flat_chassis_longeron_{i}", (Lb - 70, 76, 108), (-15, yy, 594), M["Chassis"], bevel=18, segments=3)
-    for i, xx in enumerate((-1260, -800, -300, 200, 720, 1190)):
-        L.box(f"Flat_chassis_cross_{i}", (68, 1010, 79), (xx, 0, 588), M["Chassis"], bevel=17, segments=3)
-    AX = -230.0
-    L.cyl("Flat_axle", 45, 1460, (AX, 0, 285), M["Chassis"], axis="Y", vertices=36, bevel=8, segments=2)
-    for side in (-1, 1):
-        L.add_wheel(f"Flat_wheel_{side}", AX, side * 730.0, side, radius=285.0, width=170.0, rim_ratio=0.6)
-        L.box(f"Flat_amber_marker_{side}", (66, 16, 34), (-1440.0, side * (W / 2 - 2), 775), M["Amber_Lamp"], bevel=9, segments=2)
-    L.add_drawbar("Flat_drawbar", Lb / 2 - 60, 2760.0, 520.0, z=560.0, beam_w=66.0, beam_h=84.0)
-    L.add_coupling("Flat_coupling", 2760.0, z=592.0, scale=1.0)
-    L.add_jockey("Flat_jockey", 2335.0, -316.0, z_top=1090.0, wheel_radius=85.0, wheel_width=46.0, shaft_r=19.0, clamp_z=592.0)
-    # spare wheel lying on the A-frame
-    sx, sy, sz = 1840.0, -190.0, 720.0
-    L.cyl("Flat_spare_tyre", 250, 148, (sx, sy, sz), M["Rubber"], axis="Z", vertices=64, bevel=44, segments=5)
-    for i, rr in enumerate((205, 228)):
-        L.torus(f"Flat_spare_tread_{i}", rr, 3.3, (sx, sy, sz + 71), M["Rubber_Side"], axis="Z", major_seg=64, minor_seg=8)
-    L.cyl("Flat_spare_rim", 151, 34, (sx, sy, sz + 82), M["Rim_Paint"], axis="Z", vertices=48, bevel=9, segments=3)
-    L.cyl("Flat_spare_well", 102, 9, (sx, sy, sz + 103), M["Rim_Dark"], axis="Z", vertices=40, bevel=3, segments=2)
-    L.cyl("Flat_spare_hub", 53, 24, (sx, sy, sz + 114), M["Rim_Paint"], axis="Z", vertices=32, bevel=7, segments=3)
-    for i in range(5):
-        a = math.radians(i * 72 + 12)
-        L.cyl(f"Flat_spare_lug_{i}", 9.5, 12, (sx + 78 * math.cos(a), sy + 78 * math.sin(a), sz + 112), M["Galvanised_Light"], axis="Z", vertices=16, bevel=2.2, segments=2)
-    L.box("Flat_spare_strap", (390, 38, 8), (sx, sy, sz + 125), M["Gasket_Black"], bevel=4, segments=2)
-    # rear underrun and lamps
-    L.box("Flat_rear_bumper", (86, 1510, 78), (-Lb / 2 - 8, 0, 566), M["Galvanised_Frame"], bevel=19, segments=3)
-    for i, yy in enumerate((-660.0, 660.0)):
-        L.add_tail_light(f"Flat_tail_{i}", -Lb / 2 - 55, yy, 628, w=82, h=110, depth=25)
-    # little manufacturer-style plate on the rear cross member
-    L.box("Flat_vin_plate", (7, 160, 54), (-Lb / 2 - 57, 0, 574), M["Galvanised_Light"], bevel=3, segments=2)
-    # Грузовая платформа с бортами уже опущена на 24 мм и заходит в арку на 64 мм — больше половины 112-мм короны.
-    # Рама, колёса, дышло, запаска на дышле, задний бампер и фонари остаются на своих местах.
-    lower_upper("Flat_", ["Flat_chassis_", "Flat_axle", "Flat_wheel_", "Flat_mudguard_", "Flat_drawbar", "Flat_coupling", "Flat_jockey", "Flat_spare_", "Flat_rear_bumper", "Flat_tail_", "Flat_vin_plate"], 24.0)
+# 02 — бортовой прицеп с алюминиевыми бортами: новый построитель flatbed_trailer.py (build_flatbed_v2).
 
 
 # ============================================================================ 03 — plywood fold-out house
@@ -385,10 +317,10 @@ def build_moto(M):
 BUILDERS = {
     # Исправленная версия 3791Г2 по правкам из чата ПСН (см. dog_trailer.py).
     "psn-dog": build_dog_v2,
-    "psn-flatbed": build_flatbed,
+    "psn-flatbed": build_flatbed_v2,
     "psn-foldhouse": build_foldhouse,
     "psn-service": build_special,
-    "psn-moto": build_moto,
+    "psn-moto": build_moto_v2,
 }
 
 

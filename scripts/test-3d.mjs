@@ -145,6 +145,23 @@ try {
       }));
       ok('dog viewer copy explains the corrected design and price-list dimensions', dogSpecs.subtitle.includes('3791Г2 · 4 отсека') && ['2500×1300×1025', '2440×1240×900', '60% высоты модуля', 'крышка наклонная', 'П-образные углы', 'крылья, задние опоры и люк'].every((x) => dogSpecs.intro.includes(x)) && dogSpecs.specText.includes('745 кг') && dogSpecs.specText.includes('4 решётчатые двери'));
     }
+    if (id === 'psn-flatbed') {
+      const flatSpecs = await page.evaluate(() => ({
+        intro: document.querySelector('.details__intro')?.textContent || '',
+        specText: [...document.querySelectorAll('.details .spec-row')].map((el) => el.textContent).join(' | '),
+        note: document.querySelector('.details__disclaimer')?.textContent || '',
+      }));
+      ok('flatbed is rebuilt as price-list 3791В2: aluminum 400 mm sides, latches, no spare wheel', s.stats.triangles === 37788 && s.stats.meshes === 16 && ['3791В2', 'без запасного колеса', 'защёлками бортов', '400 мм', 'ламинированная фанера 12 мм'].every((x) => flatSpecs.intro.includes(x)) && flatSpecs.specText.includes('2300×1320×400') && flatSpecs.specText.includes('745 кг') && flatSpecs.note.includes('без запасного колеса'));
+    }
+    if (id === 'psn-moto') {
+      const motoSpecs = await page.evaluate(() => ({
+        subtitle: document.querySelector('.details__subtitle')?.textContent || '',
+        intro: document.querySelector('.details__intro')?.textContent || '',
+        specText: [...document.querySelectorAll('.details .spec-row')].map((el) => el.textContent).join(' | '),
+        note: document.querySelector('.details__disclaimer')?.textContent || '',
+      }));
+      ok('moto is rebuilt as price-list 3791М2: wedge, sandwich, three-hinge ramp, sliding window', s.stats.triangles === 35992 && s.stats.meshes === 21 && ['3791М2', 'аэродинамический скос', 'на трёх петлях', 'сдвижное окно', 'Усиленная одноосная', 'две задние выносные опоры'].every((x) => motoSpecs.intro.includes(x)) && motoSpecs.subtitle.includes('2500×1620×1725') && motoSpecs.specText.includes('185/75 R13C') && motoSpecs.specText.includes('745 кг') && motoSpecs.note.includes('запасного колеса в модели нет'));
+    }
     if (id === 'aqua08') {
       ok('returning to AQUA resets the doors, hides other-model controls and shows its own button again', s.aqua.ready && s.aqua.open === 0 && s.aqua.stepsVisible === 0 && s.stats.triangles === 341080 && !(await page.locator('#aqua-doors').isHidden()) && !(await page.locator('#aqua-doors').getAttribute('aria-pressed') === 'true'));
     }
