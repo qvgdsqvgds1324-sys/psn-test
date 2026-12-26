@@ -170,7 +170,7 @@ try {
         specText: [...document.querySelectorAll('.details .spec-row')].map((el) => el.textContent).join(' | '),
         note: document.querySelector('.details__disclaimer')?.textContent || '',
       }));
-      ok('moto is rebuilt as price-list 3791М2: wedge, sandwich, three-hinge ramp, sliding window', s.stats.triangles === 35992 && s.stats.meshes === 21 && ['3791М2', 'аэродинамический скос', 'на трёх петлях', 'сдвижное окно', 'Усиленная одноосная', 'две задние выносные опоры'].every((x) => motoSpecs.intro.includes(x)) && motoSpecs.subtitle.includes('2500×1620×1725') && motoSpecs.specText.includes('185/75 R13C') && motoSpecs.specText.includes('745 кг') && motoSpecs.note.includes('запасного колеса в модели нет'));
+      ok('moto is rebuilt as price-list 3791М2: wedge, sandwich, three-hinge ramp, sliding window', s.stats.triangles === 37416 && s.stats.meshes === 21 && ['3791М2', 'аэродинамический скос', 'на трёх петлях', 'сдвижное окно', 'Усиленная одноосная', 'две задние выносные опоры'].every((x) => motoSpecs.intro.includes(x)) && motoSpecs.subtitle.includes('2500×1620×1725') && motoSpecs.specText.includes('185/75 R13C') && motoSpecs.specText.includes('745 кг') && motoSpecs.note.includes('запасного колеса в модели нет'));
     }
     if (id === 'aqua08') {
       ok('returning to AQUA resets the doors, hides other-model controls and shows its own button again', s.aqua.ready && s.aqua.open === 0 && s.aqua.stepsVisible === 0 && s.stats.triangles === 341080 && !(await page.locator('#aqua-doors').isHidden()) && !(await page.locator('#aqua-doors').getAttribute('aria-pressed') === 'true'));

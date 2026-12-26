@@ -27,10 +27,16 @@ def build_moto_v2(M):
     slope_len = math.hypot(dx, dz)
     slope_angle = math.atan2(dz, dx)
     L.box("Moto_roof_trim_slope", (slope_len + 18, W + 24, 62), ((Lb / 2 + crest_x) / 2, 0, (roof_base + front_top) / 2 - 4), M["Chassis"], bevel=16, segments=4, rot=(0, slope_angle, 0))
+    # П-образный профиль по контуру борта — как на фото из прайса: передняя и задняя
+    # стойки и нижний кант; сверху контур замыкают тёмные канты скоса и крыши.
+    # Наружная грань профиля — на одном уровне с верхним кантом (W/2 + 12).
     for side in (-1, 1):
-        # Тонкая тёмная заводская кромка передней стойки.
-        hfront = front_top - Z0 - 110
-        L.box(f"Moto_front_edge_{side}", (38, 36, hfront), (Lb / 2 - 13, side * (W / 2 - 7), Z0 + 58 + hfront / 2), M["Chassis"], bevel=12, segments=3)
+        yy = side * (W / 2 - 4)
+        hfront = front_top - Z0 - 46.0
+        L.box(f"Moto_u_profile_front_{side}", (72, 32, hfront), (Lb / 2 - 30, yy, Z0 + 46 + hfront / 2), M["Chassis"], bevel=16, segments=4)
+        hrear = roof_base - Z0 - 46.0
+        L.box(f"Moto_u_profile_rear_{side}", (72, 32, hrear), (-Lb / 2 + 30, yy, Z0 + 46 + hrear / 2), M["Chassis"], bevel=16, segments=4)
+        L.box(f"Moto_u_profile_sill_{side}", (Lb - 96, 32, 46), (0, yy, Z0 + 23), M["Chassis"], bevel=14, segments=4)
 
     # Боковое сдвижное окно на правой стороне (camera-facing при виде сзади-справа).
     wx, wz, wy = -60.0, 1985.0, -W / 2
@@ -50,7 +56,7 @@ def build_moto_v2(M):
     L.box("Moto_side_door_lock", (34, 18, 96), (dx + dw / 2 - 62, W / 2 + 56, 1260), M["Chrome"], bevel=11, segments=3)
     # Жёлто-охристые защитные накладки на углы — как на фото из прайса.
     for side in (-1, 1):
-        yy = side * (W / 2 + 5)
+        yy = side * (W / 2 + 12)
         for tag, gx, gz, gh in (("rear_low", -Lb / 2 + 92, Z0 + 98, 176), ("rear_high", -Lb / 2 + 88, roof_base - 102, 164), ("front_low", Lb / 2 - 94, Z0 + 98, 176), ("front_high", Lb / 2 - 112, front_top - 112, 148)):
             L.box(f"Moto_corner_guard_{side}_{tag}", (146 if "high" in tag else 166, 20, gh), (gx, yy, gz), M["Moto_Corner_Ochre"], bevel=24, segments=4)
 

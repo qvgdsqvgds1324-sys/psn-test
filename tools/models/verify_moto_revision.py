@@ -28,7 +28,16 @@ def main():
     check("аэродинамический скос впереди: наклонная тёмная кромка крыши и белый клиновидный корпус", material("Moto_body_shell") == "White_Trim" and material("Moto_roof_trim_slope") == "Chassis" and any(abs(v) > .01 for v in nodes["Moto_roof_trim_slope"].get("rotation", [0, 0, 0, 1])[:3]))
     check("сдвижное окно на одном борту и отдельная боковая дверь с замком на другом", material("Moto_sliding_window_seal") == "Gasket_Black" and material("Moto_sliding_window_glass") == "Tinted_Glass" and any(n == "Moto_sliding_window_mullion" for n in names) and material("Moto_side_door_leaf") == "White_Enamel" and any(n == "Moto_side_door_lock" for n in names) and sum(n.startswith("Moto_side_door_hinge_") for n in names) == 3 and max(bounds(doc, "Moto_sliding_window_seal")[2]) > 0 and min(bounds(doc, "Moto_side_door_leaf")[2]) < 0)
     guards = [n for n in names if n.startswith("Moto_corner_guard_")]
-    check("восемь охристых угловых накладок как на фото из прайса; П-образных профилей нет", len(guards) == 8 and all(material(n) == "Moto_Corner_Ochre" for n in guards) and not any(("_u_profile_" in n or "_roof_perimeter_" in n or "_sill_perimeter_" in n or n.startswith("Moto_module_frame")) for n in names))
+    profiles = [n for n in names if n.startswith("Moto_u_profile_")]
+    check("восемь охристых угловых накладок как на фото из прайса; П-образный профиль по контуру борта — 2 передние стойки, 2 задние и 2 нижних канта",
+          len(guards) == 8 and all(material(n) == "Moto_Corner_Ochre" for n in guards)
+          and len(profiles) == 6 and all(material(n) == "Chassis" for n in profiles)
+          and sum("_front_" in n for n in profiles) == 2 and sum("_rear_" in n for n in profiles) == 2 and sum("_sill_" in n for n in profiles) == 2)
+    fprof, rprof, sprof = bounds(doc, "Moto_u_profile_front_-1"), bounds(doc, "Moto_u_profile_rear_-1"), bounds(doc, "Moto_u_profile_sill_-1")
+    check("П-образный профиль повторяет контур борта: наружная грань на уровне верхнего канта, стойки до скоса и крыши, нижний кант от самого низа",
+          abs(fprof[2][1] * 1000 - 822) < .5 and abs(rprof[2][1] * 1000 - 822) < .5 and abs(sprof[2][1] * 1000 - 822) < .5
+          and abs(fprof[1][1] * 1000 - 1890) < 1 and abs(rprof[1][1] * 1000 - 2353) < 1 and abs(sprof[1][0] * 1000 - 664) < 1,
+          f"наружная грань +{fprof[2][1] * 1000:.0f} мм, передняя стойка до {fprof[1][1] * 1000:.0f} мм, задняя до {rprof[1][1] * 1000:.0f} мм, нижний кант от {sprof[1][0] * 1000:.0f} мм")
     hinges = [n for n in names if n.startswith("Moto_ramp_hinge_")]
     plate, lip = bounds(doc, "Moto_ramp_plate"), bounds(doc, "Moto_ramp_end_lip")
     check("откидная аппарель на трёх петлях из рифлёного алюминия доходит до земли", material("Moto_ramp_plate") == "Diamond_Plate" and len(hinges) == 3 and abs((plate[2][1] - plate[2][0]) * 1000 - 1380) < .3 and 0 <= lip[1][0] <= .0015, f"ширина 1380 мм, зазор низа {lip[1][0] * 1000:.2f} мм, петель {len(hinges)}")

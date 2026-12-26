@@ -15,7 +15,7 @@ RAW = Path(__file__).resolve().parent / "raw"
 TRAILERS = [
     ("psn-dog", "Dog_body", "Dog_mudguard_1", "Dog_wheel_-1_tyre", 592.0, 244.0, 20),
     ("psn-flatbed", "Flat_side_board_1", "Flat_mudguard_1", "Flat_wheel_-1_tyre", 626.0, 160.0, 0),
-    ("psn-moto", "Moto_body_shell", "Moto_mudguard_1", "Moto_wheel_-1_tyre", 664.0, 244.0, 0),
+    ("psn-moto", "Moto_body_shell", "Moto_mudguard_1", "Moto_wheel_-1_tyre", 664.0, 244.0, 6),
 ]
 
 
@@ -57,8 +57,10 @@ def main():
         frame_names = [n for n in names if n.startswith(frame_prefix) and ("_u_profile_" in n or "_roof_perimeter_" in n or "_sill_perimeter_" in n)]
         if expected_frame == 0:
             check(f"{slug}: П-образные профили по углам убраны по фото из прайса", len(frame_names) == 0, f"{len(frame_names)} деталей обрамления")
-        else:
+        elif slug == "psn-dog":
             check(f"{slug}: обрамление модуля как у собачьего фургона — 4 П-образных угла, 8 колпачков и 8 кантов", len(frame_names) == 20 and sum("_u_profile_vertical_" in n for n in frame_names) == 4 and sum("_top_cap_" in n or "_bottom_cap_" in n for n in frame_names) == 8 and sum("roof_perimeter_" in n or "sill_perimeter_" in n for n in frame_names) == 8, f"{len(frame_names)} деталей")
+        else:
+            check(f"{slug}: П-образный профиль по контуру борта — 2 передние стойки, 2 задние и 2 нижних канта", len(frame_names) == 6 and sum("_u_profile_front_" in n for n in frame_names) == 2 and sum("_u_profile_rear_" in n for n in frame_names) == 2 and sum("_u_profile_sill_" in n for n in frame_names) == 2, f"{len(frame_names)} деталей")
 
     check("все шесть арок — одна схема оболочки (1008 вершин / 1372 треугольника после правки рёбер)", len(topologies) == 1, str(next(iter(topologies))))
     moto = load_glb(RAW / "psn-moto.glb")
